@@ -93,9 +93,12 @@
   --r-l: 24px;
 
   /* Mouvement */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --t-fast: 140ms;
-  --t-med: 260ms;
+  /* Durées : 100, 150, 200, 300 ms. Entrée en sortie douce, sortie en accélération. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --t-fast: 150ms;
+  --t-med: 200ms;
+  --t-slow: 300ms;
 
   --grain-opacity: 1;
 }

@@ -12,6 +12,8 @@ React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/de
 - Aucune formulation robotique ou forcée : ni annonce de leçon (« la leçon est simple », « retenez »),
   ni antithèse « X plutôt que Y », ni « Du X au Y », ni slogan en 3 temps, ni réassurance creuse.
   Le fait concret, en mots du métier. Test : un collègue l'écrirait-il ainsi ?
+- Ton assertif, jamais directif : le lien est envoyé à des collègues. Gestes à l'infinitif
+  (« Poser la question directement. »), descriptions plutôt qu'ordres (« Une transmission utile contient… »).
 - `npm run check:text` vérifie une partie de ces règles. La CI le lance avant chaque publication.
 
 ## Navigation
@@ -20,10 +22,14 @@ React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/de
 - L'adresse garde une ancre simple : `#surcontrole` ouvre une partie, `#etats` ouvre la sous-partie,
   `#g-gpm` ouvre l'entrée du glossaire. Retour du navigateur : même vue, même position de lecture.
 - Barre fixe opaque, sans flou : volets, parties, « Écran suivant », précédent et suivant.
+- Une seule sous-partie ouverte à la fois ; l'écran se cale sur celle qu'on ouvre, son titre reste collé sous la barre.
 - Lecture écran par écran (`src/lib/paging.ts`) : Entrée, →, Espace ou Page suivante descendent d'un écran,
   en s'arrêtant au début d'un bloc ; en bas de la vue, la partie suivante s'ouvre. ← remonte.
 - Mise en page réglée sur la largeur et la hauteur de l'écran : titres et marges en `vh`,
   barre plus fine sur écran bas, une seule ligne de barre sur téléphone à l'horizontale.
+  Le tableau du volet 2 tient dans la hauteur visible (barre des tâches et navigateur déduits).
+- Mouvement : 100, 150, 200 ou 300 ms, `transform` et `opacity` seulement, appui = `scale(0.96)`,
+  coupé en mouvement réduit.
 
 ## Où sont les contenus
 

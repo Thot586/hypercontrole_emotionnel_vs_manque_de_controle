@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTheme, type Theme } from '../hooks/useTheme';
 import { fr } from '../lib/text';
 import { VIEWS, VOLETS, neighbours, viewById, type Route, type View } from '../routes';
@@ -48,6 +48,7 @@ function ThemeMenu() {
   const ref = useRef<HTMLDivElement>(null);
   useOutside(ref, open, () => setOpen(false));
   const current = THEMES.find((t) => t.id === theme) ?? THEMES[0];
+  const changed = useRef(false);
   return (
     <div className="menu" ref={ref}>
       <button
@@ -59,7 +60,9 @@ function ThemeMenu() {
         title={`Thème : ${current.label}`}
         onClick={() => setOpen((o) => !o)}
       >
-        <Icon name={current.icon} />
+        <span key={current.id} className={changed.current ? 'icon-swap' : undefined}>
+          <Icon name={current.icon} />
+        </span>
       </button>
       {open && (
         <ul className="menu__pop" role="menu" aria-label="Thème" onKeyDown={menuKeys}>
@@ -72,6 +75,7 @@ function ThemeMenu() {
                 className="menu__opt"
                 autoFocus={theme === t.id}
                 onClick={() => {
+                  changed.current = true;
                   setTheme(t.id);
                   setOpen(false);
                 }}
@@ -103,12 +107,12 @@ function BrandMark() {
   );
 }
 
-function StepNum({ v, done }: { v: View; done: boolean }) {
+function StepNum({ v, done, fresh = false }: { v: View; done: boolean; fresh?: boolean }) {
   return (
     <span className="step-num" style={{ '--tone': v.tone } as React.CSSProperties}>
       {v.num}
       {done && (
-        <span className="step-num__done">
+        <span className={`step-num__done${fresh ? ' is-fresh' : ''}`}>
           <Icon name="check" />
         </span>
       )}
@@ -146,7 +150,22 @@ function Arrows({ prev, next, className }: { prev: View | null; next: View | nul
  * Ligne 1 : accueil, les 2 volets, glossaire, thème.
  * Ligne 2 : les parties du volet en cours, la partie affichée, précédent et suivant.
  */
-export function NavBar({ route, visited, go }: { route: Route; visited: Set<string>; go: (hash: string) => void }) {
+export function NavBar({
+  route,
+  visited,
+  fresh,
+  go,
+}: {
+  route: Route;
+  visited: Set<string>;
+  fresh: Set<string>;
+  go: (hash: string) => void;
+}) {
+  const segRef = useRef<HTMLElement>(null);
+  const stepsRef = useRef<HTMLOListElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const [thumb, setThumb] = useState<{ x: number; w: number } | null>(null);
+  const [mark, setMark] = useState<{ x: number; w: number } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [pick, setPick] = useState(false);
   const pickRef = useRef<HTMLDivElement>(null);
@@ -160,6 +179,38 @@ export function NavBar({ route, visited, go }: { route: Route; visited: Set<stri
   }, []);
 
   useEffect(() => setPick(false), [route.view]);
+
+  // Le curseur du volet et le trait de la partie glissent vers l'élément actif.
+  useLayoutEffect(() => {
+    const place = () => {
+      const a = segRef.current?.querySelector<HTMLElement>('[aria-current="true"]');
+      setThumb(a ? { x: a.offsetLeft, w: a.offsetWidth } : null);
+      const s = stepsRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+      setMark(s ? { x: s.offsetLeft + 10, w: s.offsetWidth - 20 } : null);
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    if (segRef.current) ro.observe(segRef.current);
+    if (stepsRef.current) ro.observe(stepsRef.current);
+    return () => ro.disconnect();
+  }, [route.view]);
+
+  // Progression de la lecture dans la vue : un trait sous la barre.
+  useEffect(() => {
+    const on = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    const ro = new ResizeObserver(on);
+    ro.observe(document.body);
+    return () => {
+      window.removeEventListener('scroll', on);
+      ro.disconnect();
+    };
+  }, [route.view]);
 
   const view = viewById[route.view];
   const volet = view.volet === 2 ? 2 : 1;
@@ -177,7 +228,8 @@ export function NavBar({ route, visited, go }: { route: Route; visited: Set<stri
           <span className="nav__brand-text">Contrôle émotionnel</span>
         </a>
 
-        <nav className="seg" aria-label="Les 2 volets">
+        <nav className="seg" aria-label="Les 2 volets" ref={segRef}>
+          {thumb && <span className="seg__thumb" style={{ transform: `translateX(${thumb.x - 4}px)`, width: thumb.w }} />}
           {([1, 2] as const).map((n) => {
             const first = VIEWS.find((v) => v.volet === n)!;
             const on = view.volet === n;
@@ -215,11 +267,17 @@ export function NavBar({ route, visited, go }: { route: Route; visited: Set<stri
           </p>
 
           <nav className="steps-nav" aria-label={`Parties : ${VOLETS[volet].title}`}>
-            <ol>
+            {mark && (
+              <span
+                className="steps-nav__mark"
+                style={{ transform: `translateX(${mark.x}px) scaleX(${mark.w / 100})`, '--tone': view.tone } as React.CSSProperties}
+              />
+            )}
+            <ol ref={stepsRef}>
               {steps.map((s) => (
                 <li key={s.id}>
                   <a className="step-link" href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined}>
-                    <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} />
+                    <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} fresh={fresh.has(s.id)} />
                     <span className="step-link__label">{fr(s.short)}</span>
                     {visited.has(s.id) && s.id !== view.id && <span className="visually-hidden"> (déjà vue)</span>}
                   </a>
@@ -270,6 +328,9 @@ export function NavBar({ route, visited, go }: { route: Route; visited: Set<stri
           <PageStepper view={route.view} go={go} />
           <Arrows prev={prev} next={next} />
         </div>
+      </div>
+      <div className="nav__progress" aria-hidden="true">
+        <span ref={barRef} />
       </div>
     </header>
   );

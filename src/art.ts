@@ -30,11 +30,13 @@ export type ArtId =
   | 'ill-connecte'
   | 'ill-desespoir'
   | 'ill-flex'
+  | 'ill-illness'
   | 'ill-m-k'
   | 'ill-menace'
   | 'ill-mme-r'
   | 'ill-novelty'
   | 'ill-seul'
+  | 'ill-sickness'
   | 'ill-sticks';
 
 export const art = (id: ArtId): string => files[`./art/${id}.svg`] ?? '';

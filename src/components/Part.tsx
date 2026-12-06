@@ -8,6 +8,22 @@ import { Crumbs, Pager, ViewTitle } from './ViewParts';
 
 export type OpenMap = Record<string, boolean>;
 
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Place l'en-tête de la sous-partie juste sous la barre, une fois la page redessinée. */
+function reveal(id: string, onlyIfAbove = false) {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const nav = document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 0;
+      const top = el.getBoundingClientRect().top;
+      if (onlyIfAbove && top >= nav) return;
+      window.scrollTo({ top: top + window.scrollY - nav - 12, behavior: reduced() ? 'instant' : 'smooth' });
+    }),
+  );
+}
+
 function Accordion({ s, index, open, onToggle }: { s: Section; index: number; open: boolean; onToggle: () => void }) {
   return (
     <div className="acc" id={s.id} data-open={open}>
@@ -71,7 +87,7 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
         {part.intro && <Blocks blocks={part.intro} />}
 
         <div className="part__tools">
-          <p className="part__count">{fr(`${part.sections.length} sous-parties. Ouvrez celle qui vous sert.`)}</p>
+          <p className="part__count">{fr(`${part.sections.length} sous-parties, à ouvrir selon vos besoins.`)}</p>
           <button
             type="button"
             className="btn btn--quiet"
@@ -83,7 +99,23 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
         </div>
         <div className="acc-list">
           {part.sections.map((s, i) => (
-            <Accordion key={s.id} s={s} index={i} open={!!open[s.id]} onToggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))} />
+            <Accordion
+              key={s.id}
+              s={s}
+              index={i}
+              open={!!open[s.id]}
+              onToggle={() => {
+                const opening = !open[s.id];
+                // Une seule sous-partie ouverte à la fois : les autres se ferment.
+                setOpen((o) => ({
+                  ...o,
+                  ...Object.fromEntries(part.sections.map((x) => [x.id, false])),
+                  [s.id]: opening,
+                }));
+                // L'écran se cale sur la sous-partie ouverte. À la fermeture, son titre reste visible.
+                reveal(s.id, !opening);
+              }}
+            />
           ))}
         </div>
       </div>

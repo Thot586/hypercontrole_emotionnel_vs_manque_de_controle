@@ -8,8 +8,8 @@ import type { Part } from './types';
 
 const SECURITE = [
   '**Danger immédiat ?**',
-  'Appliquez tout de suite la procédure d’urgence du service.',
-  'Prévenez le médecin.',
+  'Appliquer tout de suite la procédure d’urgence du service.',
+  'Prévenir le médecin.',
 ];
 
 export const parties: Part[] = [
@@ -110,13 +110,13 @@ export const parties: Part[] = [
               },
               {
                 gesture: 'Féliciter un résultat parfait',
-                oc: ['nuit', 'Cela renforce le [[perfectionnisme]]. Félicitez plutôt l’essai.'],
+                oc: ['nuit', 'Cela renforce le [[perfectionnisme]]. Féliciter l’essai aide davantage.'],
                 uc: ['aide', 'Cela encourage les progrès.'],
               },
               {
                 gesture: 'Attendre qu’elle demande de l’aide',
-                oc: ['nuit', 'Elle demande rarement. Allez vers elle.'],
-                uc: ['prudence', 'Elle demande souvent. Répondez de façon régulière.'],
+                oc: ['nuit', 'Elle demande rarement. L’équipe va vers elle.'],
+                uc: ['prudence', 'Elle demande souvent. Une réponse régulière la rassure.'],
               },
             ],
           },
@@ -133,7 +133,7 @@ export const parties: Part[] = [
       {
         id: 'doute',
         title: 'Si vous hésitez',
-        summary: 'Regardez la personne sur plusieurs jours, pas sur un seul moment.',
+        summary: 'Le profil se juge sur plusieurs jours, pas sur un seul moment.',
         blocks: [
           {
             kind: 'text',
@@ -164,17 +164,17 @@ export const parties: Part[] = [
       {
         id: 'transmettre',
         title: 'Transmettre à l’équipe',
-        summary: 'Ce qu’il faut écrire, avec 2 exemples.',
+        summary: 'Ce qui rend une transmission utile, avec 2 exemples.',
         art: 'ico-clipboard',
         blocks: [
           {
             kind: 'list',
-            title: 'Dans vos transmissions',
+            title: 'Une transmission utile contient',
             items: [
-              'Écrivez des faits : ce que la personne a dit, fait, montré.',
-              'Notez le profil observé : surcontrôle ou manque de contrôle.',
-              'Notez ce que vous avez proposé, et sa réaction.',
-              'Notez la prochaine étape prévue.',
+              'Des faits : ce que la personne a dit, fait, montré.',
+              'Le profil observé : surcontrôle ou manque de contrôle.',
+              'Ce qui a été proposé, et la réaction de la personne.',
+              'La prochaine étape prévue.',
             ],
           },
           {
@@ -201,8 +201,8 @@ export const parties: Part[] = [
             kind: 'note',
             tone: 'info',
             lines: [
-              'Évitez les jugements comme « manipulateur » ou « il cherche l’attention ».',
-              'Ces mots divisent l’équipe et abîment le soin.',
+              'Les jugements comme « manipulateur » ou « il cherche l’attention » divisent l’équipe.',
+              'Ils abîment aussi le soin.',
             ],
           },
         ],
@@ -234,11 +234,11 @@ export const parties: Part[] = [
             kind: 'list',
             title: 'Ce qui aide',
             items: [
-              'Montrez de la chaleur avant de demander un effort.',
-              'Posez des questions au lieu de deviner.',
-              'Laissez des silences. La personne a besoin de temps.',
-              'Félicitez l’essai, pas le résultat.',
-              'Reconnaissez vos propres erreurs, simplement.',
+              'Montrer de la chaleur avant de demander un effort.',
+              'Poser des questions au lieu de deviner.',
+              'Laisser des silences. La personne a besoin de temps.',
+              'Féliciter l’essai, pas le résultat.',
+              'Reconnaître ses propres erreurs, simplement.',
             ],
           },
           {
@@ -265,16 +265,16 @@ export const parties: Part[] = [
                 lines: ['Vous regardez la personne.', 'Vous attendez sa réponse.'],
               },
               {
-                title: 'Elle se fige ou se tait : relâchez',
+                title: 'Elle se fige ou se tait : relâcher',
                 lines: [
-                  'Penchez-vous un peu en arrière.',
-                  'Regardez ailleurs quelques secondes.',
-                  'Parlez d’autre chose.',
+                  'Se pencher un peu en arrière.',
+                  'Regarder ailleurs quelques secondes.',
+                  'Parler d’autre chose.',
                 ],
               },
               {
-                title: 'Revenez plus tard',
-                lines: ['Reprenez la question, doucement.', 'Ne laissez pas tomber le sujet.'],
+                title: 'Revenir plus tard',
+                lines: ['Reprendre la question, doucement.', 'Garder le sujet en tête.'],
                 say: '« Je vous laisse y penser. J’y reviens tout à l’heure. »',
               },
             ],
@@ -361,7 +361,7 @@ export const parties: Part[] = [
           {
             kind: 'note',
             tone: 'info',
-            lines: ['Ces exercices ne sont pas des examens.', 'Félicitez l’essai, même imparfait.'],
+            lines: ['Ces exercices ne sont pas des examens.', 'Un essai imparfait mérite aussi d’être félicité.'],
           },
         ],
       },
@@ -377,46 +377,46 @@ export const parties: Part[] = [
               {
                 title: 'Infirmier',
                 lines: [
-                  'Faites le Big 3 + 1 avant un moment difficile.',
-                  'Relisez avec elle le carnet de la question de l’inconfort.',
-                  'Mettez à jour le [[plan-securite|plan de sécurité]].',
+                  'Le Big 3 + 1 avant un moment difficile.',
+                  'Relire avec elle le carnet de la question de l’inconfort.',
+                  'Mettre à jour le [[plan-securite|plan de sécurité]].',
                 ],
               },
               {
                 title: 'Aide-soignant',
                 lines: [
-                  'Accueillez avec chaleur, chaque jour.',
-                  'Proposez un petit défi dans le quotidien.',
-                  'Signalez un repli ou un repas sauté.',
+                  'Un accueil chaleureux, chaque jour.',
+                  'Un petit défi proposé dans le quotidien.',
+                  'Signaler un repli ou un repas sauté.',
                 ],
               },
               {
                 title: 'Ergothérapeute',
                 lines: [
-                  'Cuisinez sans suivre la recette exactement.',
-                  'Bricolez sans modèle.',
-                  'Choisissez des activités où l’erreur est prévue.',
+                  'Cuisiner sans suivre la recette exactement.',
+                  'Bricoler sans modèle.',
+                  'Des activités où l’erreur est prévue.',
                 ],
               },
               {
                 title: 'Psychomotricien',
                 lines: [
-                  'Travaillez la posture, la respiration et le visage.',
-                  'Inventez des mouvements.',
-                  'Proposez des jeux d’expression.',
+                  'Travailler la posture, la respiration et le visage.',
+                  'Inventer des mouvements.',
+                  'Des jeux d’expression.',
                 ],
               },
               {
                 title: 'Éducateur',
-                lines: ['Prévoyez un petit imprévu pendant les sorties.', 'Jouez pour le plaisir, sans compter les points.'],
+                lines: ['Glisser un petit imprévu dans les sorties.', 'Jouer pour le plaisir, sans compter les points.'],
               },
               {
                 title: 'Psychologue',
-                lines: ['Travaillez le [[perfectionnisme]].', 'Entraînez le Match + 1 en groupe.'],
+                lines: ['Travail sur le [[perfectionnisme]].', 'Entraînement au Match + 1 en groupe.'],
               },
               {
                 title: 'Médecin',
-                lines: ['Repérez le profil.', 'Évaluez le risque.', 'Coordonnez l’équipe.'],
+                lines: ['Repérer le profil.', 'Évaluer le risque.', 'Coordonner l’équipe.'],
               },
             ],
           },
@@ -447,7 +447,7 @@ export const parties: Part[] = [
           },
           {
             kind: 'text',
-            lines: ['Posez la question directement.', 'Parler du suicide ne donne pas l’idée du suicide.'],
+            lines: ['Poser la question directement.', 'Parler du suicide ne donne pas l’idée du suicide.'],
           },
           {
             kind: 'say',
@@ -502,23 +502,23 @@ export const parties: Part[] = [
             kind: 'cards',
             cards: [
               {
-                title: 'Soyez actif',
-                lines: ['Parlez, réagissez, proposez.', 'Un soignant silencieux inquiète la personne.'],
+                title: 'Être actif',
+                lines: ['Parler, réagir, proposer.', 'Un soignant silencieux inquiète la personne.'],
               },
               {
-                title: 'Cherchez à comprendre',
-                lines: ['Demandez ce qui s’est passé juste avant.', 'Restez curieux, sans juger.'],
+                title: 'Chercher à comprendre',
+                lines: ['Demander ce qui s’est passé juste avant.', 'Rester curieux, sans juger.'],
               },
               {
-                title: 'Reconnaissez l’émotion',
-                lines: ['Dites que sa colère ou sa peur se comprend.', 'Parlez quand même du geste.'],
+                title: 'Reconnaître l’émotion',
+                lines: ['Dire que sa colère ou sa peur se comprend.', 'Parler quand même du geste.'],
               },
               {
-                title: 'Expliquez le trouble',
+                title: 'Expliquer le trouble',
                 lines: [
-                  'Nommez le diagnostic.',
-                  'Expliquez l’[[hypersensibilite|hypersensibilité au rejet]].',
-                  'Dites que la plupart des personnes vont mieux.',
+                  'Nommer le diagnostic.',
+                  'Expliquer l’[[hypersensibilite|hypersensibilité au rejet]].',
+                  'Dire que la plupart des personnes vont mieux.',
                 ],
               },
               {
@@ -526,8 +526,8 @@ export const parties: Part[] = [
                 lines: ['Travail, études, activités d’abord.', 'Les relations amoureuses ensuite.'],
               },
               {
-                title: 'Restez vous-même',
-                lines: ['Dites votre inquiétude, sincèrement.', 'Gardez vos limites.', 'Le soignant ne peut pas tout régler.'],
+                title: 'Rester soi-même',
+                lines: ['Dire son inquiétude, sincèrement.', 'Garder ses limites.', 'Le soignant ne peut pas tout régler.'],
               },
             ],
           },
@@ -567,28 +567,28 @@ export const parties: Part[] = [
                 name: 'En lien',
                 art: 'ill-connecte',
                 feels: ['Elle se sent soutenue.', 'Elle coopère.', 'Elle guette le moindre signe de rejet.'],
-                team: ['Gardez un lien régulier et prévisible.', 'Prévenez à l’avance de vos absences.'],
+                team: ['Garder un lien régulier et prévisible.', 'Prévenir à l’avance des absences.'],
               },
               {
                 id: 'menacee',
                 name: 'Menacée',
                 art: 'ill-menace',
                 feels: ['Un rejet survient, réel ou ressenti.', 'Colère, angoisse, appels à l’aide.', 'Parfois un geste contre soi.'],
-                team: ['Restez calme et présent.', 'Nommez l’émotion.', 'Cherchez ce qui a déclenché la crise.'],
+                team: ['Rester calme et présent.', 'Nommer l’émotion.', 'Chercher ce qui a déclenché la crise.'],
               },
               {
                 id: 'seule',
                 name: 'Seule',
                 art: 'ill-seul',
                 feels: ['Elle se sent abandonnée.', 'Elle agit sans réfléchir.', 'Elle peut se méfier de tout.'],
-                team: ['Rassurez par votre présence.', 'Baissez le bruit et la lumière.', 'Vérifiez sa sécurité.'],
+                team: ['Rassurer par sa présence.', 'Baisser le bruit et la lumière.', 'Vérifier sa sécurité.'],
               },
               {
                 id: 'desespoir',
                 name: 'Désespoir',
                 art: 'ill-desespoir',
                 feels: ['Elle se sent sans valeur et sans soutien.', 'Le risque de suicide est le plus élevé.'],
-                team: ['Évaluez le danger tout de suite.', 'Ne la laissez pas seule.', 'Appelez le médecin.'],
+                team: ['Évaluer le danger tout de suite.', 'Rester avec elle.', 'Appeler le médecin.'],
               },
             ],
           },
@@ -623,7 +623,7 @@ export const parties: Part[] = [
             steps: [
               {
                 title: 'Faire le point',
-                lines: ['Comment s’est passée la semaine ?', 'Vérifiez la sécurité.'],
+                lines: ['Comment s’est passée la semaine ?', 'Vérifier la sécurité.'],
                 say: '« Depuis jeudi, avez-vous pensé à vous faire du mal ? »',
               },
               {
@@ -633,7 +633,7 @@ export const parties: Part[] = [
               },
               {
                 title: 'Retracer l’événement',
-                lines: ['Utilisez les 4 états.', 'Trouvez le moment du rejet.'],
+                lines: ['S’appuyer sur les 4 états.', 'Trouver le moment du rejet.'],
                 say: '« Quand elle n’a pas répondu, vous vous êtes senti seul ? »',
               },
               {
@@ -643,7 +643,7 @@ export const parties: Part[] = [
               },
               {
                 title: 'Fixer une petite tâche',
-                lines: ['Une seule tâche, simple à vérifier.', 'Vérifiez-la à l’entretien suivant.'],
+                lines: ['Une seule tâche, simple à vérifier.', 'La vérifier à l’entretien suivant.'],
                 say: '« D’ici mardi, appelez la mission locale. »',
               },
             ],
@@ -660,32 +660,32 @@ export const parties: Part[] = [
             kind: 'steps',
             steps: [
               {
-                title: 'Restez calme',
-                lines: ['Parlez lentement, à voix basse.', 'Gardez une distance sûre.'],
+                title: 'Rester calme',
+                lines: ['Parler lentement, à voix basse.', 'Garder une distance sûre.'],
               },
               {
-                title: 'Nommez l’émotion',
-                lines: ['Montrez que vous restez.'],
+                title: 'Nommer l’émotion',
+                lines: ['Montrer que vous restez.'],
                 say: '« Vous êtes très en colère. Je reste là. »',
               },
               {
-                title: 'Cherchez le déclencheur',
+                title: 'Chercher le déclencheur',
                 lines: ['Le plus souvent, un rejet réel ou ressenti.'],
                 say: '« Que s’est-il passé juste avant ? »',
               },
               {
-                title: 'Évaluez le danger',
+                title: 'Évaluer le danger',
                 lines: [
                   'Idées de mort ? Projet précis ? Moyens à portée ?',
                   'Alcool ou drogue ? Perte récente ?',
-                  'Danger élevé : appelez le médecin.',
+                  'Danger élevé : appeler le médecin.',
                 ],
               },
               {
-                title: 'Reprenez à froid',
+                title: 'Reprendre à froid',
                 lines: [
-                  'Le lendemain, retracez la crise avec la personne.',
-                  'Mettez à jour le [[plan-crise|plan de crise]] ensemble.',
+                  'Le lendemain, retracer la crise avec la personne.',
+                  'Mettre à jour le [[plan-crise|plan de crise]] ensemble.',
                 ],
               },
             ],
@@ -722,7 +722,7 @@ export const parties: Part[] = [
             lines: [
               'Toute l’équipe utilise les mêmes mots et les mêmes règles.',
               'Les décisions importantes se prennent en équipe.',
-              'Prévenez la personne des absences et des changements.',
+              'La personne est prévenue des absences et des changements.',
             ],
           },
           {
@@ -730,23 +730,23 @@ export const parties: Part[] = [
             cards: [
               {
                 title: 'Infirmier',
-                lines: ['Menez des entretiens courts, en 5 temps.', 'Écrivez le plan de crise avec la personne.'],
+                lines: ['Entretiens courts, en 5 temps.', 'Plan de crise écrit avec la personne.'],
               },
               {
                 title: 'Aide-soignant',
                 lines: [
-                  'Restez présent, calme et régulier.',
-                  'Repérez l’état de la personne : en lien, menacée, seule.',
-                  'Prévenez vite l’équipe.',
+                  'Présence calme et régulière.',
+                  'Repérer l’état de la personne : en lien, menacée, seule.',
+                  'Prévenir vite l’équipe.',
                 ],
               },
               {
                 title: 'Médecin',
-                lines: ['Annoncez et expliquez le diagnostic.', 'Évaluez la sécurité.', 'Limitez les médicaments.'],
+                lines: ['Annoncer et expliquer le diagnostic.', 'Évaluer la sécurité.', 'Limiter les médicaments.'],
               },
               {
                 title: 'Psychologue',
-                lines: ['Retracez les crises avec la personne.', 'Proposez une thérapie adaptée, si besoin.'],
+                lines: ['Retracer les crises avec la personne.', 'Proposer une thérapie adaptée, si besoin.'],
               },
               {
                 title: 'Assistant social',
@@ -754,7 +754,7 @@ export const parties: Part[] = [
               },
               {
                 title: 'Ergothérapeute et éducateur',
-                lines: ['Organisez la journée avec la personne.', 'Soutenez un projet d’activité ou de travail.'],
+                lines: ['Organiser la journée avec la personne.', 'Soutenir un projet d’activité ou de travail.'],
               },
             ],
           },

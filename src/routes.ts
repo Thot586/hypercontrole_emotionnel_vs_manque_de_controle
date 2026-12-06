@@ -59,13 +59,13 @@ export const VIEWS: View[] = [
     id: 'jeu',
     volet: 2,
     num: 2,
-    title: 'L’affirmation et le jeu des bâtonnets',
+    title: 'Une méthode aide-t-elle à réussir ?',
     short: 'Le jeu',
     tone: 'var(--warn)',
     art: 'ill-sticks',
     contents: [
-      { id: 'jeu', title: 'L’affirmation' },
-      { id: 'jeu', title: 'Le jeu des bâtonnets' },
+      { id: 'jeu', title: 'L’hypothèse' },
+      { id: 'jeu', title: 'Le jeu des bâtonnets, pour la vérifier' },
     ],
   },
   {

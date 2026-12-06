@@ -285,7 +285,7 @@ function BlockView({ block: b }: { block: Block }) {
               ]}
               as="div"
             />
-            <p className="fig99__end">{fr('Dites cet espoir à la personne : il fait partie du soin.')}</p>
+            <p className="fig99__end">{fr('Cet espoir, dit à la personne, fait partie du soin.')}</p>
             <p className="fig99__legend">
               {fr('1 bonhomme = 1 personne. En couleur : au moins 2 ans sans le trouble. Source : Zanarini et collègues, 2012.')}
             </p>

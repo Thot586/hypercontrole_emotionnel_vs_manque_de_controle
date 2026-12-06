@@ -12,6 +12,7 @@ import {
   autoUpdate,
   safePolygon,
   FloatingPortal,
+  useTransitionStyles,
 } from '@floating-ui/react';
 import { glossaireParId } from '../content/glossaire';
 import { fr } from '../lib/text';
@@ -41,6 +42,10 @@ export function Term({ id, label }: { id: string; label?: string }) {
   const dismiss = useDismiss(context);
   const role = useRole(context, { role: 'tooltip' });
   const { getReferenceProps, getFloatingProps } = useInteractions([hover, focus, dismiss, role]);
+  const { isMounted, styles } = useTransitionStyles(context, {
+    duration: { open: 150, close: 100 },
+    initial: { opacity: 0, transform: 'translateY(4px) scale(0.98)' },
+  });
 
   if (!entry) return <>{label ?? id}</>;
 
@@ -62,9 +67,10 @@ export function Term({ id, label }: { id: string; label?: string }) {
       >
         {label ?? fr(defaultLabel(entry.term))}
       </a>
-      {open && (
+      {isMounted && (
         <FloatingPortal>
-          <div ref={refs.setFloating} className="tip" style={floatingStyles} {...getFloatingProps()}>
+          <div ref={refs.setFloating} style={{ ...floatingStyles, zIndex: 80 }} {...getFloatingProps()}>
+          <div className="tip" style={styles}>
             <div className="tip__term">{fr(entry.term)}</div>
             {entry.full && <div className="tip__full">{fr(entry.full)}</div>}
             <div className="lines">
@@ -74,7 +80,8 @@ export function Term({ id, label }: { id: string; label?: string }) {
                 </span>
               ))}
             </div>
-            <div className="tip__go">Cliquez pour ouvrir le glossaire.</div>
+            <div className="tip__go">Un clic ouvre le glossaire.</div>
+          </div>
           </div>
         </FloatingPortal>
       )}

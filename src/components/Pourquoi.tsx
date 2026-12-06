@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { pourquoi } from '../content/pourquoi';
 import { Lines, fr, rich } from '../lib/text';
 import { Doodle } from './Doodle';
@@ -22,15 +22,14 @@ function Head({ num, children }: { num: number; children: React.ReactNode }) {
 /** Temps 1 : la question du volet, puis le tableau à remplir avec le public. */
 export function TableauView() {
   return (
-    <article className="view" aria-labelledby="view-title">
+    <article className="view view--tableau" aria-labelledby="view-title">
       <Crumbs view="tableau" />
       <div className="question">
         <p className="question__q">{fr(pourquoi.title)}</p>
         <Lines lines={pourquoi.lead} className="question__lead" />
       </div>
       <Head num={1}>{fr(tableau.title)}</Head>
-      <Lines lines={tableau.hint} className="block__lead" />
-      <Tableau />
+      <Tableau hint={tableau.hint[0]} />
       <Pager view="tableau" />
     </article>
   );
@@ -39,21 +38,38 @@ export function TableauView() {
 /** Temps 2 : l'affirmation, puis le jeu. */
 export function JeuView() {
   const [on, setOn] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
+
+  // Au lancement, le jeu vient se placer sous la barre, à la taille de l'écran.
+  useEffect(() => {
+    if (!on) return;
+    setLoaded(false);
+    requestAnimationFrame(() => {
+      const el = frame.current;
+      const nav = document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 0;
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - nav - 8, behavior: 'smooth' });
+    });
+  }, [on]);
+
   return (
     <article className="view" aria-labelledby="view-title">
       <Crumbs view="jeu" />
-      <Head num={2}>L’affirmation</Head>
+      <Head num={2}>{fr(jeu.question)}</Head>
       <blockquote className="claim">
+        <span className="claim__kicker">{fr(jeu.kicker)}</span>
         <p>{rich(jeu.affirmation)}</p>
       </blockquote>
 
       <section className="game" aria-labelledby="game-title">
         <div className="game__head">
           <Doodle id="ill-sticks" />
-          <h2 className="game__title" id="game-title">
-            {fr(jeu.title)}
-          </h2>
+          <div className="game__titles">
+            <h2 className="game__title" id="game-title">
+              {fr(jeu.title)}
+            </h2>
+            <p className="game__sub">{fr(jeu.sub)}</p>
+          </div>
           <div className="game__actions">
             {!on ? (
               <button type="button" className="btn btn--primary btn--big" onClick={() => setOn(true)}>
@@ -78,8 +94,20 @@ export function JeuView() {
           </div>
         </div>
         {on && (
-          <div className="game__frame" ref={frame}>
-            <iframe src={jeu.url} title="Le jeu des bâtonnets" allow="fullscreen; autoplay" allowFullScreen />
+          <div className="game__frame" ref={frame} data-loaded={loaded}>
+            {!loaded && (
+              <p className="game__loading" role="status">
+                <span className="spinner" aria-hidden="true" />
+                Chargement du jeu
+              </p>
+            )}
+            <iframe
+              src={jeu.url}
+              title="Le jeu des bâtonnets"
+              allow="fullscreen; autoplay"
+              allowFullScreen
+              onLoad={() => setLoaded(true)}
+            />
           </div>
         )}
       </section>

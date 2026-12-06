@@ -27,6 +27,8 @@ export function App() {
   // Sous-parties ouvertes : gardées d'une vue à l'autre.
   const [open, setOpen] = useState<OpenMap>({});
   const [visited, setVisited] = useState<Set<string>>(loadVisited);
+  // Parties cochées pendant cette visite : leur coche apparaît avec une petite animation.
+  const [fresh, setFresh] = useState<Set<string>>(new Set());
 
   const onEnter = useCallback((r: Route) => {
     if (r.target) setOpen((o) => ({ ...o, [r.target as string]: true }));
@@ -39,6 +41,7 @@ export function App() {
     setVisited((s) => {
       if (s.has(route.view)) return s;
       const n = new Set(s).add(route.view);
+      setFresh((f) => new Set(f).add(route.view));
       try {
         sessionStorage.setItem(VUES, JSON.stringify([...n]));
       } catch {
@@ -77,7 +80,7 @@ export function App() {
       <a className="skip" href="#contenu">
         Aller au contenu
       </a>
-      <NavBar route={route} visited={visited} go={go} />
+      <NavBar route={route} visited={visited} fresh={fresh} go={go} />
       <div className="page">
         <main id="contenu" className="wrap">
           {route.view === 'accueil' && <Accueil visited={visited} />}

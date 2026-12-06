@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { pourquoi } from '../content/pourquoi';
 import { fr } from '../lib/text';
 import { Doodle } from './Doodle';
@@ -65,9 +65,26 @@ function Adder({ label, onAdd }: { label: string; onAdd: (t: string) => void }) 
   );
 }
 
-function IdeaItem({ idea, onSave, onDelete }: { idea: Idea; onSave: (t: string) => void; onDelete: () => void }) {
+function IdeaItem({
+  idea,
+  fresh,
+  onSave,
+  onDelete,
+}: {
+  idea: Idea;
+  fresh: boolean;
+  onSave: (t: string) => void;
+  onDelete: () => void;
+}) {
+  const [leaving, setLeaving] = useState(false);
+  // La ligne s'efface en douceur avant de disparaître.
+  const remove = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return onDelete();
+    setLeaving(true);
+    window.setTimeout(onDelete, 150);
+  };
   return (
-    <li className="idea">
+    <li className={`idea${fresh ? ' is-new' : ''}${leaving ? ' is-leaving' : ''}`}>
       <div
         className="idea__text"
         contentEditable="plaintext-only"
@@ -76,7 +93,7 @@ function IdeaItem({ idea, onSave, onDelete }: { idea: Idea; onSave: (t: string) 
         aria-label="Modifier cette idée"
         onBlur={(e) => {
           const t = (e.currentTarget.textContent ?? '').trim();
-          if (!t) onDelete();
+          if (!t) remove();
           else if (t !== idea.text) onSave(t);
         }}
         onKeyDown={(e) => {
@@ -88,7 +105,7 @@ function IdeaItem({ idea, onSave, onDelete }: { idea: Idea; onSave: (t: string) 
       >
         {idea.text}
       </div>
-      <button type="button" className="icon-btn idea__del" onClick={onDelete} aria-label={`Supprimer : ${idea.text}`} title="Supprimer">
+      <button type="button" className="icon-btn idea__del" onClick={remove} aria-label={`Supprimer : ${idea.text}`} title="Supprimer">
         <Icon name="trash" />
       </button>
     </li>
@@ -99,9 +116,12 @@ function IdeaItem({ idea, onSave, onDelete }: { idea: Idea; onSave: (t: string) 
  * Tableau à remplir avec le public : 2 colonnes, 2 lignes.
  * Les idées restent dans ce navigateur. Impression en A4 paysage, couleurs gardées.
  */
-export function Tableau() {
+export function Tableau({ hint }: { hint: string }) {
   const [board, setBoard] = useState<Board>(load);
   const [saved, setSaved] = useState<'ok' | 'off'>('ok');
+  const [fresh, setFresh] = useState<string | null>(null);
+  const [tick, setTick] = useState(0);
+  const first = useRef(true);
   const [confirm, setConfirm] = useState(false);
   const [big, setBig] = useState(false);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -110,10 +130,19 @@ export function Tableau() {
     try {
       localStorage.setItem(KEY, JSON.stringify(board));
       setSaved('ok');
+      // Petite confirmation « Enregistré », sauf au chargement de la page.
+      if (!first.current) setTick((t) => t + 1);
     } catch {
       setSaved('off');
     }
+    first.current = false;
   }, [board]);
+
+  useEffect(() => {
+    if (!tick) return;
+    const t = window.setTimeout(() => setTick(0), 1600);
+    return () => window.clearTimeout(t);
+  }, [tick]);
 
   const count = Object.values(board).reduce((n, l) => n + l.length, 0);
 
@@ -147,6 +176,36 @@ export function Tableau() {
     };
   }, [big]);
 
+  // Les 4 cases se partagent la hauteur de l'écran sous les en-têtes :
+  // page en haut, tout le tableau est visible, quelle que soit la taille de l'écran.
+  useLayoutEffect(() => {
+    const board = boardRef.current;
+    if (!board) return;
+    const fit = () => {
+      if (window.innerWidth <= 820) {
+        board.style.removeProperty('--cell-h');
+        return;
+      }
+      const head = board.querySelector('.quad thead');
+      if (!head) return;
+      // En grand, le tableau couvre l'écran : la mesure part du haut du tableau lui-même.
+      const below = big ? head.getBoundingClientRect().bottom : head.getBoundingClientRect().bottom + window.scrollY;
+      const pad = parseFloat(getComputedStyle(board).paddingBottom) || 0;
+      const avail = window.innerHeight - below - pad - 24;
+      board.style.setProperty('--cell-h', `${Math.round(Math.max(70, Math.min(420, avail / 2 - 10)))}px`);
+    };
+    fit();
+    document.fonts.ready.then(fit);
+    const t = window.setTimeout(fit, 350);
+    window.addEventListener('resize', fit);
+    document.addEventListener('fullscreenchange', fit);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('resize', fit);
+      document.removeEventListener('fullscreenchange', fit);
+    };
+  }, [big]);
+
   const print = () => {
     document.body.classList.add('print-tableau');
     const done = () => {
@@ -166,9 +225,16 @@ export function Tableau() {
 
       <div className="board__bar">
         <p className="board__status" aria-live="polite">
-          {saved === 'ok'
-            ? fr(`${count} idée${count > 1 ? 's' : ''}. Le tableau reste dans ce navigateur.`)
-            : 'Ce navigateur ne garde pas le tableau. Imprimez-le avant de fermer la page.'}
+          <span className="board__hint">{fr(hint)}</span>
+          <span className="board__count">
+            {saved === 'ok'
+              ? fr(`${count} idée${count > 1 ? 's' : ''}, gardée${count > 1 ? 's' : ''} dans ce navigateur.`)
+              : 'Ce navigateur ne garde pas le tableau. Imprimez-le avant de fermer la page.'}
+            <span className={`saved${tick ? ' is-on' : ''}`} aria-hidden={!tick}>
+              <Icon name="check" />
+              Enregistré
+            </span>
+          </span>
         </p>
         <button type="button" className="btn" onClick={toggleBig}>
           <Icon name={big ? 'collapse' : 'expand'} />
@@ -235,13 +301,21 @@ export function Tableau() {
                           <IdeaItem
                             key={idea.id}
                             idea={idea}
+                            fresh={fresh === idea.id}
                             onSave={(t) => update(cell, (l) => l.map((x) => (x.id === idea.id ? { ...x, text: t } : x)))}
                             onDelete={() => update(cell, (l) => l.filter((x) => x.id !== idea.id))}
                           />
                         ))}
                       </ul>
                     )}
-                    <Adder label={label} onAdd={(t) => update(cell, (l) => [...l, { id: uid(), text: t }])} />
+                    <Adder
+                      label={label}
+                      onAdd={(t) => {
+                        const id = uid();
+                        setFresh(id);
+                        update(cell, (l) => [...l, { id, text: t }]);
+                      }}
+                    />
                   </td>
                 );
               })}

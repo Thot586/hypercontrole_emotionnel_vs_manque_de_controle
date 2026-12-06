@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { fr } from '../lib/text';
 import { atBottom, pageDown } from '../lib/paging';
 import { neighbours, type ViewId } from '../routes';
@@ -11,6 +11,9 @@ import { Icon } from './Icon';
  */
 export function PageStepper({ view, go }: { view: ViewId; go: (hash: string) => void }) {
   const [end, setEnd] = useState(false);
+  const [nudge, setNudge] = useState(false);
+  const was = useRef<boolean>(false);
+  const prevView = useRef(view);
   const { next } = neighbours(view);
 
   useEffect(() => {
@@ -27,12 +30,28 @@ export function PageStepper({ view, go }: { view: ViewId; go: (hash: string) => 
     };
   }, [view]);
 
+  // Un petit élan quand le bouton devient « Partie suivante » (pas au changement de vue).
+  useEffect(() => {
+    if (prevView.current !== view) {
+      prevView.current = view;
+      was.current = end;
+      return;
+    }
+    const before = was.current;
+    was.current = end;
+    if (before === false && end) {
+      setNudge(true);
+      const t = window.setTimeout(() => setNudge(false), 320);
+      return () => window.clearTimeout(t);
+    }
+  }, [end, view]);
+
   if (end && !next) return null;
   const label = end && next ? `Partie suivante : ${next.short}` : 'Écran suivant';
   return (
     <button
       type="button"
-      className={`stepper${end ? ' stepper--next' : ''}`}
+      className={`stepper${end ? ' stepper--next' : ''}${nudge ? ' is-nudge' : ''}`}
       onClick={() => {
         if (!pageDown() && next) go(`#${next.id}`);
       }}
