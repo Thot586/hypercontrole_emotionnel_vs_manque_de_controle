@@ -13,7 +13,6 @@ export const pourquoi = {
     id: 'tableau',
     short: 'Le tableau',
     title: 'Apports et limites d’une méthode systématisée',
-    hint: ['Une idée par ligne. Le tableau s’agrandit tout seul.'],
     columns: [
       { id: 'apporte', title: 'Ce qu’elle apporte', art: 'ico-sprout' as ArtId },
       { id: 'complique', title: 'Ce qu’elle complique', art: 'ico-puzzle' as ArtId },

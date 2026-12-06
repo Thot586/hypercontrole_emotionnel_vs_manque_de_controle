@@ -36,6 +36,17 @@ const banned = [
   /plutôt que/i,
   /un excellent point de départ/i,
   /cet espace permet/i,
+  // Mode d'emploi de la page : les lecteurs le voient, inutile de l'écrire.
+  /s[’']agrandit/i,
+  /un clic/i,
+  /cliquez/i,
+  /selon vos besoins/i,
+  /servent? d[’']exemples?/i,
+  /ce schéma/i,
+  /flèches? du clavier/i,
+  /mots surlignés/i,
+  /enregistré/i,
+  /ce qu[’']il faut écrire/i,
 ];
 
 let problems = 0;

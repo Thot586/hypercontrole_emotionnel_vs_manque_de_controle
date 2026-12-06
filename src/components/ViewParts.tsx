@@ -69,9 +69,6 @@ export function Pager({ view }: { view: ViewId }) {
       ) : (
         <span />
       )}
-      <p className="pager__keys">
-        {fr('Entrée ou → : écran suivant. En bas de la page : partie suivante.')}
-      </p>
     </nav>
   );
 }

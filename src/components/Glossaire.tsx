@@ -26,7 +26,6 @@ export function GlossaireView({ target }: { target: string | null }) {
         <Doodle id="ico-book" />
         <div>
           <ViewTitle className="block__title">Glossaire</ViewTitle>
-          <p className="block__lead">{fr('Les mots surlignés dans le texte, expliqués.')}</p>
         </div>
       </header>
 

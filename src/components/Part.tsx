@@ -87,7 +87,6 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
         {part.intro && <Blocks blocks={part.intro} />}
 
         <div className="part__tools">
-          <p className="part__count">{fr(`${part.sections.length} sous-parties, à ouvrir selon vos besoins.`)}</p>
           <button
             type="button"
             className="btn btn--quiet"

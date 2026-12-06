@@ -80,7 +80,6 @@ export function Term({ id, label }: { id: string; label?: string }) {
                 </span>
               ))}
             </div>
-            <div className="tip__go">Un clic ouvre le glossaire.</div>
           </div>
           </div>
         </FloatingPortal>

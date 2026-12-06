@@ -24,8 +24,8 @@ export type View = {
 const TONE = { oc: 'var(--oc)', uc: 'var(--uc)', neutral: 'var(--nt)' } as const;
 
 export const VOLETS = {
-  1: { num: 1, label: 'Comment', title: 'Comment accompagner', lead: 'À lire seul, une partie à la fois.' },
-  2: { num: 2, label: 'Pourquoi', title: 'Pourquoi suivre une méthode systématisée ?', lead: 'Présenté à l’oral, en 3 temps.' },
+  1: { num: 1, label: 'Comment', title: 'Comment accompagner' },
+  2: { num: 2, label: 'Pourquoi', title: 'Pourquoi suivre une méthode systématisée ?' },
 } as const;
 
 export const VIEWS: View[] = [

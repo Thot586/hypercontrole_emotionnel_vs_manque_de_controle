@@ -555,8 +555,8 @@ export const parties: Part[] = [
           {
             kind: 'text',
             lines: [
-              'Ce schéma montre ce que vit la personne face à un rejet.',
-              'Il aide à retracer une crise avec elle.',
+              'Face à un rejet, la personne passe souvent par 4 états.',
+              'Les retracer avec elle aide à comprendre la crise.',
             ],
           },
           {

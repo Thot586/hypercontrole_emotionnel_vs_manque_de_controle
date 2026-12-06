@@ -1391,7 +1391,7 @@
 .part__tools {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
   margin-bottom: -0.5rem;

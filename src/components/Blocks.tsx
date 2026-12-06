@@ -308,7 +308,7 @@ function BlockView({ block: b }: { block: Block }) {
               </article>
             ))}
           </div>
-          <p className="cases__note">{fr('Mme R. et M. K. sont des cas fictifs. Ils servent d’exemples dans tout le guide.')}</p>
+          <p className="cases__note">{fr('Mme R. et M. K. sont des cas fictifs.')}</p>
         </div>
       );
   }

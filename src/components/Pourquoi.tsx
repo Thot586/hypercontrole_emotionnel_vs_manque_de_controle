@@ -29,7 +29,7 @@ export function TableauView() {
         <Lines lines={pourquoi.lead} className="question__lead" />
       </div>
       <Head num={1}>{fr(tableau.title)}</Head>
-      <Tableau hint={tableau.hint[0]} />
+      <Tableau />
       <Pager view="tableau" />
     </article>
   );

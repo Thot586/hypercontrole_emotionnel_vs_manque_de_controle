@@ -75,7 +75,6 @@ export function Accueil({ visited }: { visited: Set<string> }) {
                   <h3 className="toc__vtitle" id={`toc-v${n}`}>
                     {fr(VOLETS[n].title)}
                   </h3>
-                  <p className="toc__vlead">{fr(VOLETS[n].lead)}</p>
                 </div>
               </header>
               <ol className="toc__list">
@@ -119,7 +118,7 @@ export function Accueil({ visited }: { visited: Set<string> }) {
           <Doodle id="ico-book" />
           <span>
             <span className="toc-card__title">{fr(viewById.glossaire.title)}</span>
-            <span className="toc-gloss__lead">{fr('Les mots surlignés dans le texte, expliqués. Les références citées.')}</span>
+            <span className="toc-gloss__lead">{fr('Définitions des mots difficiles. Références citées.')}</span>
           </span>
           <span className="toc-card__go" aria-hidden="true">
             <Icon name="right" />

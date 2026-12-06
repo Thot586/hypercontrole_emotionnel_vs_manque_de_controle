@@ -116,7 +116,7 @@ function IdeaItem({
  * Tableau à remplir avec le public : 2 colonnes, 2 lignes.
  * Les idées restent sur cet ordinateur, rien n'est envoyé. Impression en A4 paysage, couleurs gardées.
  */
-export function Tableau({ hint }: { hint: string }) {
+export function Tableau() {
   const [board, setBoard] = useState<Board>(load);
   const [saved, setSaved] = useState<'ok' | 'off'>('ok');
   const [fresh, setFresh] = useState<string | null>(null);
@@ -214,12 +214,7 @@ export function Tableau({ hint }: { hint: string }) {
 
       <div className="board__bar">
         <p className="board__status" aria-live="polite">
-          <span className="board__hint">{fr(hint)}</span>
-          <span className="board__count">
-            {saved === 'ok'
-              ? fr(`${count} idée${count > 1 ? 's' : ''} au tableau.`)
-              : 'Le tableau disparaîtra à la fermeture de la page. Imprimez-le avant.'}
-          </span>
+          {saved === 'off' && 'Le tableau disparaîtra à la fermeture de la page. Imprimez-le avant.'}
         </p>
         <button type="button" className="btn" onClick={toggleBig}>
           <Icon name={big ? 'collapse' : 'expand'} />

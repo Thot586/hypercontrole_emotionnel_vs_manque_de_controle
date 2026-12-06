@@ -15,6 +15,9 @@ React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/de
 - Ton assertif, jamais directif : le lien est envoyé à des collègues. Gestes à l'infinitif
   (« Poser la question directement. »), descriptions plutôt qu'ordres (« Ce qui facilite la transmission »).
   Aucun jugement implicite sur les pratiques des collègues, aucun mot qui évoque une surveillance (« enregistré »).
+- Aucun mode d'emploi de la page dans le texte : ce que le lecteur voit ou découvre en l'utilisant
+  ne s'écrit pas (« le tableau s'agrandit tout seul », « un clic ouvre le glossaire », « à ouvrir selon vos besoins »,
+  « les flèches du clavier… », « ce schéma montre… »). Même rejet que les traces de document de travail.
 - `npm run check:text` vérifie une partie de ces règles. La CI le lance avant chaque publication.
 
 ## Navigation
