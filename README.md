@@ -30,7 +30,7 @@ Un glossaire explique les mots surlignés. Les sources suivent le glossaire.
 
 - Écrire une idée, puis Entrée. Maj + Entrée passe à la ligne.
 - Cliquer sur une idée pour la modifier. La corbeille la supprime.
-- Le tableau reste dans le navigateur qui l'a rempli.
+- Les idées restent sur l'ordinateur qui a rempli le tableau. Rien n'est envoyé.
 - « Afficher en grand » le met en plein écran pour la séance.
 - « Imprimer le tableau » n'imprime que lui, en A4 paysage, couleurs gardées.
 

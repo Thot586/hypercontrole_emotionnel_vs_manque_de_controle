@@ -114,14 +114,12 @@ function IdeaItem({
 
 /**
  * Tableau à remplir avec le public : 2 colonnes, 2 lignes.
- * Les idées restent dans ce navigateur. Impression en A4 paysage, couleurs gardées.
+ * Les idées restent sur cet ordinateur, rien n'est envoyé. Impression en A4 paysage, couleurs gardées.
  */
 export function Tableau({ hint }: { hint: string }) {
   const [board, setBoard] = useState<Board>(load);
   const [saved, setSaved] = useState<'ok' | 'off'>('ok');
   const [fresh, setFresh] = useState<string | null>(null);
-  const [tick, setTick] = useState(0);
-  const first = useRef(true);
   const [confirm, setConfirm] = useState(false);
   const [big, setBig] = useState(false);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -130,19 +128,10 @@ export function Tableau({ hint }: { hint: string }) {
     try {
       localStorage.setItem(KEY, JSON.stringify(board));
       setSaved('ok');
-      // Petite confirmation « Enregistré », sauf au chargement de la page.
-      if (!first.current) setTick((t) => t + 1);
     } catch {
       setSaved('off');
     }
-    first.current = false;
   }, [board]);
-
-  useEffect(() => {
-    if (!tick) return;
-    const t = window.setTimeout(() => setTick(0), 1600);
-    return () => window.clearTimeout(t);
-  }, [tick]);
 
   const count = Object.values(board).reduce((n, l) => n + l.length, 0);
 
@@ -228,12 +217,8 @@ export function Tableau({ hint }: { hint: string }) {
           <span className="board__hint">{fr(hint)}</span>
           <span className="board__count">
             {saved === 'ok'
-              ? fr(`${count} idée${count > 1 ? 's' : ''}, gardée${count > 1 ? 's' : ''} dans ce navigateur.`)
-              : 'Ce navigateur ne garde pas le tableau. Imprimez-le avant de fermer la page.'}
-            <span className={`saved${tick ? ' is-on' : ''}`} aria-hidden={!tick}>
-              <Icon name="check" />
-              Enregistré
-            </span>
+              ? fr(`${count} idée${count > 1 ? 's' : ''} au tableau.`)
+              : 'Le tableau disparaîtra à la fermeture de la page. Imprimez-le avant.'}
           </span>
         </p>
         <button type="button" className="btn" onClick={toggleBig}>

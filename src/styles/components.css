@@ -3422,33 +3422,6 @@ html[data-dir='prev']::view-transition-new(page) {
   gap: 0.25rem 0.75rem;
 }
 
-.saved {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0 0.55rem;
-  border-radius: 999px;
-  background: var(--ok-tint);
-  color: var(--ok);
-  font-weight: 700;
-  opacity: 0;
-  transform: translateY(2px);
-  transition:
-    opacity var(--t-fast) var(--ease-in),
-    transform var(--t-fast) var(--ease-in);
-}
-
-.saved.is-on {
-  opacity: 1;
-  transform: none;
-  transition-timing-function: var(--ease);
-}
-
-.saved svg {
-  width: 1rem;
-  height: 1rem;
-}
-
 /* L'hypothèse */
 .claim__kicker {
   display: inline-block;
@@ -3614,8 +3587,7 @@ html[data-dir='prev']::view-transition-new(page) {
     position: static;
     box-shadow: none;
   }
-  .nav__progress,
-  .saved {
+  .nav__progress {
     display: none !important;
   }
 }

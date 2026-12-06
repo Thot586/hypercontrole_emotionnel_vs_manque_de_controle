@@ -13,7 +13,8 @@ React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/de
   ni antithèse « X plutôt que Y », ni « Du X au Y », ni slogan en 3 temps, ni réassurance creuse.
   Le fait concret, en mots du métier. Test : un collègue l'écrirait-il ainsi ?
 - Ton assertif, jamais directif : le lien est envoyé à des collègues. Gestes à l'infinitif
-  (« Poser la question directement. »), descriptions plutôt qu'ordres (« Une transmission utile contient… »).
+  (« Poser la question directement. »), descriptions plutôt qu'ordres (« Ce qui facilite la transmission »).
+  Aucun jugement implicite sur les pratiques des collègues, aucun mot qui évoque une surveillance (« enregistré »).
 - `npm run check:text` vérifie une partie de ces règles. La CI le lance avant chaque publication.
 
 ## Navigation

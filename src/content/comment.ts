@@ -164,12 +164,12 @@ export const parties: Part[] = [
       {
         id: 'transmettre',
         title: 'Transmettre à l’équipe',
-        summary: 'Ce qui rend une transmission utile, avec 2 exemples.',
+        summary: 'Les repères qui aident toute l’équipe, avec 2 exemples.',
         art: 'ico-clipboard',
         blocks: [
           {
             kind: 'list',
-            title: 'Une transmission utile contient',
+            title: 'Ce qui facilite la transmission',
             items: [
               'Des faits : ce que la personne a dit, fait, montré.',
               'Le profil observé : surcontrôle ou manque de contrôle.',
