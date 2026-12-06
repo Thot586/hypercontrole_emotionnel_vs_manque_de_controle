@@ -69,7 +69,9 @@ export function Pager({ view }: { view: ViewId }) {
       ) : (
         <span />
       )}
-      <p className="pager__keys">{fr('Les flèches ← et → du clavier changent aussi de partie.')}</p>
+      <p className="pager__keys">
+        {fr('Entrée ou → : écran suivant. En bas de la page : partie suivante.')}
+      </p>
     </nav>
   );
 }

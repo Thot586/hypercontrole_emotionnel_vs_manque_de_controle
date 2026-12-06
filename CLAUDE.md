@@ -19,7 +19,11 @@ React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/de
 - Une vue par partie, jamais tout le guide d'un coup : `src/routes.ts` liste les vues et leur ordre.
 - L'adresse garde une ancre simple : `#surcontrole` ouvre une partie, `#etats` ouvre la sous-partie,
   `#g-gpm` ouvre l'entrée du glossaire. Retour du navigateur : même vue, même position de lecture.
-- Barre fixe opaque, sans flou : volets, parties, précédent et suivant. Flèches ← → du clavier.
+- Barre fixe opaque, sans flou : volets, parties, « Écran suivant », précédent et suivant.
+- Lecture écran par écran (`src/lib/paging.ts`) : Entrée, →, Espace ou Page suivante descendent d'un écran,
+  en s'arrêtant au début d'un bloc ; en bas de la vue, la partie suivante s'ouvre. ← remonte.
+- Mise en page réglée sur la largeur et la hauteur de l'écran : titres et marges en `vh`,
+  barre plus fine sur écran bas, une seule ligne de barre sur téléphone à l'horizontale.
 
 ## Où sont les contenus
 

@@ -50,12 +50,13 @@ export function useRouter(onEnter: (r: Route) => void) {
   }, []);
 
   const go = useCallback(
-    (hash: string) => {
+    (hash: string, opts?: { end?: boolean }) => {
       const h = hash.startsWith('#') ? hash : `#${hash}`;
       // La position de lecture de la vue quittée est gardée dans l'historique.
       history.replaceState({ ...(history.state ?? {}), y: window.scrollY }, '');
       history.pushState({ y: 0 }, '', h);
-      commit(parseHash(h), 'push');
+      // `end` : arriver en bas de la vue, pour remonter écran par écran.
+      commit(parseHash(h), opts?.end ? 'pop' : 'push', opts?.end ? Number.MAX_SAFE_INTEGER : undefined);
     },
     [commit],
   );

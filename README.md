@@ -21,7 +21,9 @@ Un glossaire explique les mots surlignés. Les sources suivent le glossaire.
 
 - L'accueil donne le sommaire : chaque carte ouvre une partie, seule à l'écran.
 - La barre du haut reste visible : les 2 volets, les parties, précédent et suivant.
-- Les flèches ← et → du clavier passent d'une partie à l'autre.
+- Entrée, → ou le bouton « Écran suivant » font défiler écran par écran.
+  En bas de la page, ils ouvrent la partie suivante. ← remonte.
+- Une télécommande de présentation marche aussi : elle envoie Page suivante et Page précédente.
 - Chaque partie a son adresse, par exemple `#surcontrole` ou `#etats`.
 
 ## Le tableau

@@ -3,6 +3,7 @@ import { useTheme, type Theme } from '../hooks/useTheme';
 import { fr } from '../lib/text';
 import { VIEWS, VOLETS, neighbours, viewById, type Route, type View } from '../routes';
 import { Icon, type IconName } from './Icon';
+import { PageStepper } from './PageStepper';
 
 const THEMES: { id: Theme; label: string; icon: IconName }[] = [
   { id: 'auto', label: 'Automatique', icon: 'auto' },
@@ -115,12 +116,37 @@ function StepNum({ v, done }: { v: View; done: boolean }) {
   );
 }
 
+function Arrows({ prev, next, className }: { prev: View | null; next: View | null; className?: string }) {
+  return (
+    <div className={`nav__arrows${className ? ` ${className}` : ''}`}>
+      {prev ? (
+        <a className="icon-btn icon-btn--framed" href={`#${prev.id}`} aria-label={`Précédent : ${prev.short}`} title={`Précédent : ${prev.short}`}>
+          <Icon name="left" />
+        </a>
+      ) : (
+        <span className="icon-btn icon-btn--framed is-off" aria-hidden="true">
+          <Icon name="left" />
+        </span>
+      )}
+      {next ? (
+        <a className="icon-btn icon-btn--framed" href={`#${next.id}`} aria-label={`Suivant : ${next.short}`} title={`Suivant : ${next.short}`}>
+          <Icon name="right" />
+        </a>
+      ) : (
+        <span className="icon-btn icon-btn--framed is-off" aria-hidden="true">
+          <Icon name="right" />
+        </span>
+      )}
+    </div>
+  );
+}
+
 /**
  * Barre fixe et opaque.
  * Ligne 1 : accueil, les 2 volets, glossaire, thème.
  * Ligne 2 : les parties du volet en cours, la partie affichée, précédent et suivant.
  */
-export function NavBar({ route, visited }: { route: Route; visited: Set<string> }) {
+export function NavBar({ route, visited, go }: { route: Route; visited: Set<string>; go: (hash: string) => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [pick, setPick] = useState(false);
   const pickRef = useRef<HTMLDivElement>(null);
@@ -175,6 +201,10 @@ export function NavBar({ route, visited }: { route: Route; visited: Set<string> 
             <Icon name="book" />
           </a>
           <ThemeMenu />
+          <span className="nav__arrows--top">
+            <PageStepper view={route.view} go={go} />
+            <Arrows prev={prev} next={next} />
+          </span>
         </div>
       </div>
 
@@ -237,26 +267,8 @@ export function NavBar({ route, visited }: { route: Route; visited: Set<string> 
             )}
           </div>
 
-          <div className="nav__arrows">
-            {prev ? (
-              <a className="icon-btn icon-btn--framed" href={`#${prev.id}`} aria-label={`Précédent : ${prev.short}`} title={`Précédent : ${prev.short}`}>
-                <Icon name="left" />
-              </a>
-            ) : (
-              <span className="icon-btn icon-btn--framed is-off" aria-hidden="true">
-                <Icon name="left" />
-              </span>
-            )}
-            {next ? (
-              <a className="icon-btn icon-btn--framed" href={`#${next.id}`} aria-label={`Suivant : ${next.short}`} title={`Suivant : ${next.short}`}>
-                <Icon name="right" />
-              </a>
-            ) : (
-              <span className="icon-btn icon-btn--framed is-off" aria-hidden="true">
-                <Icon name="right" />
-              </span>
-            )}
-          </div>
+          <PageStepper view={route.view} go={go} />
+          <Arrows prev={prev} next={next} />
         </div>
       </div>
     </header>

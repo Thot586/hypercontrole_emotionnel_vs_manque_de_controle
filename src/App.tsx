@@ -8,6 +8,7 @@ import { Accueil } from './components/Accueil';
 import { PartView, type OpenMap } from './components/Part';
 import { ConclusionView, JeuView, TableauView } from './components/Pourquoi';
 import { GlossaireView } from './components/Glossaire';
+import { pageDown, pageUp } from './lib/paging';
 
 const VUES = 'vues';
 
@@ -47,16 +48,23 @@ export function App() {
     });
   }, [route.view]);
 
-  // Flèches gauche et droite : partie précédente ou suivante.
+  // Lecture écran par écran, comme un diaporama.
+  // Entrée, → , Espace ou Page suivante : un écran plus bas, puis la partie suivante une fois en bas.
+  // ←, Maj + Espace ou Page précédente : un écran plus haut, puis la fin de la partie précédente.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || typing(e.target)) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
       if (document.querySelector('.board.is-big, .menu__pop, .pick__menu')) return;
-      const { prev, next } = neighbours(route.view);
-      if (e.key === 'ArrowRight' && next) go(`#${next.id}`);
-      else if (e.key === 'ArrowLeft' && prev) go(`#${prev.id}`);
-      else return;
+      const t = e.target instanceof Element ? e.target : null;
+      const onControl = !!t?.closest('a, button, summary, [role="button"], [role="menuitemradio"], [tabindex]:not([tabindex="-1"])');
+      const fwd =
+        e.key === 'ArrowRight' || e.key === 'PageDown' || ((e.key === 'Enter' || e.key === ' ') && !e.shiftKey && !onControl);
+      const back = e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey && !onControl);
+      if (!fwd && !back) return;
       e.preventDefault();
+      const { prev, next } = neighbours(route.view);
+      if (fwd && !pageDown() && next) go(`#${next.id}`);
+      if (back && !pageUp() && prev) go(`#${prev.id}`, { end: prev.id !== 'accueil' });
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -69,7 +77,7 @@ export function App() {
       <a className="skip" href="#contenu">
         Aller au contenu
       </a>
-      <NavBar route={route} visited={visited} />
+      <NavBar route={route} visited={visited} go={go} />
       <div className="page">
         <main id="contenu" className="wrap">
           {route.view === 'accueil' && <Accueil visited={visited} />}
