@@ -1,0 +1,46 @@
+# Surcontrôle et manque de contrôle émotionnel
+
+Guide pratique pour l'équipe soignante, en une page web.
+
+**En ligne :** https://thot586.github.io/hypercontrole_emotionnel_vs_manque_de_controle/
+
+## Contenu
+
+1. **Comment accompagner**, à lire seul :
+   - Partie 1 : repérer le profil.
+   - Partie 2 : surcontrôle, aider la personne à s'assouplir.
+   - Partie 3 : manque de contrôle émotionnel, la méthode GPM.
+2. **Pourquoi suivre une méthode systématisée**, présenté à l'oral :
+   - le tableau à remplir avec le public, imprimable en A4 paysage ;
+   - l'affirmation et le jeu des bâtonnets ;
+   - la conclusion.
+
+Un glossaire explique les mots surlignés. Les sources sont en bas de page.
+
+## Le tableau
+
+- Écrire une idée, puis Entrée. Maj + Entrée passe à la ligne.
+- Cliquer sur une idée pour la modifier. La corbeille la supprime.
+- Le tableau reste dans le navigateur qui l'a rempli.
+- « Afficher en grand » le met en plein écran pour la séance.
+- « Imprimer le tableau » n'imprime que lui, en A4 paysage, couleurs gardées.
+
+## Travailler sur le site
+
+```bash
+npm install
+npm run dev          # site local, rechargé à chaque modification
+npm run check:text   # règles d'écriture
+npm run build        # version publiée, dans dist/
+npm run build:single # un seul fichier HTML autonome, dans dist-single/
+```
+
+## Publication
+
+Chaque push sur `main` publie le site.
+Réglage à faire une seule fois sur GitHub : **Settings > Pages > Source : GitHub Actions**.
+
+## Crédits
+
+Dr FENOHASINA T.J. Felicien - Psychiatre - développeur d'application web.
+Polices : Atkinson Hyperlegible Next et Bricolage Grotesque, licence SIL Open Font.

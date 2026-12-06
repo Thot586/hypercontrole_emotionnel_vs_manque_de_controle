@@ -1,0 +1,67 @@
+// Contrôle des textes du site : règles de rédaction du projet (voir CLAUDE.md).
+// Lance : npm run check:text
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const files = [
+  ...readdirSync('src/content').map((f) => join('src/content', f)),
+  ...readdirSync('src/components').map((f) => join('src/components', f)),
+  'src/App.tsx',
+].filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('types.ts'));
+// Titres d'articles et affirmation du public : longueur libre.
+const longOk = [/sources\.ts$/];
+const sentenceOk = ['Une méthode systématisée allège la charge cognitive et augmente la probabilité de réussir.'];
+
+// Formules jugées robotiques ou forcées, et mots exclus par le FALC.
+const banned = [
+  /—/, // tiret cadratin : jamais
+  /(?<!\p{L})nous(?!\p{L})/iu,
+  /(?<!\p{L})on(?!\p{L})/iu,
+  /\betc\./i,
+  /;/,
+  /la leçon est simple/i,
+  /retenez/i,
+  /le principe tient/i,
+  /c'est tout l'intérêt|c’est tout l’intérêt/i,
+  /le meilleur réflexe/i,
+  /ce qui change tout/i,
+  /rassurez-vous/i,
+  /c[’']est tout à fait normal/i,
+  /\bregardons\b|voyons ensemble|prenons le temps/i,
+  /plus simple qu[’']il n[’']y paraît/i,
+  /\bmieux vaut\b/i,
+  /à vous de/i,
+  /\bVers\b/,
+  /\bDu .+ au .+/,
+  /plutôt que/i,
+  /un excellent point de départ/i,
+  /cet espace permet/i,
+];
+
+let problems = 0;
+let long = 0;
+for (const f of files) {
+  const src = readFileSync(f, 'utf8');
+  // Chaînes entre apostrophes droites (le texte du site utilise l'apostrophe typographique ’).
+  const strings = [...src.matchAll(/'((?:[^'\\\n]|\\.){12,})'/g)].map((m) => m[1]);
+  for (const s of strings) {
+    if (!/[a-zà-ÿ]{3,} [a-zà-ÿ]{2,}/i.test(s) || /^[\w./-]+$/.test(s) || s.includes('var(--')) continue;
+    const plain = s.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1').replace(/\[\[([^\]]+)\]\]/g, '$1').replace(/\*\*/g, '');
+    const rules = longOk.some((r) => r.test(f)) ? [banned[0]] : banned;
+    for (const re of rules) {
+      if (re.test(plain) && !/https?:|doi/.test(plain)) {
+        console.log(`✗ ${f} : « ${plain} » contient ${re}`);
+        problems++;
+      }
+    }
+    for (const sentence of plain.split(/(?<=[.?!»])\s+/)) {
+      const words = sentence.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w));
+      if (words.length > 12 && !longOk.some((r) => r.test(f)) && !sentenceOk.includes(sentence)) {
+        console.log(`· phrase de ${words.length} mots (${f}) : ${sentence}`);
+        long++;
+      }
+    }
+  }
+}
+console.log(`\n${problems} problème(s), ${long} phrase(s) de plus de 12 mots.`);
+process.exit(problems ? 1 : 0);

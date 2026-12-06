@@ -1,0 +1,46 @@
+/** Références citées. Chaque lien mène à l'article (DOI). */
+export type Source = { text: string; url?: string };
+
+export const sources: Source[] = [
+  {
+    text: 'Blay, M., Cohen, S., Jan, M., Perroud, N., Speranza, M., & Charbon, P. (2023). [Towards a pragmatic cohabitation of theoretical and clinical models: The example of « Good Psychiatric Management » in the treatment of borderline personality disorder]. L’Encéphale, 49(4), 422-429.',
+    url: 'https://doi.org/10.1016/j.encep.2023.01.012',
+  },
+  {
+    text: 'Charbon, P., Perroud, N., Allenbach, G., Gkouveri, A., Greiner, C., Jeker, E., Mognetti, P.-F., De Neris, M., Prada, P., El Rassi, L., Rathod, A., Kramer, U., & Kolly, S. (2022). [Good Psychiatric Management for borderline personality disorder: A specialized treatment applicable in general care]. Revue Médicale Suisse, 18(796), 1744-1748.',
+    url: 'https://doi.org/10.53738/REVMED.2022.18.796.1744',
+  },
+  {
+    text: 'Dazzi, T., Gribble, R., Wessely, S., & Fear, N. T. (2014). Does asking about suicide and related behaviours induce suicidal ideation? What is the evidence? Psychological Medicine, 44(16), 3361-3363.',
+    url: 'https://doi.org/10.1017/S0033291714001299',
+  },
+  {
+    text: 'Gunderson, J. G., & Links, P. S. (2014). Handbook of good psychiatric management for borderline personality disorder. American Psychiatric Publishing.',
+  },
+  {
+    text: 'Gunderson, J., Masland, S., & Choi-Kain, L. (2018). Good psychiatric management: A review. Current Opinion in Psychology, 21, 127-131.',
+    url: 'https://doi.org/10.1016/j.copsyc.2017.12.006',
+  },
+  {
+    text: 'Lynch, T. R. (2018). Radically open dialectical behavior therapy: Theory and practice for treating disorders of overcontrol. New Harbinger Publications.',
+  },
+  {
+    text: 'Lynch, T. R. (2018). The skills training manual for radically open dialectical behavior therapy. New Harbinger Publications.',
+  },
+  {
+    text: 'Marinker, M. (1975). Why make people patients? Journal of Medical Ethics, 1(2), 81-84.',
+    url: 'https://doi.org/10.1136/jme.1.2.81',
+  },
+  {
+    text: 'Stoffers-Winterling, J. M., Storebø, O. J., Pereira Ribeiro, J., et al. (2022). Pharmacological interventions for people with borderline personality disorder. Cochrane Database of Systematic Reviews, (11), CD012956.',
+    url: 'https://doi.org/10.1002/14651858.CD012956.pub2',
+  },
+  {
+    text: 'Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. Cognitive Science, 12(2), 257-285.',
+    url: 'https://doi.org/10.1207/s15516709cog1202_4',
+  },
+  {
+    text: 'Zanarini, M. C., Frankenburg, F. R., Reich, D. B., & Fitzmaurice, G. (2012). Attainment and stability of sustained symptomatic remission and recovery among patients with borderline personality disorder and axis II comparison subjects: A 16-year prospective follow-up study. American Journal of Psychiatry, 169(5), 476-483.',
+    url: 'https://doi.org/10.1176/appi.ajp.2011.11101550',
+  },
+];

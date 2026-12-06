@@ -1,0 +1,83 @@
+/**
+ * Types des contenus du guide.
+ *
+ * Syntaxe des textes :
+ * - **mot** : gras ;
+ * - [[id]] ou [[id|texte affiché]] : mot du glossaire, surligné, avec sa définition au survol.
+ * Une phrase par chaîne : chaque phrase s'affiche sur sa propre ligne.
+ */
+import type { ArtId } from '../art';
+
+/** Couleur d'une partie : surcontrôle, manque de contrôle ou neutre. */
+export type Tone = 'oc' | 'uc' | 'neutral';
+
+export type Verdict = 'aide' | 'nuit' | 'prudence';
+
+export type Block =
+  | { kind: 'text'; lines: string[] }
+  | { kind: 'list'; title?: string; items: string[] }
+  | { kind: 'say'; title?: string; say: string[]; avoid: string[] }
+  | {
+      kind: 'steps';
+      title?: string;
+      steps: { title: string; lines: string[]; say?: string }[];
+    }
+  | {
+      kind: 'compare';
+      title?: string;
+      rows: { label: string; oc: string[]; uc: string[] }[];
+    }
+  | {
+      kind: 'effects';
+      rows: { gesture: string; oc: [Verdict, string]; uc: [Verdict, string] }[];
+    }
+  | { kind: 'cards'; title?: string; cards: { title: string; art?: ArtId; lines: string[] }[] }
+  | { kind: 'exercises'; items: Exercise[] }
+  | { kind: 'states'; states: CrisisState[] }
+  | { kind: 'example'; title: string; lines: string[] }
+  | { kind: 'note'; tone: 'info' | 'alerte'; lines: string[] }
+  | { kind: 'figure99' }
+  | { kind: 'cases' };
+
+export type Exercise = {
+  id: string;
+  title: string;
+  art?: ArtId;
+  frames?: { art: ArtId; caption: string }[];
+  when: string;
+  how: string[];
+  example: string[];
+  ideas?: string[];
+};
+
+export type CrisisState = {
+  id: string;
+  name: string;
+  art: ArtId;
+  feels: string[];
+  team: string[];
+};
+
+export type Section = {
+  id: string;
+  title: string;
+  summary: string;
+  art?: ArtId;
+  blocks: Block[];
+};
+
+export type Part = {
+  id: string;
+  num: number;
+  tone: Tone;
+  /** Titre complet de la partie. */
+  title: string;
+  /** Titre court, pour la barre de navigation. */
+  short: string;
+  art: ArtId;
+  lead: string[];
+  /** Information de sécurité : toujours visible, jamais repliée. */
+  safety?: string[];
+  intro?: Block[];
+  sections: Section[];
+};
