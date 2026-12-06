@@ -49,6 +49,11 @@ const paths = {
   play: <path d="M8 5.5v13l10.5-6.5z" />,
   speech: <path d="M4 5h16v11H9l-5 4z" />,
   back: <path d="M10 6l-6 6 6 6M4 12h16" />,
+  left: <path d="M15 6l-6 6 6 6" />,
+  right: <path d="M9 6l6 6-6 6" />,
+  next: <path d="M5 12h14M13 6l6 6-6 6" />,
+  prev: <path d="M19 12H5M11 6l-6 6 6 6" />,
+  home: <path d="M4 11l8-7 8 7M6 9.5V20h12V9.5" />,
 } as const;
 
 export type IconName = keyof typeof paths;

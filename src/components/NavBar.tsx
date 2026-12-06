@@ -1,11 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { Spy } from '../hooks/useScrollSpy';
+import { useEffect, useRef, useState } from 'react';
 import { useTheme, type Theme } from '../hooks/useTheme';
 import { fr } from '../lib/text';
+import { VIEWS, VOLETS, neighbours, viewById, type Route, type View } from '../routes';
 import { Icon, type IconName } from './Icon';
-
-export type NavSub = { id: string; label: string; num?: number; tone: string };
-export type NavVolet = { id: string; num: number; label: string; subs: NavSub[] };
 
 const THEMES: { id: Theme; label: string; icon: IconName }[] = [
   { id: 'auto', label: 'Automatique', icon: 'auto' },
@@ -19,7 +16,12 @@ function useOutside(ref: React.RefObject<HTMLElement | null>, open: boolean, clo
     const onDown = (e: PointerEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) close();
     };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        close();
+        ref.current?.querySelector<HTMLElement>('[aria-expanded]')?.focus();
+      }
+    };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
     return () => {
@@ -27,6 +29,16 @@ function useOutside(ref: React.RefObject<HTMLElement | null>, open: boolean, clo
       document.removeEventListener('keydown', onKey);
     };
   }, [ref, open, close]);
+}
+
+/** Flèches haut et bas dans un menu ouvert. */
+function menuKeys(e: React.KeyboardEvent<HTMLElement>) {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  const items = [...e.currentTarget.querySelectorAll<HTMLElement>('a, button')];
+  const i = items.indexOf(document.activeElement as HTMLElement);
+  const n = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+  items[n]?.focus();
+  e.preventDefault();
 }
 
 function ThemeMenu() {
@@ -49,7 +61,7 @@ function ThemeMenu() {
         <Icon name={current.icon} />
       </button>
       {open && (
-        <ul className="menu__pop" role="menu" aria-label="Thème">
+        <ul className="menu__pop" role="menu" aria-label="Thème" onKeyDown={menuKeys}>
           {THEMES.map((t) => (
             <li key={t.id} role="none">
               <button
@@ -57,6 +69,7 @@ function ThemeMenu() {
                 role="menuitemradio"
                 aria-checked={theme === t.id}
                 className="menu__opt"
+                autoFocus={theme === t.id}
                 onClick={() => {
                   setTheme(t.id);
                   setOpen(false);
@@ -89,53 +102,66 @@ function BrandMark() {
   );
 }
 
+function StepNum({ v, done }: { v: View; done: boolean }) {
+  return (
+    <span className="step-num" style={{ '--tone': v.tone } as React.CSSProperties}>
+      {v.num}
+      {done && (
+        <span className="step-num__done">
+          <Icon name="check" />
+        </span>
+      )}
+    </span>
+  );
+}
+
 /**
- * Barre fixe : les 2 volets en haut, les parties du volet en cours en dessous,
- * et une ligne de progression de la lecture.
+ * Barre fixe et opaque.
+ * Ligne 1 : accueil, les 2 volets, glossaire, thème.
+ * Ligne 2 : les parties du volet en cours, la partie affichée, précédent et suivant.
  */
-export function NavBar({ volets, extra, spy }: { volets: NavVolet[]; extra: NavVolet; spy: Spy }) {
-  const segRef = useRef<HTMLElement>(null);
-  const [thumb, setThumb] = useState<{ x: number; w: number } | null>(null);
-  const [pickOpen, setPickOpen] = useState(false);
+export function NavBar({ route, visited }: { route: Route; visited: Set<string> }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [pick, setPick] = useState(false);
   const pickRef = useRef<HTMLDivElement>(null);
-  useOutside(pickRef, pickOpen, () => setPickOpen(false));
+  useOutside(pickRef, pick, () => setPick(false));
 
-  const activeVolet = [...volets, extra].find((v) => v.id === spy.volet) ?? null;
-  const shown = activeVolet ?? volets[0];
-  const activeSub = shown.subs.find((s) => s.id === spy.sub) ?? null;
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 4);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
 
-  // Le curseur glisse sous le volet en cours.
-  useLayoutEffect(() => {
-    const seg = segRef.current;
-    if (!seg) return;
-    const place = () => {
-      const a = seg.querySelector<HTMLElement>('[aria-current="true"]');
-      setThumb(a ? { x: a.offsetLeft, w: a.offsetWidth } : null);
-    };
-    place();
-    const ro = new ResizeObserver(place);
-    ro.observe(seg);
-    return () => ro.disconnect();
-  }, [spy.volet]);
+  useEffect(() => setPick(false), [route.view]);
+
+  const view = viewById[route.view];
+  const volet = view.volet === 2 ? 2 : 1;
+  const steps = VIEWS.filter((v) => v.volet === volet);
+  const { prev, next } = neighbours(route.view);
+  const inSteps = steps.some((s) => s.id === view.id);
 
   return (
-    <header className="nav">
+    <header className="nav" data-scrolled={scrolled}>
       <div className="nav__bar">
-        <a className="nav__brand" href="#haut">
+        <a className="nav__brand" href="#accueil" aria-current={route.view === 'accueil' ? 'page' : undefined}>
           <span className="brand-mark">
             <BrandMark />
           </span>
-          <span>Contrôle émotionnel</span>
+          <span className="nav__brand-text">Contrôle émotionnel</span>
         </a>
 
-        <nav className="seg" ref={segRef} aria-label="Les 2 volets">
-          {thumb && <span className="seg__thumb" style={{ transform: `translateX(${thumb.x}px)`, width: thumb.w }} />}
-          {volets.map((v) => (
-            <a key={v.id} className="seg__item" href={`#${v.id}`} aria-current={spy.volet === v.id ? 'true' : undefined}>
-              <span className="seg__num">{v.num}</span>
-              {v.label}
-            </a>
-          ))}
+        <nav className="seg" aria-label="Les 2 volets">
+          {([1, 2] as const).map((n) => {
+            const first = VIEWS.find((v) => v.volet === n)!;
+            const on = view.volet === n;
+            return (
+              <a key={n} className="seg__item" href={`#${first.id}`} aria-current={on ? 'true' : undefined}>
+                <span className="seg__num">{n}</span>
+                {VOLETS[n].label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="nav__tools">
@@ -144,7 +170,7 @@ export function NavBar({ volets, extra, spy }: { volets: NavVolet[]; extra: NavV
             href="#glossaire"
             aria-label="Glossaire"
             title="Glossaire"
-            aria-current={spy.volet === 'glossaire' ? 'true' : undefined}
+            aria-current={route.view === 'glossaire' ? 'page' : undefined}
           >
             <Icon name="book" />
           </a>
@@ -153,67 +179,85 @@ export function NavBar({ volets, extra, spy }: { volets: NavVolet[]; extra: NavV
       </div>
 
       <div className="nav__sub">
-        <nav aria-label={`Parties : ${shown.label}`} style={{ display: 'contents' }}>
-          <ul className="sublinks">
-            {shown.subs.map((s) => (
-              <li key={s.id}>
-                <a
-                  className="sublink"
-                  href={`#${s.id}`}
-                  style={{ '--tone': s.tone } as React.CSSProperties}
-                  aria-current={spy.sub === s.id ? 'true' : undefined}
-                >
-                  {s.num !== undefined ? <span className="sublink__num">{s.num}</span> : <span className="sublink__dot" />}
-                  {fr(s.label)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="nav__sub-inner">
+          <p className="nav__volet">
+            {view.volet === 3 ? 'Glossaire et sources' : view.volet === 0 ? 'Sommaire' : fr(VOLETS[volet].title)}
+          </p>
 
-        <div className="subpick" ref={pickRef}>
-          <button
-            type="button"
-            className="subpick__btn"
-            aria-expanded={pickOpen}
-            aria-controls="subpick-menu"
-            onClick={() => setPickOpen((o) => !o)}
-          >
-            {activeSub ? (
-              <>
-                {activeSub.num !== undefined && (
-                  <span className="sublink__num" style={{ '--tone': activeSub.tone } as React.CSSProperties}>
-                    {activeSub.num}
-                  </span>
-                )}
-                {fr(activeSub.label)}
-              </>
-            ) : (
-              <>{fr(shown.label === 'Comment' ? 'Les parties du guide' : shown.label)}</>
-            )}
-            <Icon name="chevron" />
-          </button>
-          {pickOpen && (
-            <ul className="subpick__menu" id="subpick-menu">
-              {shown.subs.map((s) => (
+          <nav className="steps-nav" aria-label={`Parties : ${VOLETS[volet].title}`}>
+            <ol>
+              {steps.map((s) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} aria-current={spy.sub === s.id ? 'true' : undefined} onClick={() => setPickOpen(false)}>
-                    {s.num !== undefined && (
-                      <span className="sublink__num" style={{ '--tone': s.tone } as React.CSSProperties}>
-                        {s.num}
-                      </span>
-                    )}
-                    {fr(s.label)}
+                  <a className="step-link" href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined}>
+                    <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} />
+                    <span className="step-link__label">{fr(s.short)}</span>
+                    {visited.has(s.id) && s.id !== view.id && <span className="visually-hidden"> (déjà vue)</span>}
                   </a>
                 </li>
               ))}
-            </ul>
-          )}
-        </div>
-      </div>
+            </ol>
+          </nav>
 
-      <div className="nav__progress" aria-hidden="true">
-        <span style={{ transform: `scaleX(${spy.progress})` }} />
+          {/* Petit écran : une liste à ouvrir */}
+          <div className="pick" ref={pickRef}>
+            <button
+              type="button"
+              className="pick__btn"
+              aria-expanded={pick}
+              aria-controls="pick-menu"
+              onClick={() => setPick((o) => !o)}
+            >
+              {inSteps ? (
+                <>
+                  <StepNum v={view} done={false} />
+                  <span className="pick__label">{fr(view.short)}</span>
+                  <span className="pick__count">
+                    {view.num} sur {steps.length}
+                  </span>
+                </>
+              ) : (
+                <span className="pick__label">{view.volet === 3 ? 'Glossaire' : 'Choisir une partie'}</span>
+              )}
+              <Icon name="chevron" />
+            </button>
+            {pick && (
+              <ul className="pick__menu" id="pick-menu" onKeyDown={menuKeys}>
+                {VIEWS.filter((v) => v.volet === 1 || v.volet === 2).map((s, i, all) => (
+                  <li key={s.id} className={i > 0 && all[i - 1].volet !== s.volet ? 'pick__sep' : undefined}>
+                    <a href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined} autoFocus={s.id === view.id}>
+                      <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} />
+                      <span>
+                        <span className="pick__volet">{VOLETS[s.volet as 1 | 2].label}</span>
+                        {fr(s.short)}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="nav__arrows">
+            {prev ? (
+              <a className="icon-btn icon-btn--framed" href={`#${prev.id}`} aria-label={`Précédent : ${prev.short}`} title={`Précédent : ${prev.short}`}>
+                <Icon name="left" />
+              </a>
+            ) : (
+              <span className="icon-btn icon-btn--framed is-off" aria-hidden="true">
+                <Icon name="left" />
+              </span>
+            )}
+            {next ? (
+              <a className="icon-btn icon-btn--framed" href={`#${next.id}`} aria-label={`Suivant : ${next.short}`} title={`Suivant : ${next.short}`}>
+                <Icon name="right" />
+              </a>
+            ) : (
+              <span className="icon-btn icon-btn--framed is-off" aria-hidden="true">
+                <Icon name="right" />
+              </span>
+            )}
+          </div>
+        </div>
       </div>
     </header>
   );

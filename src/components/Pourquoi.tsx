@@ -4,49 +4,65 @@ import { Lines, fr, rich } from '../lib/text';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
 import { Tableau } from './Tableau';
+import { Crumbs, Pager, ViewTitle } from './ViewParts';
 
 const { tableau, jeu, conclusion: C } = pourquoi;
 
-function BlockHead({ num, title, id }: { num: number; title: string; id: string }) {
+function Head({ num, children }: { num: number; children: React.ReactNode }) {
   return (
     <header className="block__head">
       <span className="block__num" aria-hidden="true">
         {num}
       </span>
-      <h3 className="block__title" id={id}>
-        {fr(title)}
-      </h3>
+      <ViewTitle className="block__title">{children}</ViewTitle>
     </header>
   );
 }
 
-function Jeu() {
+/** Temps 1 : la question du volet, puis le tableau à remplir avec le public. */
+export function TableauView() {
+  return (
+    <article className="view" aria-labelledby="view-title">
+      <Crumbs view="tableau" />
+      <div className="question">
+        <p className="question__q">{fr(pourquoi.title)}</p>
+        <Lines lines={pourquoi.lead} className="question__lead" />
+      </div>
+      <Head num={1}>{fr(tableau.title)}</Head>
+      <Lines lines={tableau.hint} className="block__lead" />
+      <Tableau />
+      <Pager view="tableau" />
+    </article>
+  );
+}
+
+/** Temps 2 : l'affirmation, puis le jeu. */
+export function JeuView() {
   const [on, setOn] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
   return (
-    <section className="block" id={jeu.id} data-spy="sub" aria-labelledby="jeu-title">
-      <BlockHead num={2} title="L’affirmation" id="jeu-title" />
+    <article className="view" aria-labelledby="view-title">
+      <Crumbs view="jeu" />
+      <Head num={2}>L’affirmation</Head>
       <blockquote className="claim">
         <p>{rich(jeu.affirmation)}</p>
       </blockquote>
 
-      <div className="game">
+      <section className="game" aria-labelledby="game-title">
         <div className="game__head">
           <Doodle id="ill-sticks" />
-          <h4 className="game__title">{fr(jeu.title)}</h4>
+          <h2 className="game__title" id="game-title">
+            {fr(jeu.title)}
+          </h2>
           <div className="game__actions">
             {!on ? (
-              <button type="button" className="btn btn--primary" onClick={() => setOn(true)}>
+              <button type="button" className="btn btn--primary btn--big" onClick={() => setOn(true)}>
                 <Icon name="play" />
                 Lancer le jeu ici
               </button>
             ) : (
               <>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => frame.current?.requestFullscreen?.().catch(() => undefined)}
-                >
+                <button type="button" className="btn" onClick={() => frame.current?.requestFullscreen?.().catch(() => undefined)}>
                   <Icon name="expand" />
                   Plein écran
                 </button>
@@ -66,21 +82,24 @@ function Jeu() {
             <iframe src={jeu.url} title="Le jeu des bâtonnets" allow="fullscreen; autoplay" allowFullScreen />
           </div>
         )}
-      </div>
-    </section>
+      </section>
+      <Pager view="jeu" />
+    </article>
   );
 }
 
-function Conclusion() {
+/** Temps 3 : la conclusion, en 3 points. */
+export function ConclusionView() {
   return (
-    <section className="block" id={C.id} data-spy="sub" aria-labelledby="conc-title">
-      <BlockHead num={3} title={C.title} id="conc-title" />
-      <ol className="conc" style={{ listStyle: 'none', padding: 0 }}>
+    <article className="view" aria-labelledby="view-title">
+      <Crumbs view="conclusion" />
+      <Head num={3}>{fr(C.title)}</Head>
+      <ol className="conc">
         <li className="point">
           <span className="point__num" aria-hidden="true">
             1
           </span>
-          <h4 className="point__title">{rich(C.charge.title.replace('charge cognitive', '[[charge|charge cognitive]]'))}</h4>
+          <h2 className="point__title">{rich(C.charge.title.replace('charge cognitive', '[[charge|charge cognitive]]'))}</h2>
           <div className="point__body">
             <Lines lines={C.charge.lines} />
           </div>
@@ -90,7 +109,7 @@ function Conclusion() {
           <span className="point__num" aria-hidden="true">
             2
           </span>
-          <h4 className="point__title">{fr(C.complexite.title)}</h4>
+          <h2 className="point__title">{fr(C.complexite.title)}</h2>
           <div className="point__body">
             <table className="vs">
               <thead>
@@ -115,10 +134,10 @@ function Conclusion() {
           <span className="point__num" aria-hidden="true">
             3
           </span>
-          <h4 className="point__title">{fr(C.humain.title)}</h4>
+          <h2 className="point__title">{fr(C.humain.title)}</h2>
           <div className="point__body">
             <Lines lines={C.humain.lead} />
-            <ul className="faces" style={{ listStyle: 'none', padding: 0 }}>
+            <ul className="faces">
               {C.humain.faces.map((f) => (
                 <li key={f.id} className={`face${f.methode ? ' face--methode' : ''}`}>
                   <Doodle id={f.art} />
@@ -141,36 +160,11 @@ function Conclusion() {
         </li>
       </ol>
 
-      <div className="final on-ink" style={{ marginTop: '1.25rem' }}>
+      <div className="final on-ink">
         <Doodle id="ico-bulb" />
         <Lines lines={C.fin} />
       </div>
-    </section>
-  );
-}
-
-/** Volet 2, présenté à l'oral : le tableau, l'affirmation et le jeu, la conclusion. */
-export function Pourquoi() {
-  return (
-    <section className="volet wrap" id="pourquoi" data-spy="volet" aria-labelledby="pourquoi-title">
-      <header className="volet__head">
-        <span className="volet__num" aria-hidden="true">
-          2
-        </span>
-        <h2 className="volet__title" id="pourquoi-title">
-          {fr(pourquoi.title)}
-        </h2>
-        <Lines lines={pourquoi.lead} className="volet__lead" />
-      </header>
-
-      <section className="block" id={tableau.id} data-spy="sub" aria-labelledby="tableau-title">
-        <BlockHead num={1} title={tableau.title} id="tableau-title" />
-        <Lines lines={tableau.hint} className="block__lead" />
-        <Tableau />
-      </section>
-
-      <Jeu />
-      <Conclusion />
-    </section>
+      <Pager view="conclusion" />
+    </article>
   );
 }

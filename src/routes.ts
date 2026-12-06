@@ -1,0 +1,132 @@
+import { parties } from './content/comment';
+import type { ArtId } from './art';
+
+/**
+ * Le site est découpé en vues : une vue par partie.
+ * L'adresse garde une ancre simple (#surcontrole, #etats, #g-gpm…),
+ * lisible partout, y compris dans un aperçu Claude.
+ */
+export type ViewId = 'accueil' | 'reperer' | 'surcontrole' | 'gpm' | 'tableau' | 'jeu' | 'conclusion' | 'glossaire';
+
+export type View = {
+  id: ViewId;
+  volet: 0 | 1 | 2 | 3;
+  /** Numéro dans le volet. */
+  num?: number;
+  title: string;
+  short: string;
+  tone: string;
+  art?: ArtId;
+  /** Ce que contient la vue, pour le sommaire. */
+  contents: { id: string; title: string }[];
+};
+
+const TONE = { oc: 'var(--oc)', uc: 'var(--uc)', neutral: 'var(--nt)' } as const;
+
+export const VOLETS = {
+  1: { num: 1, label: 'Comment', title: 'Comment accompagner', lead: 'À lire seul, une partie à la fois.' },
+  2: { num: 2, label: 'Pourquoi', title: 'Pourquoi suivre une méthode systématisée ?', lead: 'Présenté à l’oral, en 3 temps.' },
+} as const;
+
+export const VIEWS: View[] = [
+  { id: 'accueil', volet: 0, title: 'Accueil', short: 'Accueil', tone: 'var(--ink)', contents: [] },
+  ...parties.map(
+    (p): View => ({
+      id: p.id as ViewId,
+      volet: 1,
+      num: p.num,
+      title: p.title,
+      short: p.short,
+      tone: TONE[p.tone],
+      art: p.art,
+      contents: p.sections.map((s) => ({ id: s.id, title: s.title })),
+    }),
+  ),
+  {
+    id: 'tableau',
+    volet: 2,
+    num: 1,
+    title: 'Apports et limites d’une méthode systématisée',
+    short: 'Le tableau',
+    tone: 'var(--ok)',
+    art: 'ico-sprout',
+    contents: [
+      { id: 'tableau', title: 'Ce qu’elle apporte, ce qu’elle complique' },
+      { id: 'tableau', title: 'En général, puis dans notre pratique' },
+    ],
+  },
+  {
+    id: 'jeu',
+    volet: 2,
+    num: 2,
+    title: 'L’affirmation et le jeu des bâtonnets',
+    short: 'Le jeu',
+    tone: 'var(--warn)',
+    art: 'ill-sticks',
+    contents: [
+      { id: 'jeu', title: 'L’affirmation' },
+      { id: 'jeu', title: 'Le jeu des bâtonnets' },
+    ],
+  },
+  {
+    id: 'conclusion',
+    volet: 2,
+    num: 3,
+    title: 'Conclusion',
+    short: 'Conclusion',
+    tone: 'var(--ink)',
+    art: 'ico-bulb',
+    contents: [
+      { id: 'conclusion', title: 'La charge cognitive' },
+      { id: 'conclusion', title: 'Le jeu et le soin' },
+      { id: 'conclusion', title: 'Disease, illness, sickness' },
+    ],
+  },
+  { id: 'glossaire', volet: 3, title: 'Glossaire et sources', short: 'Glossaire', tone: 'var(--warn)', art: 'ico-book', contents: [] },
+];
+
+export const viewById = Object.fromEntries(VIEWS.map((v) => [v.id, v])) as Record<ViewId, View>;
+
+/** Ordre de lecture : les parties des 2 volets, puis le glossaire. */
+export const ORDER: ViewId[] = ['reperer', 'surcontrole', 'gpm', 'tableau', 'jeu', 'conclusion'];
+
+/** Anciennes ancres et ancres internes : vers quelle vue mènent-elles ? */
+const ALIAS: Record<string, ViewId> = {
+  haut: 'accueil',
+  comment: 'reperer',
+  pourquoi: 'tableau',
+  sources: 'glossaire',
+  'glossaire-liste': 'glossaire',
+};
+
+const sectionToView: Record<string, ViewId> = Object.fromEntries(
+  parties.flatMap((p) => p.sections.map((s) => [s.id, p.id as ViewId])),
+);
+
+export type Route = { view: ViewId; target: string | null };
+
+export function parseHash(hash: string): Route {
+  const id = decodeURIComponent(hash.replace(/^#/, ''));
+  if (!id) return { view: 'accueil', target: null };
+  if (id in viewById) return { view: id as ViewId, target: null };
+  if (id.startsWith('g-')) return { view: 'glossaire', target: id };
+  if (id in sectionToView) return { view: sectionToView[id], target: id };
+  if (id in ALIAS) return { view: ALIAS[id], target: id === 'sources' ? 'sources' : null };
+  return { view: 'accueil', target: null };
+}
+
+export function neighbours(view: ViewId): { prev: View | null; next: View | null } {
+  const i = ORDER.indexOf(view);
+  if (view === 'glossaire') return { prev: viewById[ORDER[ORDER.length - 1]], next: null };
+  if (i < 0) return { prev: null, next: viewById[ORDER[0]] };
+  return {
+    prev: i > 0 ? viewById[ORDER[i - 1]] : viewById.accueil,
+    next: i < ORDER.length - 1 ? viewById[ORDER[i + 1]] : viewById.glossaire,
+  };
+}
+
+/** L'ancre mène-t-elle à une vue ? « #contenu » (lien d'évitement) reste une ancre ordinaire. */
+export function isRouteHash(hash: string): boolean {
+  const id = decodeURIComponent(hash.replace(/^#/, ''));
+  return id === '' || id in viewById || id.startsWith('g-') || id in sectionToView || id in ALIAS;
+}

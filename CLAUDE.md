@@ -1,6 +1,6 @@
 # Règles du dépôt
 
-Site d'une page : guide pratique pour l'équipe soignante, surcontrôle et manque de contrôle émotionnel.
+Site en vues séparées : guide pratique pour l'équipe soignante, surcontrôle et manque de contrôle émotionnel.
 React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/deploy.yml`.
 
 ## Écriture
@@ -13,6 +13,13 @@ React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/de
   ni antithèse « X plutôt que Y », ni « Du X au Y », ni slogan en 3 temps, ni réassurance creuse.
   Le fait concret, en mots du métier. Test : un collègue l'écrirait-il ainsi ?
 - `npm run check:text` vérifie une partie de ces règles. La CI le lance avant chaque publication.
+
+## Navigation
+
+- Une vue par partie, jamais tout le guide d'un coup : `src/routes.ts` liste les vues et leur ordre.
+- L'adresse garde une ancre simple : `#surcontrole` ouvre une partie, `#etats` ouvre la sous-partie,
+  `#g-gpm` ouvre l'entrée du glossaire. Retour du navigateur : même vue, même position de lecture.
+- Barre fixe opaque, sans flou : volets, parties, précédent et suivant. Flèches ← → du clavier.
 
 ## Où sont les contenus
 

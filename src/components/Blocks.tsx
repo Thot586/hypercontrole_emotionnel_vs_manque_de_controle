@@ -37,7 +37,7 @@ function BlockView({ block: b }: { block: Block }) {
     case 'list':
       return (
         <div>
-          {b.title && <h5 className="blk-title">{fr(b.title)}</h5>}
+          {b.title && <h3 className="blk-title">{fr(b.title)}</h3>}
           <ul className="bullets">
             {b.items.map((it, i) => (
               <li key={i}>{rich(it)}</li>
@@ -49,7 +49,7 @@ function BlockView({ block: b }: { block: Block }) {
     case 'say':
       return (
         <div>
-          {b.title && <h5 className="blk-title">{fr(b.title)}</h5>}
+          {b.title && <h3 className="blk-title">{fr(b.title)}</h3>}
           <div className="say">
             <div className="say__col say__col--ok">
               <div className="say__head">
@@ -78,7 +78,7 @@ function BlockView({ block: b }: { block: Block }) {
     case 'steps':
       return (
         <div>
-          {b.title && <h5 className="blk-title">{fr(b.title)}</h5>}
+          {b.title && <h3 className="blk-title">{fr(b.title)}</h3>}
           <ol className="steps">
             {b.steps.map((s, i) => (
               <li className="step" key={i}>
@@ -162,11 +162,11 @@ function BlockView({ block: b }: { block: Block }) {
     case 'cards':
       return (
         <div>
-          {b.title && <h5 className="blk-title">{fr(b.title)}</h5>}
+          {b.title && <h3 className="blk-title">{fr(b.title)}</h3>}
           <ul className="cards" style={{ listStyle: 'none' }}>
             {b.cards.map((c, i) => (
               <li className="card" key={i}>
-                <h5 className="card__title">{fr(c.title)}</h5>
+                <h4 className="card__title">{fr(c.title)}</h4>
                 <Lines lines={c.lines} as="div" />
               </li>
             ))}
@@ -181,10 +181,10 @@ function BlockView({ block: b }: { block: Block }) {
             <article className="exo" key={e.id} aria-labelledby={`exo-${e.id}`}>
               <header className="exo__head">
                 {e.art && <Doodle id={e.art} />}
-                <h5 className="exo__title" id={`exo-${e.id}`}>
+                <h3 className="exo__title" id={`exo-${e.id}`}>
                   <span className="visually-hidden">Exercice {n + 1} : </span>
                   {fr(e.title)}
-                </h5>
+                </h3>
               </header>
               <div className="exo__body">
                 {e.frames && (
@@ -235,12 +235,12 @@ function BlockView({ block: b }: { block: Block }) {
             <li className={`state state--${s.id}`} key={s.id}>
               <div className="state__top">
                 <Doodle id={s.art} />
-                <h5 className="state__name">
+                <h3 className="state__name">
                   <span className="state__n" aria-hidden="true">
                     {i + 1}
                   </span>
                   {fr(s.name)}
-                </h5>
+                </h3>
               </div>
               <div className="state__part">
                 <div className="state__label">Ce qu’elle vit</div>
@@ -301,7 +301,7 @@ function BlockView({ block: b }: { block: Block }) {
               <article className="case" key={c.id}>
                 <Doodle id={c.art} />
                 <div>
-                  <h4 className="case__name">{fr(c.name)}</h4>
+                  <h2 className="case__name">{fr(c.name)}</h2>
                   <span className={`chip chip--${c.tone}`}>{c.profile}</span>
                   <Lines lines={c.lines} as="div" />
                 </div>

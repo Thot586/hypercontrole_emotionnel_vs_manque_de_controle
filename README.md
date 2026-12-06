@@ -15,7 +15,14 @@ Guide pratique pour l'équipe soignante, en une page web.
    - l'affirmation et le jeu des bâtonnets ;
    - la conclusion.
 
-Un glossaire explique les mots surlignés. Les sources sont en bas de page.
+Un glossaire explique les mots surlignés. Les sources suivent le glossaire.
+
+## Navigation
+
+- L'accueil donne le sommaire : chaque carte ouvre une partie, seule à l'écran.
+- La barre du haut reste visible : les 2 volets, les parties, précédent et suivant.
+- Les flèches ← et → du clavier passent d'une partie à l'autre.
+- Chaque partie a son adresse, par exemple `#surcontrole` ou `#etats`.
 
 ## Le tableau
 

@@ -1,88 +1,82 @@
-import { useEffect, useState } from 'react';
 import { glossaire } from '../content/glossaire';
 import { sources } from '../content/sources';
 import { Lines, fr } from '../lib/text';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
 import { RETOUR } from './Term';
+import { Crumbs, ViewTitle } from './ViewParts';
 
 const sorted = [...glossaire].sort((a, b) => a.term.localeCompare(b.term, 'fr', { sensitivity: 'base' }));
 
-/** Glossaire : chaque mot surligné du texte mène à son entrée. */
-export function Glossaire() {
-  // L'entrée ouverte depuis un mot du texte propose de revenir au texte.
-  const [from, setFrom] = useState<string | null>(null);
-  useEffect(() => {
-    const sync = () => {
-      let r: string | null = null;
-      try {
-        r = sessionStorage.getItem(RETOUR);
-      } catch {
-        r = null;
-      }
-      setFrom(r && location.hash === `#g-${r}` ? r : null);
-    };
-    sync();
-    window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
-  }, []);
+function fromTerm(): string | null {
+  try {
+    return sessionStorage.getItem(RETOUR);
+  } catch {
+    return null;
+  }
+}
 
+/** Glossaire et sources. Un mot surligné du texte ouvre son entrée, mise en évidence. */
+export function GlossaireView({ target }: { target: string | null }) {
+  const from = fromTerm();
   return (
-    <section className="volet wrap" id="glossaire" data-spy="volet" aria-labelledby="glossaire-title">
-      <header className="volet__head">
-        <span className="volet__num" aria-hidden="true" style={{ background: 'var(--surface)', boxShadow: 'var(--edge), var(--sh-1)' }}>
-          <Doodle id="ico-book" />
-        </span>
-        <h2 className="volet__title" id="glossaire-title">
-          Glossaire
-        </h2>
-        <p className="volet__lead">{fr('Les mots surlignés dans le texte, expliqués.')}</p>
+    <article className="view" aria-labelledby="view-title">
+      <Crumbs view="glossaire" />
+      <header className="gloss-head">
+        <Doodle id="ico-book" />
+        <div>
+          <ViewTitle className="block__title">Glossaire</ViewTitle>
+          <p className="block__lead">{fr('Les mots surlignés dans le texte, expliqués.')}</p>
+        </div>
       </header>
 
-      <dl className="gloss" id="glossaire-liste" data-spy="sub">
-        {sorted.map((t) => (
-          <div className="gloss__item" id={`g-${t.id}`} key={t.id}>
-            <dt className="gloss__term" lang={t.full ? 'en' : undefined}>
-              {fr(t.term)}
-            </dt>
-            {t.full && <dd className="gloss__full" style={{ margin: 0 }}>{fr(t.full)}</dd>}
-            <dd className="gloss__def">
-              <Lines lines={t.definition} as="div" />
-            </dd>
-            {from === t.id && (
-              <dd className="gloss__back" style={{ margin: '0.6rem 0 0' }}>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => {
-                    try {
-                      sessionStorage.removeItem(RETOUR);
-                    } catch {
-                      /* rien à effacer */
-                    }
-                    history.back();
-                  }}
-                >
-                  <Icon name="back" />
-                  Revenir au texte
-                </button>
+      <dl className="gloss">
+        {sorted.map((t) => {
+          const hit = target === `g-${t.id}`;
+          return (
+            <div className={`gloss__item${hit ? ' is-target' : ''}`} id={`g-${t.id}`} key={t.id}>
+              <dt className="gloss__term" lang={t.full === 'mot anglais' ? 'en' : undefined}>
+                {fr(t.term)}
+              </dt>
+              {t.full && <dd className="gloss__full">{fr(t.full)}</dd>}
+              <dd className="gloss__def">
+                <Lines lines={t.definition} as="div" />
               </dd>
-            )}
-          </div>
-        ))}
+              {hit && from === t.id && (
+                <dd className="gloss__back">
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => {
+                      try {
+                        sessionStorage.removeItem(RETOUR);
+                      } catch {
+                        /* rien à effacer */
+                      }
+                      history.back();
+                    }}
+                  >
+                    <Icon name="back" />
+                    Revenir au texte
+                  </button>
+                </dd>
+              )}
+            </div>
+          );
+        })}
       </dl>
 
-      <section className="sources" id="sources" data-spy="sub" aria-labelledby="sources-title">
-        <h3 className="block__title" id="sources-title" style={{ marginTop: '3rem', marginBottom: '1rem' }}>
+      <section className="sources" id="sources" aria-labelledby="sources-title">
+        <h2 className="sources__title" id="sources-title">
           Sources
-        </h3>
+        </h2>
         <ul className="sources__list">
           {sources.map((s, i) => (
             <li key={i}>
               {s.text}{' '}
               {s.url && (
                 <a href={s.url} target="_blank" rel="noopener">
-                  {fr(`Lire l’article`)}
+                  {fr('Lire l’article')}
                   <span className="visually-hidden"> (nouvel onglet)</span>
                 </a>
               )}
@@ -90,6 +84,6 @@ export function Glossaire() {
           ))}
         </ul>
       </section>
-    </section>
+    </article>
   );
 }

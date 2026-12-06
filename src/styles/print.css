@@ -68,6 +68,7 @@
 
   html,
   body {
+    min-height: 0 !important;
     background: #ffffff !important;
     background-image: none !important;
   }
@@ -79,7 +80,9 @@
 
   .nav,
   .skip,
-  .hero__ctas,
+  .crumbs,
+  .pager,
+  .foot,
   .part__tools,
   .board__bar,
   .adder,
@@ -113,7 +116,6 @@
     display: none;
   }
 
-  .acc,
   .step,
   .card,
   .state,
@@ -135,12 +137,12 @@
     break-after: avoid;
   }
 
-  .volet {
-    break-before: page;
+  .view {
+    padding: 0;
   }
 
-  .hero {
-    padding: 0 0 8mm;
+  .question {
+    box-shadow: none;
   }
 
   .term {
@@ -257,25 +259,16 @@
     line-height: 1.3;
   }
 
-  /* Mode « imprimer le tableau » : rien d'autre. */
-  body.print-tableau .page > *:not(main),
-  body.print-tableau main > *:not(#pourquoi),
-  body.print-tableau #pourquoi > *:not(#tableau),
-  body.print-tableau #tableau > *:not(.board) {
-    display: none !important;
-  }
-
+  /* Mode « imprimer le tableau » : rien d'autre que le tableau. */
+  :root:has(body.print-tableau),
+  body.print-tableau,
+  body.print-tableau #root,
   body.print-tableau .page {
     page: paysage;
   }
 
-  body.print-tableau #pourquoi {
-    break-before: auto;
-    padding: 0;
-  }
-
-  body.print-tableau #tableau {
-    margin: 0;
+  body.print-tableau .view > *:not(.board) {
+    display: none !important;
   }
 }
 

@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react';
 import type { Part as PartT, Section } from '../content/types';
 import { Lines, fr } from '../lib/text';
+import type { ViewId } from '../routes';
 import { Blocks } from './Blocks';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
+import { Crumbs, Pager, ViewTitle } from './ViewParts';
+
+export type OpenMap = Record<string, boolean>;
 
 function Accordion({ s, index, open, onToggle }: { s: Section; index: number; open: boolean; onToggle: () => void }) {
   return (
     <div className="acc" id={s.id} data-open={open}>
-      <h4 className="acc__h">
+      <h2 className="acc__h">
         <button
           type="button"
           className="acc__btn"
@@ -28,7 +31,7 @@ function Accordion({ s, index, open, onToggle }: { s: Section; index: number; op
             <Icon name="chevron" />
           </span>
         </button>
-      </h4>
+      </h2>
       <div className="acc__panel" id={`${s.id}-panel`} role="region" aria-labelledby={`${s.id}-btn`}>
         <div className="acc__clip">
           <div className="acc__inner">
@@ -40,33 +43,19 @@ function Accordion({ s, index, open, onToggle }: { s: Section; index: number; op
   );
 }
 
-/** Une grande partie du volet « Comment » : en-tête, sécurité visible, sous-parties repliables. */
-export function Part({ part }: { part: PartT }) {
-  const [open, setOpen] = useState<Record<string, boolean>>({});
+/** Une partie du volet « Comment », seule à l'écran. */
+export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; setOpen: (fn: (o: OpenMap) => OpenMap) => void }) {
   const allOpen = part.sections.every((s) => open[s.id]);
-
-  // Un lien vers une sous-partie l'ouvre.
-  useEffect(() => {
-    const sync = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
-      if (part.sections.some((s) => s.id === id)) setOpen((o) => ({ ...o, [id]: true }));
-    };
-    sync();
-    window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
-  }, [part.sections]);
-
   return (
-    <section className={`part part--${part.tone}`} id={part.id} aria-labelledby={`${part.id}-title`} data-spy="sub">
+    <article className={`view part part--${part.tone}`} aria-labelledby="view-title">
+      <Crumbs view={part.id as ViewId} />
       <header className="part__head">
         <span className="part__num" aria-hidden="true">
           {part.num}
         </span>
         <div>
           <span className="part__label">Partie {part.num}</span>
-          <h3 className="part__title" id={`${part.id}-title`}>
-            {fr(part.title)}
-          </h3>
+          <ViewTitle className="part__title">{fr(part.title)}</ViewTitle>
           <Lines lines={part.lead} className="part__lead" />
         </div>
         <Doodle id={part.art} className="part__art" />
@@ -82,10 +71,11 @@ export function Part({ part }: { part: PartT }) {
         {part.intro && <Blocks blocks={part.intro} />}
 
         <div className="part__tools">
+          <p className="part__count">{fr(`${part.sections.length} sous-parties. Ouvrez celle qui vous sert.`)}</p>
           <button
             type="button"
             className="btn btn--quiet"
-            onClick={() => setOpen(Object.fromEntries(part.sections.map((s) => [s.id, !allOpen])))}
+            onClick={() => setOpen((o) => ({ ...o, ...Object.fromEntries(part.sections.map((s) => [s.id, !allOpen])) }))}
           >
             <Icon name={allOpen ? 'collapse' : 'expand'} />
             {allOpen ? 'Tout fermer' : 'Tout ouvrir'}
@@ -93,16 +83,12 @@ export function Part({ part }: { part: PartT }) {
         </div>
         <div className="acc-list">
           {part.sections.map((s, i) => (
-            <Accordion
-              key={s.id}
-              s={s}
-              index={i}
-              open={!!open[s.id]}
-              onToggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))}
-            />
+            <Accordion key={s.id} s={s} index={i} open={!!open[s.id]} onToggle={() => setOpen((o) => ({ ...o, [s.id]: !o[s.id] }))} />
           ))}
         </div>
       </div>
-    </section>
+
+      <Pager view={part.id as ViewId} />
+    </article>
   );
 }
