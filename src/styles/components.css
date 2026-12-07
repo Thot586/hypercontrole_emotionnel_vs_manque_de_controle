@@ -2033,8 +2033,8 @@
 }
 
 .vid--portrait .vid__screen {
-  aspect-ratio: 1080 / 1520;
-  max-width: calc((100vh - var(--nav-h) - var(--sub-h) - 12rem) * 1080 / 1520);
+  aspect-ratio: 1080 / 1180;
+  max-width: calc((100vh - var(--nav-h) - var(--sub-h) - 12rem) * 1080 / 1180);
   margin-inline: auto;
   width: 100%;
 }

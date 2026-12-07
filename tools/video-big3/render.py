@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 FPS = 30
 PORTRAIT = "portrait" in sys.argv
 OUT = str(HERE / "out" / ("render-portrait" if PORTRAIT else "render"))
-VW, VH = (1080, 1520) if PORTRAIT else (1920, 1080)
+VW, VH = (1080, 1180) if PORTRAIT else (1920, 1080)
 URL = (HERE / "out" / "stage.html").as_uri() + ("?portrait" if PORTRAIT else "")
 os.makedirs(OUT, exist_ok=True)
 with sync_playwright() as p:
