@@ -78,12 +78,6 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
       </header>
 
       <div className="part__body">
-        {part.safety && (
-          <aside className="safety" aria-label="Sécurité">
-            <Doodle id="ico-lifebuoy" />
-            <Lines lines={part.safety} as="div" />
-          </aside>
-        )}
         {part.intro && <Blocks blocks={part.intro} />}
 
         <div className="part__tools">

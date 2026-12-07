@@ -76,8 +76,6 @@ export type Part = {
   short: string;
   art: ArtId;
   lead: string[];
-  /** Information de sécurité : toujours visible, jamais repliée. */
-  safety?: string[];
   intro?: Block[];
   sections: Section[];
 };

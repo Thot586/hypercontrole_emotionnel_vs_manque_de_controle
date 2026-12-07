@@ -11,7 +11,6 @@ export type ArtId =
   | 'ico-chairs'
   | 'ico-clipboard'
   | 'ico-heart'
-  | 'ico-lifebuoy'
   | 'ico-loupe'
   | 'ico-puzzle'
   | 'ico-question'

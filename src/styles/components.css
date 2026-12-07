@@ -1396,23 +1396,6 @@
   }
 }
 
-/* Sécurité : toujours visible. */
-.safety {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  padding: 1rem 1.25rem;
-  border-radius: var(--r-m);
-  background: var(--bad-tint);
-  border: 1px solid color-mix(in srgb, var(--bad) 35%, transparent);
-  max-width: var(--w-text);
-}
-
-.safety .doodle {
-  width: 3rem;
-  flex: none;
-}
-
 /* Barre d'outils d'une partie */
 .part__tools {
   display: flex;

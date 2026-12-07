@@ -6,12 +6,6 @@ import type { Part } from './types';
  * Mme R. et M. K. sont des cas fictifs, suivis dans tout le guide.
  */
 
-const SECURITE = [
-  '**Danger immédiat ?**',
-  'Appliquer tout de suite la procédure d’urgence du service.',
-  'Prévenir le médecin.',
-];
-
 export const parties: Part[] = [
   {
     id: 'reperer',
@@ -222,7 +216,6 @@ export const parties: Part[] = [
       'Objectif : plus de souplesse et plus de liens avec les autres.',
       'Ces outils viennent de la [[rodbt|RO-DBT]].',
     ],
-    safety: SECURITE,
     sections: [
       {
         id: 'attitude-surcontrole',
@@ -489,7 +482,6 @@ export const parties: Part[] = [
       'La personne a très peur d’être rejetée.',
       'La méthode [[gpm|GPM]] guide toute l’équipe, sans formation longue.',
     ],
-    safety: SECURITE,
     intro: [{ kind: 'figure99' }],
     sections: [
       {
