@@ -22,10 +22,17 @@ export const sources: Source[] = [
     url: 'https://doi.org/10.1016/j.copsyc.2017.12.006',
   },
   {
+    text: 'Linehan, M. M. (2015). DBT skills training manual (2nd ed.). Guilford Press.',
+  },
+  {
     text: 'Lynch, T. R. (2018). Radically open dialectical behavior therapy: Theory and practice for treating disorders of overcontrol. New Harbinger Publications.',
   },
   {
     text: 'Lynch, T. R. (2018). The skills training manual for radically open dialectical behavior therapy. New Harbinger Publications.',
+  },
+  {
+    text: 'Lynch, T. R., Hempel, R. J., & Dunkley, C. (2015). Radically open-dialectical behavior therapy for disorders of over-control: Signaling matters. American Journal of Psychotherapy, 69(2), 141-162.',
+    url: 'https://doi.org/10.1176/appi.psychotherapy.2015.69.2.141',
   },
   {
     text: 'Marinker, M. (1975). Why make people patients? Journal of Medical Ethics, 1(2), 81-84.',

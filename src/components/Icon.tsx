@@ -47,6 +47,8 @@ const paths = {
   ),
   up: <path d="M12 19V5M6 11l6-6 6 6" />,
   play: <path d="M8 5.5v13l10.5-6.5z" />,
+  download: <path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" />,
+  replay: <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" />,
   speech: <path d="M4 5h16v11H9l-5 4z" />,
   back: <path d="M10 6l-6 6 6 6M4 12h16" />,
   left: <path d="M15 6l-6 6 6 6" />,

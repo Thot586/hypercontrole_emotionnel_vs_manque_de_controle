@@ -1,4 +1,4 @@
-import { fr } from '../lib/text';
+import { fr, rich } from '../lib/text';
 import { VIEWS, VOLETS, viewById } from '../routes';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
@@ -54,8 +54,8 @@ export function Accueil({ visited }: { visited: Set<string> }) {
   return (
     <div className="view home">
       <header className="home__head">
-        <ViewTitle className="home__title">Surcontrôle et manque de contrôle émotionnel</ViewTitle>
-        <p className="home__sub">{fr('Guide pratique pour l’équipe soignante.')}</p>
+        <ViewTitle className="home__title">{rich('[[dysregulation|Dysrégulation émotionnelle]]')}</ViewTitle>
+        <p className="home__sub">{fr('Distinguer le surcontrôle émotionnel du manque de contrôle émotionnel.')}</p>
       </header>
 
       <Gauge />

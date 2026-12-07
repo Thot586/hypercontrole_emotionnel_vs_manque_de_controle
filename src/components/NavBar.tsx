@@ -225,7 +225,7 @@ export function NavBar({
           <span className="brand-mark">
             <BrandMark />
           </span>
-          <span className="nav__brand-text">Contrôle émotionnel</span>
+          <span className="nav__brand-text">Dysrégulation émotionnelle</span>
         </a>
 
         <nav className="seg" aria-label="Les 2 volets" ref={segRef}>

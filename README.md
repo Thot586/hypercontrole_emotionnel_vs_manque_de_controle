@@ -1,6 +1,6 @@
-# Surcontrôle et manque de contrôle émotionnel
+# Dysrégulation émotionnelle
 
-Guide pratique pour l'équipe soignante, en une page web.
+Distinguer le surcontrôle émotionnel du manque de contrôle émotionnel. Support web pour l'équipe soignante.
 
 **En ligne :** https://thot586.github.io/hypercontrole_emotionnel_vs_manque_de_controle/
 

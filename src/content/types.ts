@@ -29,7 +29,9 @@ export type Block =
     }
   | {
       kind: 'effects';
-      rows: { gesture: string; oc: [Verdict, string]; uc: [Verdict, string] }[];
+      title?: string;
+      /** Pour chaque profil : l'effet, puis 1 phrase par ligne. */
+      rows: { gesture: string; oc: [Verdict, ...string[]]; uc: [Verdict, ...string[]] }[];
     }
   | { kind: 'cards'; title?: string; cards: { title: string; art?: ArtId; lines: string[] }[] }
   | { kind: 'exercises'; items: Exercise[] }
@@ -39,10 +41,21 @@ export type Block =
   | { kind: 'figure99' }
   | { kind: 'cases' };
 
+/** Vidéo pas à pas : chaque étape a son repère dans le temps et son texte complet. */
+export type Video = {
+  src: string;
+  poster: string;
+  /** Version recomposée en hauteur, pour les téléphones tenus droits. */
+  portrait?: { src: string; poster: string };
+  title: string;
+  steps: { t: number; label: string; title: string; lines: string[] }[];
+};
+
 export type Exercise = {
   id: string;
   title: string;
   art?: ArtId;
+  video?: Video;
   frames?: { art: ArtId; caption: string }[];
   when: string;
   how: string[];

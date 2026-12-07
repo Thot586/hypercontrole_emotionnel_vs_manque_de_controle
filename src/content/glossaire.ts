@@ -12,6 +12,15 @@ export type Term = {
 
 export const glossaire: Term[] = [
   {
+    id: 'dysregulation',
+    term: 'Dysrégulation émotionnelle',
+    definition: [
+      'Difficulté à régler la force de ses émotions.',
+      'Les émotions sont trop retenues, ou elles débordent.',
+      'Le surcontrôle et le manque de contrôle en sont 2 formes.',
+    ],
+  },
+  {
     id: 'surcontrole',
     term: 'Surcontrôle',
     definition: [

@@ -1,6 +1,7 @@
 # Règles du dépôt
 
-Site en vues séparées : guide pratique pour l'équipe soignante, surcontrôle et manque de contrôle émotionnel.
+Site en vues séparées : « Dysrégulation émotionnelle », distinguer le surcontrôle émotionnel du manque de contrôle émotionnel.
+Public : l'équipe soignante, en formation interne.
 React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/deploy.yml`.
 
 ## Écriture
@@ -47,6 +48,8 @@ React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/de
 - `src/content/glossaire.ts` : définitions. Dans un texte, `[[id]]` ou `[[id|mot affiché]]` surligne le mot.
 - `src/content/sources.ts` : références, avec lien DOI.
 - `**texte**` met en gras.
+- `public/video/` : vidéos pas à pas des parties pratiques, version 16:9 et version téléphone.
+  Sources et rendu dans `tools/video-big3/`. Chaque partie pratique a sa vidéo explicative, autonome.
 
 ## Design
 

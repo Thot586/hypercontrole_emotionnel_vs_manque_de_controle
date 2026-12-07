@@ -3,6 +3,7 @@ import { cas } from '../content/comment';
 import { Lines, rich, fr } from '../lib/text';
 import { Doodle } from './Doodle';
 import { Icon, type IconName } from './Icon';
+import { VideoPlayer } from './VideoPlayer';
 
 const VERDICT: Record<Verdict, { label: string; icon: IconName }> = {
   aide: { label: 'Aide', icon: 'check' },
@@ -131,6 +132,8 @@ function BlockView({ block: b }: { block: Block }) {
 
     case 'effects':
       return (
+        <div className="effects">
+        {b.title && <h3 className="blk-title">{fr(b.title)}</h3>}
         <table className="cmp">
           <thead>
             <tr>
@@ -150,13 +153,14 @@ function BlockView({ block: b }: { block: Block }) {
                 {(['oc', 'uc'] as const).map((k) => (
                   <td key={k} className={`cmp__cell--${k}`} data-label={k === 'oc' ? 'Surcontrôle' : 'Manque de contrôle'}>
                     <VerdictChip v={r[k][0]} />
-                    <div>{rich(r[k][1])}</div>
+                    <Lines lines={r[k].slice(1) as string[]} as="div" />
                   </td>
                 ))}
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       );
 
     case 'cards':
@@ -187,6 +191,7 @@ function BlockView({ block: b }: { block: Block }) {
                 </h3>
               </header>
               <div className="exo__body">
+                {e.video && <VideoPlayer video={e.video} />}
                 {e.frames && (
                   <ol className="frames">
                     {e.frames.map((f, i) => (

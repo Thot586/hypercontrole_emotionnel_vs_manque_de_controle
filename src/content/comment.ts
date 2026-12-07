@@ -85,33 +85,169 @@ export const parties: Part[] = [
         summary: 'Le même geste n’a pas le même effet sur les 2 profils.',
         blocks: [
           {
+            kind: 'text',
+            lines: [
+              'Les 2 profils partent de points opposés.',
+              'En surcontrôle, la personne retient trop ses émotions.',
+              'Elle vit souvent isolée, attachée à ses règles et à ses habitudes.',
+              'En manque de contrôle, ses émotions montent vite et débordent.',
+              'Elle agit souvent sur le coup.',
+              'Chaque geste de l’équipe se choisit donc selon le profil.',
+            ],
+          },
+          {
             kind: 'effects',
+            title: 'Le cadre et les règles',
             rows: [
               {
-                gesture: 'Poser un cadre strict',
-                oc: ['nuit', 'La personne se fige encore plus.'],
-                uc: ['aide', 'Le cadre l’aide à se calmer.'],
+                gesture: 'Poser un cadre strict, avec des règles précises',
+                oc: [
+                  'nuit',
+                  'Elle suit déjà trop de règles.',
+                  'Le cadre la rend encore plus rigide.',
+                  '**Ce qui aide :** assouplir une règle à la fois, avec elle.',
+                ],
+                uc: ['aide', 'Un cadre clair et stable l’aide à se calmer.', 'Elle sait à quoi s’attendre, et l’angoisse baisse.'],
               },
               {
-                gesture: 'Apprendre à contrôler ses émotions',
-                oc: ['nuit', 'Elle se contrôle déjà trop.'],
-                uc: ['aide', 'C’est l’objectif principal.'],
+                gesture: 'Annoncer à l’avance le programme et les changements',
+                oc: ['prudence', 'Utile au début : l’imprévu l’inquiète.', 'Ensuite, introduire peu à peu de petits imprévus.'],
+                uc: ['aide', 'Un changement annoncé évite le sentiment d’abandon.', 'C’est vrai aussi pour les absences des soignants.'],
               },
               {
-                gesture: 'Proposer de la nouveauté et du jeu',
-                oc: ['aide', 'C’est l’objectif principal.'],
-                uc: ['prudence', 'Utile plus tard, quand le cadre tient.'],
+                gesture: 'Rappeler les conséquences d’un comportement',
+                oc: ['prudence', 'Elle se juge déjà très sévèrement.', 'Une remarque brève et calme suffit.'],
+                uc: ['aide', 'Des conséquences connues et appliquées par tous l’aident à changer.'],
+              },
+            ],
+          },
+          {
+            kind: 'effects',
+            title: 'Les émotions',
+            rows: [
+              {
+                gesture: 'Inviter la personne à dire ce qu’elle ressent',
+                oc: ['aide', 'Elle montre peu ses émotions.', 'Les dire l’aide à créer des liens.', 'Proposer sans insister, à petites doses.'],
+                uc: [
+                  'prudence',
+                  'En pleine crise, en parler longtemps peut attiser l’émotion.',
+                  'Nommer l’émotion en 1 phrase, puis chercher une solution.',
+                ],
               },
               {
-                gesture: 'Féliciter un résultat parfait',
-                oc: ['nuit', 'Cela renforce le [[perfectionnisme]]. Féliciter l’essai aide davantage.'],
-                uc: ['aide', 'Cela encourage les progrès.'],
+                gesture: 'Apprendre à garder le contrôle de ses émotions',
+                oc: ['nuit', 'Elle se contrôle déjà trop.', '**Ce qui aide :** apprendre à relâcher et à exprimer.'],
+                uc: ['aide', 'Apprendre à freiner l’émotion est l’objectif principal.'],
+              },
+              {
+                gesture: 'Montrer ses propres émotions de soignant',
+                oc: ['aide', 'Un soignant expressif l’autorise à l’être aussi.', 'Un sourire, une surprise, un rire partagé.'],
+                uc: ['prudence', 'Une émotion forte du soignant peut faire monter la sienne.', 'Rester calme, posé et chaleureux.'],
+              },
+              {
+                gesture: 'Laisser un silence après une question',
+                oc: ['aide', 'Elle a besoin de temps pour répondre.', 'Le silence lui laisse cette place.'],
+                uc: ['prudence', 'Un long silence peut être vécu comme un rejet.', 'Rester actif : relancer, montrer son intérêt.'],
+              },
+            ],
+          },
+          {
+            kind: 'effects',
+            title: 'Le lien et la présence',
+            rows: [
+              {
+                gesture: 'Laisser la personne seule pour qu’elle se calme',
+                oc: ['prudence', 'Un peu d’espace l’aide sur le moment.', 'Revenir ensuite vers elle : l’isolement entretient le surcontrôle.'],
+                uc: [
+                  'nuit',
+                  'Seule, sa détresse monte.',
+                  'Le sentiment d’abandon peut déclencher la crise.',
+                  '**Ce qui aide :** rester présent et calme près d’elle.',
+                ],
               },
               {
                 gesture: 'Attendre qu’elle demande de l’aide',
-                oc: ['nuit', 'Elle demande rarement. L’équipe va vers elle.'],
-                uc: ['prudence', 'Elle demande souvent. Une réponse régulière la rassure.'],
+                oc: ['nuit', 'Elle demande rarement de l’aide.', '**Ce qui aide :** aller vers elle, régulièrement.'],
+                uc: ['prudence', 'Elle demande souvent.', 'Des temps d’échange prévus et réguliers la rassurent.'],
               },
+              {
+                gesture: 'Plaisanter, taquiner avec bienveillance',
+                oc: ['aide', 'L’humour doux l’aide à se détendre.', 'Il l’aide aussi à rire d’elle-même.'],
+                uc: ['prudence', 'Elle peut se sentir moquée.', 'Plaisanter seulement quand le lien est solide.'],
+              },
+            ],
+          },
+          {
+            kind: 'effects',
+            title: 'Le corps et les activités',
+            rows: [
+              {
+                gesture: 'Proposer de la nouveauté et du jeu',
+                oc: ['aide', 'Sortir des routines est l’objectif principal.', 'Un jeu, un trajet différent, un plat nouveau.'],
+                uc: ['prudence', 'Utile plus tard, quand le cadre tient.'],
+              },
+              {
+                gesture: 'Proposer un sport intense ou une compétition',
+                oc: ['prudence', 'Elle risque de s’y épuiser, par [[perfectionnisme]].', 'Le jeu et la détente l’aident davantage.'],
+                uc: ['aide', 'Un effort physique intense fait baisser une émotion forte.', 'Utile quand l’émotion monte.'],
+              },
+              {
+                gesture: 'Proposer de détendre le corps',
+                oc: ['aide', 'Un corps détendu rend le contact plus facile.', 'Le [[big3|Big 3 + 1]] sert à cela.'],
+                uc: ['aide', 'Respirer lentement aide aussi l’émotion à redescendre.'],
+              },
+            ],
+          },
+          {
+            kind: 'effects',
+            title: 'Les félicitations et les erreurs',
+            rows: [
+              {
+                gesture: 'Féliciter un résultat parfait',
+                oc: ['nuit', 'Cela renforce le [[perfectionnisme]].', '**Ce qui aide :** féliciter l’essai, même imparfait.'],
+                uc: ['aide', 'Cela encourage les progrès.'],
+              },
+              {
+                gesture: 'Montrer que l’erreur est permise',
+                oc: ['aide', 'Elle vit l’erreur comme un échec grave.', 'Un soignant qui reconnaît ses erreurs la rassure.'],
+                uc: ['aide', 'Reconnaître ses propres erreurs renforce le lien.'],
+              },
+              {
+                gesture: 'Corriger la personne devant le groupe',
+                oc: ['nuit', 'La honte la fait se fermer.', '**Ce qui aide :** en parler seul à seul, en peu de mots.'],
+                uc: ['nuit', 'Elle peut le vivre comme une humiliation.', '**Ce qui aide :** en parler seul à seul, en peu de mots.'],
+              },
+            ],
+          },
+          {
+            kind: 'effects',
+            title: 'Quand la tension monte',
+            rows: [
+              {
+                gesture: 'Insister pour qu’elle parle tout de suite',
+                oc: ['nuit', 'Sous la pression, elle se ferme davantage.', '**Ce qui aide :** baisser la pression, puis revenir plus tard.'],
+                uc: ['prudence', 'Utile une fois l’émotion redescendue.', 'Avant, l’aider d’abord à se calmer.'],
+              },
+              {
+                gesture: 'Rassurer longuement, avec beaucoup de mots',
+                oc: ['prudence', 'Trop de mots la mettent sous pression.', 'Peu de mots, une voix calme, une posture détendue.'],
+                uc: ['prudence', 'Rassurer apaise un moment.', 'Reconnaître l’émotion, puis chercher une solution concrète, aide davantage.'],
+              },
+              {
+                gesture: 'Ignorer un comportement de crise',
+                oc: ['nuit', 'Sa détresse est discrète.', 'Sans attention, elle passe inaperçue.'],
+                uc: ['nuit', 'Sans réponse, la détresse peut monter d’un cran.', '**Ce qui aide :** répondre avec calme, toujours de la même façon.'],
+              },
+            ],
+          },
+          {
+            kind: 'cards',
+            title: 'Ce qui aide les 2 profils',
+            cards: [
+              { title: 'Une équipe cohérente', lines: ['Les mêmes réponses, d’un soignant à l’autre.', 'La personne sait à quoi s’attendre.'] },
+              { title: 'Reconnaître ce qu’elle vit', lines: ['Dire ce que vous percevez, sans juger.', 'Ensuite seulement, proposer une solution.'] },
+              { title: 'Expliquer', lines: ['Dire ce qui se passe, et pourquoi.', 'Décrire son profil avec des mots simples.'] },
+              { title: 'Viser la vie quotidienne', lines: ['Le travail, les loisirs, les liens.', 'Les progrès se voient d’abord là.'] },
             ],
           },
           {
@@ -120,6 +256,8 @@ export const parties: Part[] = [
             lines: [
               '**Erreur fréquente :** traiter un surcontrôle comme un manque de contrôle.',
               'Par exemple, ajouter des règles à une personne déjà rigide.',
+              '**L’erreur inverse :** traiter un manque de contrôle comme un surcontrôle.',
+              'Par exemple, retirer le cadre pour aider la personne à se détendre.',
             ],
           },
         ],
@@ -286,6 +424,87 @@ export const parties: Part[] = [
               {
                 id: 'big3',
                 title: 'Big 3 + 1 : détendre le corps',
+                video: {
+                  src: './video/big3.mp4',
+                  poster: './video/big3-affiche.jpg',
+                  portrait: { src: './video/big3-portrait.mp4', poster: './video/big3-portrait-affiche.jpg' },
+                  title: 'Big 3 + 1 : détendre le corps, pas à pas',
+                  steps: [
+                    {
+                      t: 0,
+                      label: 'Début',
+                      title: 'Big 3 + 1 : détendre le corps',
+                      lines: ['4 gestes simples, avant un moment difficile.', 'Avec Mme R., avant le repas en groupe.'],
+                    },
+                    {
+                      t: 4.5,
+                      label: 'Quand ?',
+                      title: 'Avant un moment difficile',
+                      lines: [
+                        'Mme R. va déjeuner en groupe.',
+                        'Elle est tendue : dos raide, visage fermé.',
+                        'L’infirmière lui propose 4 gestes, faits ensemble.',
+                      ],
+                    },
+                    {
+                      t: 13,
+                      label: '1 Se pencher',
+                      title: 'Se pencher un peu en arrière',
+                      lines: [
+                        'Le dos s’appuie sur le dossier.',
+                        'Debout, porter le poids vers l’arrière.',
+                        'Le corps quitte la position d’alerte.',
+                      ],
+                    },
+                    {
+                      t: 21.5,
+                      label: '2 Respirer',
+                      title: 'Respirer lentement, profondément',
+                      lines: [
+                        'Inspirer lentement par le nez.',
+                        'Souffler encore plus lentement.',
+                        'Le cœur ralentit, les épaules se relâchent.',
+                      ],
+                    },
+                    {
+                      t: 33,
+                      label: '3 Sourire',
+                      title: 'Sourire, bouche fermée',
+                      lines: [
+                        'Un petit sourire, les lèvres fermées.',
+                        'Le visage se détend.',
+                        'Pour les autres, c’est un signal amical.',
+                      ],
+                    },
+                    {
+                      t: 41.5,
+                      label: '+1 Sourcils',
+                      title: 'Lever les sourcils, un court instant',
+                      lines: [
+                        'Les sourcils montent, puis redescendent.',
+                        'Ce geste dit bonjour, sans un mot.',
+                        'Les autres le lisent comme un accueil.',
+                      ],
+                    },
+                    {
+                      t: 50,
+                      label: 'Ensemble',
+                      title: 'Les 4 gestes, dans l’ordre',
+                      lines: [
+                        'Se pencher en arrière, respirer lentement.',
+                        'Sourire bouche fermée, lever les sourcils.',
+                        'L’ensemble prend moins d’une minute.',
+                        'D’abord avec elle, puis seule.',
+                      ],
+                    },
+                    {
+                      t: 61,
+                      label: 'Conclusion',
+                      title: 'Un corps détendu rend le contact plus facile',
+                      lines: ['Les autres se sentent aussi plus à l’aise.', 'Avant un repas, un entretien ou une visite.'],
+                    },
+                  ],
+                },
                 frames: [
                   { art: 'ill-b31', caption: 'Se pencher un peu en arrière.' },
                   { art: 'ill-b32', caption: 'Respirer lentement, profondément.' },
