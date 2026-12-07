@@ -23,7 +23,7 @@ layers = json.load(open(HERE / "out" / "big3_layers.json"))
 SCENES = [
     {"id": "affiche", "dur": 4.5, "chip": None, "shot": "wide", "kicker": "Pas à pas",
      "title": "Big 3 + 1 : détendre le corps",
-     "lines": ["4 gestes simples, avant un moment difficile.", "Avec Mme R., avant le repas en groupe."]},
+     "lines": ["4 gestes, avant un moment difficile.", "Avec Mme R., avant le repas en groupe."]},
     {"id": "quand", "dur": 8.5, "chip": 0, "shot": "wide", "kicker": "Quand ?",
      "title": "Avant un moment difficile",
      "lines": ["Mme R. va déjeuner en groupe.", "Elle est tendue : dos raide, visage fermé.",

@@ -19,7 +19,14 @@ with sync_playwright() as p:
     page.goto(URL); page.wait_for_timeout(1000)
     scenes = page.evaluate("window.SCENES")
     parts = []
+    # --only 0,3 : ne refilme que ces scènes, les autres fichiers de scène sont gardés.
+    only = None
+    if "--only" in sys.argv:
+        only = {int(x) for x in sys.argv[sys.argv.index("--only") + 1].split(",")}
     for k, s in enumerate(scenes):
+        if only is not None and k not in only and os.path.exists(f"{OUT}/scene_{k:02d}.mp4"):
+            parts.append(f"{OUT}/scene_{k:02d}.mp4")
+            continue
         fdir = f"/tmp/big3_frames_{k}"
         shutil.rmtree(fdir, ignore_errors=True); os.makedirs(fdir)
         n = round(s["dur"] * FPS)

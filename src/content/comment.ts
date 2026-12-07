@@ -434,7 +434,7 @@ export const parties: Part[] = [
                       t: 0,
                       label: 'Début',
                       title: 'Big 3 + 1 : détendre le corps',
-                      lines: ['4 gestes simples, avant un moment difficile.', 'Avec Mme R., avant le repas en groupe.'],
+                      lines: ['4 gestes, avant un moment difficile.', 'Avec Mme R., avant le repas en groupe.'],
                     },
                     {
                       t: 4.5,
