@@ -218,15 +218,15 @@ export function Tableau() {
         </p>
         <button type="button" className="btn" onClick={toggleBig}>
           <Icon name={big ? 'collapse' : 'expand'} />
-          {big ? 'Réduire' : 'Afficher en grand'}
+          <span className="board__lbl">{big ? 'Réduire' : 'Afficher en grand'}</span>
         </button>
         <button type="button" className="btn" onClick={print}>
           <Icon name="print" />
-          Imprimer le tableau
+          <span className="board__lbl">Imprimer le tableau</span>
         </button>
         <button type="button" className="btn btn--danger" onClick={() => setConfirm(true)} disabled={count === 0}>
           <Icon name="trash" />
-          Effacer le tableau
+          <span className="board__lbl">Effacer le tableau</span>
         </button>
         {confirm && (
           <div className="board__confirm" role="alertdialog" aria-label="Effacer le tableau">

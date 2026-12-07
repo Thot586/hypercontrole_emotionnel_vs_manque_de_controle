@@ -39,18 +39,80 @@ export function TableauView() {
 export function JeuView() {
   const [on, setOn] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [max, setMax] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
+  const iframe = useRef<HTMLIFrameElement>(null);
+  const launch = useRef<HTMLButtonElement>(null);
+  const closed = useRef(false);
 
-  // Au lancement, le jeu vient se placer sous la barre, à la taille de l'écran.
+  // Le cadre du jeu prend toute la hauteur visible sous la barre :
+  // ses boutons et le jeu tiennent ensemble dans l'écran.
+  useEffect(() => {
+    if (!on) return;
+    const fit = () => {
+      const nav = document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 0;
+      frame.current?.style.setProperty('--game-h', `${Math.max(240, window.innerHeight - nav - 16)}px`);
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [on]);
+
+  // Au lancement, le cadre vient se placer juste sous la barre.
   useEffect(() => {
     if (!on) return;
     setLoaded(false);
     requestAnimationFrame(() => {
       const el = frame.current;
       const nav = document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 0;
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - nav - 8, behavior: 'smooth' });
+      if (!el) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - nav - 8, behavior: reduce ? 'instant' : 'smooth' });
     });
   }, [on]);
+
+  // Jeu fermé : le focus revient sur « Lancer le jeu ici ».
+  useEffect(() => {
+    if (!on && closed.current) launch.current?.focus({ preventScroll: true });
+  }, [on]);
+
+  // Plein écran du navigateur quand il existe, sinon le cadre couvre la fenêtre.
+  // Échap ou la sortie du plein écran ramènent le cadre dans la page.
+  useEffect(() => {
+    if (!max) return;
+    const root = document.documentElement;
+    root.classList.add('game-max');
+    const onFs = () => {
+      if (!document.fullscreenElement) setMax(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !document.fullscreenElement) setMax(false);
+    };
+    document.addEventListener('fullscreenchange', onFs);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      root.classList.remove('game-max');
+      document.removeEventListener('fullscreenchange', onFs);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [max]);
+
+  const toggleMax = async () => {
+    if (max) {
+      if (document.fullscreenElement) await document.exitFullscreen().catch(() => undefined);
+      setMax(false);
+      return;
+    }
+    setMax(true);
+    await frame.current?.requestFullscreen?.().catch(() => undefined);
+  };
+
+  const close = async () => {
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => undefined);
+    setMax(false);
+    closed.current = true;
+    setOn(false);
+  };
 
   return (
     <article className="view" aria-labelledby="view-title">
@@ -70,44 +132,53 @@ export function JeuView() {
             </h2>
             <p className="game__sub">{fr(jeu.sub)}</p>
           </div>
-          <div className="game__actions">
-            {!on ? (
-              <button type="button" className="btn btn--primary btn--big" onClick={() => setOn(true)}>
+          {!on && (
+            <div className="game__actions">
+              <button ref={launch} type="button" className="btn btn--primary btn--big" onClick={() => setOn(true)}>
                 <Icon name="play" />
                 Lancer le jeu ici
               </button>
-            ) : (
-              <>
-                <button type="button" className="btn" onClick={() => frame.current?.requestFullscreen?.().catch(() => undefined)}>
-                  <Icon name="expand" />
-                  Plein écran
-                </button>
-                <button type="button" className="btn" onClick={() => setOn(false)}>
-                  <Icon name="x" />
-                  Fermer le jeu
-                </button>
-              </>
-            )}
-            <a href={jeu.url} target="_blank" rel="noopener">
-              Ouvrir le jeu dans un nouvel onglet
-            </a>
-          </div>
+              <a href={jeu.url} target="_blank" rel="noopener">
+                Ouvrir le jeu dans un nouvel onglet
+              </a>
+            </div>
+          )}
         </div>
         {on && (
-          <div className="game__frame" ref={frame} data-loaded={loaded}>
-            {!loaded && (
-              <p className="game__loading" role="status">
-                <span className="spinner" aria-hidden="true" />
-                Chargement du jeu
-              </p>
-            )}
-            <iframe
-              src={jeu.url}
-              title="Le jeu des bâtonnets"
-              allow="fullscreen; autoplay"
-              allowFullScreen
-              onLoad={() => setLoaded(true)}
-            />
+          <div className={`game__frame${max ? ' is-max' : ''}`} ref={frame} data-loaded={loaded}>
+            <div className="game__bar">
+              <button type="button" className="btn" onClick={toggleMax}>
+                <Icon name={max ? 'collapse' : 'expand'} />
+                <span className="game__lbl">{max ? 'Quitter le plein écran' : 'Plein écran'}</span>
+              </button>
+              <a className="game__tab" href={jeu.url} target="_blank" rel="noopener">
+                <Icon name="external" />
+                <span className="game__lbl">Ouvrir dans un nouvel onglet</span>
+              </a>
+              <button type="button" className="btn btn--quiet game__close" onClick={close}>
+                <Icon name="x" />
+                <span className="game__lbl">Fermer le jeu</span>
+              </button>
+            </div>
+            <div className="game__stage">
+              {!loaded && (
+                <p className="game__loading" role="status">
+                  <span className="spinner" aria-hidden="true" />
+                  Chargement du jeu
+                </p>
+              )}
+              <iframe
+                ref={iframe}
+                src={jeu.url}
+                title="Le jeu des bâtonnets"
+                allow="fullscreen; autoplay"
+                allowFullScreen
+                onLoad={() => {
+                  setLoaded(true);
+                  iframe.current?.focus({ preventScroll: true });
+                }}
+              />
+            </div>
           </div>
         )}
       </section>

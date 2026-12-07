@@ -57,7 +57,7 @@ export function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
-      if (document.querySelector('.board.is-big, .menu__pop, .pick__menu')) return;
+      if (document.fullscreenElement || document.querySelector('.board.is-big, .game__frame.is-max, .menu__pop, .pick__menu')) return;
       const t = e.target instanceof Element ? e.target : null;
       const onControl = !!t?.closest('a, button, summary, [role="button"], [role="menuitemradio"], [tabindex]:not([tabindex="-1"])');
       const fwd =
