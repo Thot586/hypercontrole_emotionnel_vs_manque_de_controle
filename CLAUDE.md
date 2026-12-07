@@ -34,6 +34,8 @@ React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/de
   Le tableau du volet 2 tient dans la hauteur visible (barre des tâches et navigateur déduits).
 - Mouvement : 100, 150, 200 ou 300 ms, `transform` et `opacity` seulement, appui = `scale(0.96)`,
   coupé en mouvement réduit.
+- États des contrôles : le survol vit dans `@media (hover: hover)`, jamais sur un élément choisi ou inactif.
+  Le fond et l'encre d'un état changent ensemble, sans fondu qui passe par un texte illisible.
 
 ## Où sont les contenus
 

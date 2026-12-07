@@ -104,8 +104,20 @@ a:visited {
   color: var(--link-visited);
 }
 
-a:hover {
-  text-decoration-thickness: 2.5px;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2.5px;
+  }
+}
+
+/* Au toucher, aucun rectangle gris ne clignote sur ce qu'on appuie : chaque contrôle a son propre retour. */
+a,
+button,
+summary,
+label,
+[role='button'],
+[role='menuitemradio'] {
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
