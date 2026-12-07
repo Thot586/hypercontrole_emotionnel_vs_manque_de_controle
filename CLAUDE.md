@@ -10,7 +10,8 @@ React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/de
   « vous » pour le lecteur, ni « nous » ni « on », ni parenthèse ni point-virgule,
   nombres en chiffres, sigles et mots rares expliqués dans le glossaire.
 - Aucune formulation robotique ou forcée : ni annonce de leçon (« la leçon est simple », « retenez »),
-  ni antithèse « X plutôt que Y », ni « Du X au Y », ni slogan en 3 temps, ni réassurance creuse.
+  ni antithèse « X plutôt que Y » ou « X, pas Y », ni « Du X au Y », ni slogan en 3 temps, ni réassurance creuse,
+  ni titre étiquette suivi d'un compte (« Votre attitude : 6 repères »), ni résumé qui répète ce compte.
   Le fait concret, en mots du métier. Test : un collègue l'écrirait-il ainsi ?
 - Ton assertif, jamais directif : le lien est envoyé à des collègues. Gestes à l'infinitif
   (« Poser la question directement. »), descriptions plutôt qu'ordres (« Ce qui facilite la transmission »).

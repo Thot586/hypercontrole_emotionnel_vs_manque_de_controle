@@ -47,6 +47,12 @@ const banned = [
   /mots surlignés/i,
   /enregistré/i,
   /ce qu[’']il faut écrire/i,
+  // Titre étiquette suivi d'un compte : « Votre attitude : 6 repères », « Après l'activité, 3 questions ».
+  /\p{L}\s?[:,] \d+ \p{L}+$/u,
+  /\d+ repères/i,
+  // Antithèse « X, pas Y » et ordres à la 2e personne hors citation.
+  /, pas (le|la|les|un|une|sur|sa|son|ses)\b/i,
+  /(^|[.!?] )(Posez|Faites|Notez|Pensez|Évitez|Dites)\b/,
 ];
 
 let problems = 0;

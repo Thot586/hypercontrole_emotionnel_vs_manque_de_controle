@@ -127,7 +127,7 @@ export const parties: Part[] = [
       {
         id: 'doute',
         title: 'Si vous hésitez',
-        summary: 'Le profil se juge sur plusieurs jours, pas sur un seul moment.',
+        summary: 'Le profil se juge sur plusieurs jours, avec toute l’équipe.',
         blocks: [
           {
             kind: 'text',
@@ -158,7 +158,7 @@ export const parties: Part[] = [
       {
         id: 'transmettre',
         title: 'Transmettre à l’équipe',
-        summary: 'Les repères qui aident toute l’équipe, avec 2 exemples.',
+        summary: 'Ce que l’équipe a besoin de savoir. Exemples pour Mme R. et M. K.',
         art: 'ico-clipboard',
         blocks: [
           {
@@ -221,7 +221,7 @@ export const parties: Part[] = [
         id: 'attitude-surcontrole',
         title: 'Votre attitude',
         summary: 'Ce qui aide la personne à s’ouvrir, et les phrases à dire.',
-        art: 'ico-heart',
+        art: 'ico-bubbles',
         blocks: [
           {
             kind: 'list',
@@ -230,7 +230,7 @@ export const parties: Part[] = [
               'Montrer de la chaleur avant de demander un effort.',
               'Poser des questions au lieu de deviner.',
               'Laisser des silences. La personne a besoin de temps.',
-              'Féliciter l’essai, pas le résultat.',
+              'Féliciter l’essai, même si le résultat est imparfait.',
               'Reconnaître ses propres erreurs, simplement.',
             ],
           },
@@ -361,7 +361,7 @@ export const parties: Part[] = [
       {
         id: 'metiers-surcontrole',
         title: 'Dans les activités du service',
-        summary: 'Des idées concrètes pour chaque métier.',
+        summary: 'Ce que chaque métier peut proposer à la personne.',
         art: 'ico-team',
         blocks: [
           {
@@ -415,7 +415,7 @@ export const parties: Part[] = [
           },
           {
             kind: 'list',
-            title: 'Après chaque activité, 3 questions',
+            title: 'Questions après chaque activité',
             items: ['« Qu’aviez-vous prévu ? »', '« Que s’est-il vraiment passé ? »', '« Qu’en retenez-vous ? »'],
           },
         ],
@@ -423,7 +423,7 @@ export const parties: Part[] = [
       {
         id: 'detresse',
         title: 'La détresse cachée',
-        summary: 'Le « ça va » cache parfois un danger. Posez la question.',
+        summary: 'Le « ça va » cache parfois un danger. Poser la question directement.',
         art: 'ico-shield',
         blocks: [
           {
@@ -486,9 +486,9 @@ export const parties: Part[] = [
     sections: [
       {
         id: 'attitude-gpm',
-        title: 'Votre attitude : 6 repères',
-        summary: '6 repères pour l’équipe, et les phrases à dire ou à éviter.',
-        art: 'ico-heart',
+        title: 'Votre attitude',
+        summary: 'Ce qui aide la personne à se sentir comprise. Les phrases à dire ou à éviter.',
+        art: 'ico-bubbles',
         blocks: [
           {
             kind: 'cards',
@@ -541,8 +541,8 @@ export const parties: Part[] = [
       },
       {
         id: 'etats',
-        title: 'Comprendre la crise : 4 états',
-        summary: 'La crise suit souvent un rejet, réel ou ressenti. Chaque état demande une réponse.',
+        title: 'Les états de la crise',
+        summary: 'La crise suit souvent un rejet, réel ou ressenti. Pour chaque état, ce que vit la personne et ce qui aide.',
         blocks: [
           {
             kind: 'text',
@@ -645,7 +645,7 @@ export const parties: Part[] = [
       {
         id: 'crise',
         title: 'Pendant une crise',
-        summary: 'Les 5 étapes à suivre, et ce qu’il faut éviter.',
+        summary: 'Les gestes dans l’ordre, et ce qui aggrave la crise.',
         art: 'ico-warning',
         blocks: [
           {

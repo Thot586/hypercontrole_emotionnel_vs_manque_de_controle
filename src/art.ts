@@ -10,7 +10,7 @@ export type ArtId =
   | 'ico-bulb'
   | 'ico-chairs'
   | 'ico-clipboard'
-  | 'ico-heart'
+  | 'ico-bubbles'
   | 'ico-loupe'
   | 'ico-puzzle'
   | 'ico-question'
