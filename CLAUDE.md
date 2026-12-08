@@ -4,6 +4,10 @@ Site en vues séparées : « Dysrégulation émotionnelle », distinguer le surc
 Public : l'équipe soignante, en formation interne.
 React 19 + TypeScript + Vite. Publié sur GitHub Pages par `.github/workflows/deploy.yml`.
 
+Méthode générale, réutilisable sur tout nouveau projet : `.claude/skills/`
+(`conception-site-web`, `ecriture-sans-formules`, `illustrations-autonomes`, `videos-pas-a-pas`, `diaporama-de-cours`).
+Ce fichier garde ce qui est propre à ce site.
+
 ## Écriture
 
 - Jamais de tiret cadratin, nulle part : textes, code, commentaires.

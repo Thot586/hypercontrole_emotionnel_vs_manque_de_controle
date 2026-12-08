@@ -14,7 +14,7 @@ const sentenceOk = ['Une méthode systématisée allège la charge cognitive et 
 
 // Formules jugées robotiques ou forcées, et mots exclus par le FALC.
 const banned = [
-  /—/, // tiret cadratin : jamais
+  /\u2014/, // tiret cadratin : jamais
   /(?<!\p{L})nous(?!\p{L})/iu,
   /(?<!\p{L})on(?!\p{L})/iu,
   /\betc\./i,
