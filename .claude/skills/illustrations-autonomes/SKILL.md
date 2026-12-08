@@ -1,6 +1,6 @@
 ---
 name: illustrations-autonomes
-description: Méthode et style de toute illustration de ces projets (schéma, pictogramme, personnage, graphique, frise, capture annotée, image de vidéo) pour un site, un diaporama, un document ou une vidéo. L'illustration se comprend seule, sans orateur ni notes, et suit le style au feutre noir avec aplat pastel décalé et bonhommes ronds. Fournit une bibliothèque Python qui dessine dans ce style et un export SVG thématisable pour le mode sombre. À charger avant de dessiner, de choisir ou de corriger la moindre image, même une petite icône de titre.
+description: "Méthode et style de toute illustration de ces projets (schéma, pictogramme, personnage, graphique, frise, capture annotée, image de vidéo) pour un site, un diaporama, un document ou une vidéo. L'illustration se comprend seule, sans orateur ni notes, et suit le style au feutre noir avec aplat pastel décalé et bonhommes ronds. Fournit une bibliothèque Python qui dessine dans ce style et un export SVG thématisable pour le mode sombre. À charger avant de dessiner, de choisir ou de corriger la moindre image, même une petite icône de titre."
 ---
 
 # Illustrations autonomes, au feutre

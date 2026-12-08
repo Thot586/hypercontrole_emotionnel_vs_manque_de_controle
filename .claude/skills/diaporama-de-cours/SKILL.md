@@ -1,6 +1,6 @@
 ---
 name: diaporama-de-cours
-description: Règles, trame, principes pédagogiques et contrôles pour produire ou retoucher un diaporama de cours ou de formation (PowerPoint, Google Slides, diapositives Claude), ou une présentation de projet : style télégraphique, notes complètes, plan rappelé entre les chapitres, aucune durée, quiz et vrai ou faux bien construits, citations APA, sigles en note, cas fictifs, illustrations autonomes, vidéos pas à pas, site compagnon. Fournit un script qui contrôle un .pptx à chaque version. À charger avant de concevoir, d'écrire, de corriger ou de convertir la moindre diapositive.
+description: "Règles, trame, principes pédagogiques et contrôles pour produire ou retoucher un diaporama de cours ou de formation (PowerPoint, Google Slides, diapositives Claude), ou une présentation de projet : style télégraphique, notes complètes, plan rappelé entre les chapitres, aucune durée, quiz et vrai ou faux bien construits, citations APA, sigles en note, cas fictifs, illustrations autonomes, vidéos pas à pas, site compagnon. Fournit un script qui contrôle un .pptx à chaque version. À charger avant de concevoir, d'écrire, de corriger ou de convertir la moindre diapositive."
 ---
 
 # Diaporama de cours

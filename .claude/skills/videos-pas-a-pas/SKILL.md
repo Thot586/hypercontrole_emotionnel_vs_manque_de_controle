@@ -1,6 +1,6 @@
 ---
 name: videos-pas-a-pas
-description: Faire une vidéo explicative pas à pas, autonome et sans son, pour une partie pratique d'un site, d'un diaporama ou d'un support (un geste, un exercice, une démarche, un outil) : vrai scénario avec un avant et un après, personnages au feutre qui font réellement les gestes, plans variés, sous-titres en facile à lire, version 16:9 et version téléphone, fabrication image par image en MP4, puis lecteur intégré au site avec étapes cliquables et texte complet. À charger dès qu'une partie pratique doit être montrée concrètement, même si la demande ne dit pas « vidéo », et pour toute correction d'une vidéo existante faite ainsi.
+description: "Faire une vidéo explicative pas à pas, autonome et sans son, pour une partie pratique d'un site, d'un diaporama ou d'un support (un geste, un exercice, une démarche, un outil) : vrai scénario avec un avant et un après, personnages au feutre qui font réellement les gestes, plans variés, sous-titres en facile à lire, version 16:9 et version téléphone, fabrication image par image en MP4, puis lecteur intégré au site avec étapes cliquables et texte complet. À charger dès qu'une partie pratique doit être montrée concrètement, même si la demande ne dit pas « vidéo », et pour toute correction d'une vidéo existante faite ainsi."
 ---
 
 # Vidéos pas à pas

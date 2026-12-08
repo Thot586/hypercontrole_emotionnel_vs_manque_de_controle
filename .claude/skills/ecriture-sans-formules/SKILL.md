@@ -1,6 +1,6 @@
 ---
 name: ecriture-sans-formules
-description: Règles d'écriture de tous ces projets, quel que soit l'outil (sites, applications, diapositives, notes, vidéos, sous-titres, documents, messages d'interface) : aucune formulation robotique, enfantine ou forcée, ton assertif mais jamais directif, aucun mode d'emploi de la page ni trace de document de travail, aucun tiret cadratin, mots difficiles reliés au glossaire. Donne les motifs refusés avec leurs corrections et un script de contrôle. À charger avant d'écrire ou de relire le moindre texte montré à un public, même un titre ou un bouton, avec le skill falc pour les textes lus par le public.
+description: "Règles d'écriture de tous ces projets, quel que soit l'outil (sites, applications, diapositives, notes, vidéos, sous-titres, documents, messages d'interface) : aucune formulation robotique, enfantine ou forcée, ton assertif mais jamais directif, aucun mode d'emploi de la page ni trace de document de travail, aucun tiret cadratin, mots difficiles reliés au glossaire. Donne les motifs refusés avec leurs corrections et un script de contrôle. À charger avant d'écrire ou de relire le moindre texte montré à un public, même un titre ou un bouton, avec le skill falc pour les textes lus par le public."
 ---
 
 # Écrire sans formules
