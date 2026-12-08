@@ -36,8 +36,10 @@ Le rôle de chaque teinte se fixe au début d'un projet et ne change plus.
 - Bonhommes ronds et neutres : tête en cercle, corps en buste arrondi sans cou, mains en moufle avec pouce.
 - Visage réduit à 2 petits tirets et un sourire en arc ou une bouche ouverte, parfois sans visage.
 - Ni cheveux, ni vêtements, ni couleur de peau : le genre et l'origine restent ouverts.
-- Expressions par peu de moyens : sourcils qui montent, bouche droite ou en arc, traits en zigzag autour de la tête
-  pour la tension, bulles.
+- Expressions en peu de traits, mais justes et soignés : regard orienté, sourcils qui montent ou se froncent,
+  bouche droite, en arc, ouverte ou ondulée, traits en zigzag autour de la tête pour la tension, bulles.
+- Corps construit malgré la simplicité : épaules, coude, poignet qui s'affine, moufle avec un vrai pouce,
+  genou, pied en forme de chaussure. La posture porte l'émotion autant que le visage.
 - Un même personnage garde sa couleur d'une image à l'autre : Mme R. en bleu, le soignant en vert.
 
 ## Scènes
@@ -67,3 +69,29 @@ Le rôle de chaque teinte se fixe au début d'un projet et ne change plus.
 | `face(d, cx, cy, R, T, mouth, eyes, brows)` | Visage seul, pour les gros plans |
 | `d.svg()`, `d.save(nom, largeur_px)` | Export SVG, ou PNG recadré |
 | `icons.ico_*()` | Icônes de titre : question, presse-papiers, loupe, balance, bulles, équipe, bouclier, cœur… |
+
+## Minutie : ce qui fait simpliste, et la parade
+
+Le propriétaire a jugé certains personnages « très simplistes » (site « Dysrégulation émotionnelle », décembre 2026) :
+même au feutre, le dessin doit être minutieux dans les détails et très artistique.
+
+| Simpliste | Soigné |
+| --- | --- |
+| Buste en goutte, sans épaules | Épaules marquées, carrure propre au personnage, tête qui s'incline |
+| Bras en tube du cou à la hanche | Bras qui part de l'épaule, plie au coude, s'affine au poignet |
+| Main en simple rond | Moufle avec pouce, dans une position qui a un sens : sur le genou, ouverte, croisée, qui montre |
+| Personnage figé de face, symétrique | Trois quarts ou profil, poids sur un côté, geste en cours |
+| Personnages identiques, copiés | Chacun sa taille, sa carrure, son port de tête, gardés d'une image à l'autre |
+| Groupe de silhouettes toutes pareilles | Personnes qui se chevauchent, de tailles et d'attitudes différentes, qui regardent quelque chose |
+| Chaise en bâtons épais | Dossier, épaisseur d'assise, 4 pieds fins en légère perspective |
+| Table en rectangle | Plateau épais, pieds, assiettes, verres, une nappe ou un objet qui situe le repas |
+| Trait aussi épais sur une icône que sur une grande scène | Épaisseur proportionnelle à la taille, détails intérieurs plus fins que le contour |
+| Personnages minuscules dans un plan large | Plan recadré : un personnage fait au moins le tiers de la hauteur de l'image |
+| Visage réduit au même sourire partout | Regard, sourcils et bouche accordés au moment de la scène |
+
+Méthode :
+
+1. Mise en place : proportions, posture, regard, composition, place du texte. Croquis rapide de chaque pose avant le trait final.
+2. Détails : mains, visage, jonctions des membres, objets, finesse du trait.
+3. Regard critique en taille réelle et agrandi 4 fois, comparé aux références du style.
+4. Une passe de plus tant qu'un détail sonne bâclé. Question finale : un illustrateur signerait-il ce dessin ?

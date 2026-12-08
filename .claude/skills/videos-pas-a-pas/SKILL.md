@@ -47,6 +47,15 @@ Style au feutre du skill `illustrations-autonomes` : `doodle.py` et `icons.py` v
 Chaque personnage est découpé en calques (chaise, jambes, buste, tête, bras, visage) avec ses points de pivot,
 pour que la page anime une posture sans redessiner.
 
+Les personnages sont dessinés avec la même minutie qu'une illustration, jamais simplistes
+(section « La minutie » du skill `illustrations-autonomes`) :
+
+- épaules, coudes, mains avec pouce, genoux : le geste montré doit se lire, c'est le sujet de la vidéo ;
+- posture et visage qui changent avec l'état, du crispé au détendu, à chaque étape ;
+- personnages assez grands dans l'image : au moins le tiers de la hauteur dans un plan large, sinon un plan plus serré ;
+- chaises, table, porte, couverts dessinés avec leurs détails et à la même échelle que les personnages ;
+- chaque personnage reconnaissable d'un plan à l'autre : carrure, taille, couleur.
+
 ## 4. Fabriquer
 
 Détail, commandes et réglages : `references/fabrication.md`. En bref :

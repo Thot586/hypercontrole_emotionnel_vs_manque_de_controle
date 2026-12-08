@@ -1,6 +1,6 @@
 ---
 name: illustrations-autonomes
-description: "Méthode et style de toute illustration de ces projets (schéma, pictogramme, personnage, graphique, frise, capture annotée, image de vidéo) pour un site, un diaporama, un document ou une vidéo. L'illustration se comprend seule, sans orateur ni notes, et suit le style au feutre noir avec aplat pastel décalé et bonhommes ronds. Fournit une bibliothèque Python qui dessine dans ce style et un export SVG thématisable pour le mode sombre. À charger avant de dessiner, de choisir ou de corriger la moindre image, même une petite icône de titre."
+description: "Méthode et style de toute illustration de ces projets (schéma, pictogramme, personnage, graphique, frise, capture annotée, image de vidéo) pour un site, un diaporama, un document ou une vidéo. L'illustration se comprend seule, sans orateur ni notes, et suit le style au feutre noir avec aplat pastel décalé et bonhommes ronds, dessinés avec minutie et sens artistique, jamais simplistes : corps construits, mains et visages expressifs, décor soigné. Fournit une bibliothèque Python qui dessine dans ce style et un export SVG thématisable pour le mode sombre. À charger avant de dessiner, de choisir ou de corriger la moindre image, même une petite icône de titre."
 ---
 
 # Illustrations autonomes, au feutre
@@ -47,9 +47,39 @@ Résumé ici, détail et références dans `references/style-feutre.md`.
 - **Place** : petite icône collée à droite du titre, à la hauteur des lettres ; vignette de personnages en bas à droite.
   Jamais sur un titre.
 
+## La minutie : sobre ne veut pas dire simpliste
+
+Le style est sobre, le dessin est soigné. Chaque personnage, chaque objet est dessiné comme par un illustrateur :
+proportions, geste, regard, mains, décor. Le feutre donne la matière, pas une excuse pour bâcler.
+
+- **Trait hiérarchisé** : contour extérieur plus épais, détails intérieurs plus fins (visage, doigts, pieds de chaise, plis).
+  Épaisseur proportionnelle à la taille du dessin, la même pour tout un jeu. Jamais un trait épais sur une petite icône.
+- **Corps construit** : épaules marquées, tête qui peut s'incliner, bras qui partent de l'épaule, plient au coude
+  et s'affinent vers le poignet, mains en moufle avec un vrai pouce et une position lisible (posée sur le genou,
+  ouverte, croisées, qui désigne), jambes avec genou, pieds en forme de chaussure.
+- **Posture qui raconte** : la silhouette seule doit dire l'état. Tension : épaules hautes, dos raide, mains serrées,
+  tête rentrée. Détente : épaules basses, dos appuyé, mains ouvertes. Asymétrie naturelle ; jamais, par défaut,
+  un personnage figé de face, bras le long du corps.
+- **Visage expressif**, peu de traits mais justes : regard orienté vers l'autre ou vers l'objet, sourcils qui portent
+  l'émotion, bouche dont la forme varie, petites marques de joue ou de tension quand elles aident.
+  2 personnages qui se parlent se regardent.
+- **Objets et décor dessinés** : chaise avec dossier, épaisseur d'assise et 4 pieds en légère perspective ;
+  table avec plateau épais et couverts ; porte avec chambranle et poignée ; 1 ou 2 objets qui situent la scène.
+  Une ligne de sol, une perspective cohérente.
+- **Échelle et cadrage** : les personnages occupent l'image. Dans un plan large, un personnage fait au moins
+  le tiers de la hauteur, sinon recadrer plus serré. Personnages et meubles à la même échelle.
+- **Personnages distincts** : jamais un copier-coller. Carrure, taille, port de tête et couleur propres à chacun,
+  gardés d'une image à l'autre.
+- **Composition pensée avant le trait** : où va l'œil en premier, poids des masses, rythme des courbes,
+  chevauchements pour la profondeur, espace libre pour le texte.
+
+Travailler en 2 passes au moins : la mise en place (proportions, posture, composition), puis les détails
+(mains, visage, objets, finesse du trait). Exemples de ce qui fait simpliste : `references/style-feutre.md`.
+
 ## Dessiner
 
-`scripts/doodle.py` dessine dans ce style, `scripts/icons.py` contient une vingtaine d'icônes de titre prêtes,
+`scripts/doodle.py` donne le trait et une base de personnages : un point de départ à enrichir pour chaque scène
+(coudes, pouces, posture, regard, objets), pas un résultat. `scripts/icons.py` contient une vingtaine d'icônes de titre,
 `scripts/svg_theme.py` rend un dessin thématisable pour un site (encre `var(--d-ink)`, aplats `var(--p-*)`).
 
 ```python
@@ -70,6 +100,9 @@ Besoins : Python 3, numpy ; `rsvg-convert` et Pillow pour l'export PNG.
 ## Vérifier
 
 - Images fixes en taille réelle aux moments les plus chargés, regardées, avant tout rendu complet.
+- Chaque dessin regardé en taille réelle puis agrandi 4 fois : mains, visages, jonctions, objets.
+  Question à se poser : un illustrateur signerait-il ce dessin ? Sinon, une passe de détails de plus.
+- Aucun buste en goutte sans épaules, aucun bras en tube, aucune main en simple rond, aucun meuble en bâtons.
 - Test final : **seule et hors contexte**, l'illustration dit-elle de quoi il s'agit, comment la lire et quoi retenir ?
 - Aucun pictogramme ne chevauche un titre ou un texte.
 - En sombre, le dessin reste lisible : encre claire, aplats foncés, par les jetons.
