@@ -105,6 +105,8 @@ Besoins : Python 3, numpy ; `rsvg-convert` et Pillow pour l'export PNG.
 - Aucun buste en goutte sans épaules, aucun bras en tube, aucune main en simple rond, aucun meuble en bâtons.
 - Test final : **seule et hors contexte**, l'illustration dit-elle de quoi il s'agit, comment la lire et quoi retenir ?
 - Aucun pictogramme ne chevauche un titre ou un texte.
+- Aucun symbole à double lecture. Un cœur entre deux personnes se lit comme de l'amour : pour dire le lien ou le soutien,
+  dessiner un maillon de chaîne. Se demander ce qu'un lecteur pourrait comprendre d'autre, surtout en soin.
 - En sombre, le dessin reste lisible : encre claire, aplats foncés, par les jetons.
 
 ## Vidéos
