@@ -287,6 +287,8 @@ function BlockView({ block: b }: { block: Block }) {
                 'Une étude a suivi 290 personnes pendant 16 ans.',
                 'Sur 100 personnes, 99 ont vu leurs symptômes reculer.',
                 'Pendant au moins 2 ans, le diagnostic ne tenait plus.',
+                'Une partie des personnes a rechuté ensuite.',
+                'Un travail et des liens stables demandent souvent plus de temps.',
               ]}
               as="div"
             />

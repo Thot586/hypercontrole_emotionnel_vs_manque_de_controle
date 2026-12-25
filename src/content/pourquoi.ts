@@ -6,7 +6,7 @@ export const pourquoi = {
   title: 'Pourquoi suivre une méthode systématisée ?',
   lead: [
     'Une [[methode|méthode systématisée]] suit des étapes fixées à l’avance.',
-    'Par exemple : l’entretien en 5 temps de la méthode GPM.',
+    'Par exemple : un entretien en 5 temps, inspiré de la GPM.',
   ],
 
   tableau: {
@@ -39,8 +39,8 @@ export const pourquoi = {
     short: 'Conclusion',
     title: 'Conclusion',
     charge: {
-      title: 'Une méthode allège la charge cognitive',
-      lines: ['Les étapes sont décidées à l’avance.', 'L’esprit garde de la place pour la personne en face.'],
+      title: 'Une méthode peut alléger la charge cognitive',
+      lines: ['Les étapes sont décidées à l’avance.', 'L’esprit peut garder de la place pour la personne.'],
     },
     complexite: {
       title: 'La psychiatrie est plus complexe que le jeu des bâtonnets',
@@ -86,7 +86,7 @@ export const pourquoi = {
       source: 'D’après Marinker, 1975.',
     },
     fin: [
-      'Les méthodes systématisées aident dans la partie technique du soin.',
+      'Les méthodes systématisées peuvent aider pour la partie technique.',
       'La rencontre avec la personne reste indispensable.',
     ],
   },
