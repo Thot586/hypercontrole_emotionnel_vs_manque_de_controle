@@ -104,11 +104,11 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
       </header>
 
       <div className="part__body">
-        {part.intro && <Blocks blocks={part.intro} />}
-
         {fixes.map((s) => (
           <Ouverte key={s.id} s={s} />
         ))}
+
+        {part.intro && <Blocks blocks={part.intro} />}
 
         <div className="part__tools">
           <button

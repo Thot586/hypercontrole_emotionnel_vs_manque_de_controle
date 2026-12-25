@@ -732,6 +732,70 @@ export const parties: Part[] = [
     intro: [{ kind: 'figure99' }],
     sections: [
       {
+        id: 'crise',
+        title: 'Pendant une crise',
+        summary: 'Les gestes dans l’ordre, et ce qui aggrave la crise.',
+        art: 'ico-warning',
+        toujoursOuverte: true,
+        blocks: [
+          {
+            kind: 'steps',
+            steps: [
+              {
+                title: 'Rester calme',
+                lines: ['Parler lentement, à voix basse.', 'Garder une distance sûre.'],
+              },
+              {
+                title: 'Vérifier le danger',
+                lines: [
+                  'Blessure grave ou médicaments avalés : appeler le 15.',
+                  'Idées de mort ? Projet précis ? Moyens à portée ?',
+                  'Alcool ou drogue ? Perte récente ?',
+                  'Au moindre doute : prévenir le médecin tout de suite.',
+                  'Retirer ce qui peut blesser. Rester avec la personne.',
+                ],
+              },
+              {
+                title: 'Nommer l’émotion',
+                lines: ['Montrer que vous restez.'],
+                say: '« Vous êtes très en colère. Je reste là. »',
+              },
+              {
+                title: 'Chercher le déclencheur',
+                lines: ['Le plus souvent, un rejet réel ou ressenti.'],
+                say: '« Que s’est-il passé juste avant ? »',
+              },
+              {
+                title: 'Reprendre à froid',
+                lines: [
+                  'Le lendemain, retracer la crise avec la personne.',
+                  'Mettre à jour le [[plan-crise|plan de crise]] ensemble.',
+                ],
+              },
+            ],
+          },
+          {
+            kind: 'list',
+            title: 'À éviter',
+            items: [
+              'Répondre à la colère par la colère.',
+              'Menacer ou punir.',
+              'Tout prendre en charge à sa place.',
+              'Ajouter un médicament à chaque crise.',
+            ],
+          },
+          {
+            kind: 'note',
+            tone: 'info',
+            lines: [
+              'Aucun médicament n’a montré qu’il soigne le trouble borderline.',
+              'Le médecin peut en proposer un, pour un temps limité.',
+              'Une hospitalisation se prévoit courte, avec un but clair.',
+            ],
+          },
+        ],
+      },
+      {
         id: 'attitude-gpm',
         title: 'Votre attitude',
         summary: 'Ce qui aide la personne à se sentir comprise. Les phrases à dire ou à éviter.',
@@ -886,69 +950,6 @@ export const parties: Part[] = [
                 lines: ['Une seule tâche, simple à vérifier.', 'La vérifier à l’entretien suivant.'],
                 say: '« D’ici mardi, appelez un conseiller pour l’emploi. »',
               },
-            ],
-          },
-        ],
-      },
-      {
-        id: 'crise',
-        title: 'Pendant une crise',
-        summary: 'Les gestes dans l’ordre, et ce qui aggrave la crise.',
-        art: 'ico-warning',
-        blocks: [
-          {
-            kind: 'steps',
-            steps: [
-              {
-                title: 'Rester calme',
-                lines: ['Parler lentement, à voix basse.', 'Garder une distance sûre.'],
-              },
-              {
-                title: 'Vérifier le danger',
-                lines: [
-                  'Blessure grave ou médicaments avalés : appeler le 15.',
-                  'Idées de mort ? Projet précis ? Moyens à portée ?',
-                  'Alcool ou drogue ? Perte récente ?',
-                  'Au moindre doute : prévenir le médecin tout de suite.',
-                  'Retirer ce qui peut blesser. Rester avec la personne.',
-                ],
-              },
-              {
-                title: 'Nommer l’émotion',
-                lines: ['Montrer que vous restez.'],
-                say: '« Vous êtes très en colère. Je reste là. »',
-              },
-              {
-                title: 'Chercher le déclencheur',
-                lines: ['Le plus souvent, un rejet réel ou ressenti.'],
-                say: '« Que s’est-il passé juste avant ? »',
-              },
-              {
-                title: 'Reprendre à froid',
-                lines: [
-                  'Le lendemain, retracer la crise avec la personne.',
-                  'Mettre à jour le [[plan-crise|plan de crise]] ensemble.',
-                ],
-              },
-            ],
-          },
-          {
-            kind: 'list',
-            title: 'À éviter',
-            items: [
-              'Répondre à la colère par la colère.',
-              'Menacer ou punir.',
-              'Tout prendre en charge à sa place.',
-              'Ajouter un médicament à chaque crise.',
-            ],
-          },
-          {
-            kind: 'note',
-            tone: 'info',
-            lines: [
-              'Aucun médicament n’a montré qu’il soigne le trouble borderline.',
-              'Le médecin peut en proposer un, pour un temps limité.',
-              'Une hospitalisation se prévoit courte, avec un but clair.',
             ],
           },
         ],
