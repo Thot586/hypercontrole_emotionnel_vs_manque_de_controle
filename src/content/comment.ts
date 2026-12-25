@@ -361,6 +361,66 @@ export const parties: Part[] = [
     ],
     sections: [
       {
+        id: 'detresse',
+        title: 'La détresse cachée',
+        summary: 'Le « ça va » cache parfois un danger. Poser la question directement.',
+        art: 'ico-shield',
+        toujoursOuverte: true,
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Signes silencieux',
+            items: [
+              'Elle s’isole davantage.',
+              'Elle veut tout faire encore plus parfaitement.',
+              'Elle range ou donne ses affaires.',
+              'Elle dit « tout est réglé ».',
+              'Elle refuse poliment toute aide.',
+              'Elle mange moins ou maigrit.',
+            ],
+          },
+          {
+            kind: 'text',
+            lines: ['Poser la question directement.', 'Parler du suicide ne donne pas l’idée du suicide.'],
+          },
+          {
+            kind: 'say',
+            say: [
+              '« Certaines personnes se font du mal en cachette. Cela vous arrive-t-il ? »',
+              '« Avez-vous pensé à vous suicider ? »',
+            ],
+            avoid: ['« Vous n’allez pas faire de bêtise ? »'],
+          },
+          {
+            kind: 'list',
+            title: 'Si la réponse est oui',
+            items: [
+              'Rester avec la personne.',
+              'Prévenir le médecin tout de suite.',
+              'Mettre à distance ce qui peut la blesser.',
+              'Danger immédiat : appeler le 15.',
+            ],
+          },
+          {
+            kind: 'steps',
+            title: 'Le plan de sécurité, écrit au calme avec elle',
+            steps: [
+              { title: 'Les signes d’alerte', lines: ['Ce qui annonce que ça va mal.'] },
+              { title: 'Ce qui l’apaise', lines: ['Ce qu’elle peut faire seule, tout de suite.'] },
+              { title: 'Une personne à appeler', lines: ['Avec son numéro, vérifié.'] },
+              {
+                title: 'Une phrase prête',
+                lines: ['Demander de l’aide est très dur pour elle.', 'Une phrase écrite à l’avance l’aide.'],
+                say: '« Je ne vais pas bien. J’ai besoin de parler. »',
+              },
+              { title: 'Les secours', lines: ['Le 3114, à toute heure.', 'Danger immédiat : le 15.'] },
+              { title: 'Mettre le danger à distance', lines: ['Ranger ou retirer ce qui peut la blesser.'] },
+              { title: 'Une date pour relire le plan', lines: ['Fixée avec elle.'] },
+            ],
+          },
+        ],
+      },
+      {
         id: 'attitude-surcontrole',
         title: 'Votre attitude',
         summary: 'Ce qui aide la personne à s’ouvrir, et les phrases à dire.',
@@ -653,65 +713,6 @@ export const parties: Part[] = [
           },
         ],
       },
-      {
-        id: 'detresse',
-        title: 'La détresse cachée',
-        summary: 'Le « ça va » cache parfois un danger. Poser la question directement.',
-        art: 'ico-shield',
-        blocks: [
-          {
-            kind: 'list',
-            title: 'Signes silencieux',
-            items: [
-              'Elle s’isole davantage.',
-              'Elle veut tout faire encore plus parfaitement.',
-              'Elle range ou donne ses affaires.',
-              'Elle dit « tout est réglé ».',
-              'Elle refuse poliment toute aide.',
-              'Elle mange moins ou maigrit.',
-            ],
-          },
-          {
-            kind: 'text',
-            lines: ['Poser la question directement.', 'Parler du suicide ne donne pas l’idée du suicide.'],
-          },
-          {
-            kind: 'say',
-            say: [
-              '« Certaines personnes se font du mal en cachette. Cela vous arrive-t-il ? »',
-              '« Avez-vous pensé à vous suicider ? »',
-            ],
-            avoid: ['« Vous n’allez pas faire de bêtise ? »'],
-          },
-          {
-            kind: 'list',
-            title: 'Si la réponse est oui',
-            items: [
-              'Rester avec la personne.',
-              'Prévenir le médecin tout de suite.',
-              'Mettre à distance ce qui peut la blesser.',
-              'Danger immédiat : appeler le 15.',
-            ],
-          },
-          {
-            kind: 'steps',
-            title: 'Le plan de sécurité, écrit au calme avec elle',
-            steps: [
-              { title: 'Les signes d’alerte', lines: ['Ce qui annonce que ça va mal.'] },
-              { title: 'Ce qui l’apaise', lines: ['Ce qu’elle peut faire seule, tout de suite.'] },
-              { title: 'Une personne à appeler', lines: ['Avec son numéro, vérifié.'] },
-              {
-                title: 'Une phrase prête',
-                lines: ['Demander de l’aide est très dur pour elle.', 'Une phrase écrite à l’avance l’aide.'],
-                say: '« Je ne vais pas bien. J’ai besoin de parler. »',
-              },
-              { title: 'Les secours', lines: ['Le 3114, à toute heure.', 'Danger immédiat : le 15.'] },
-              { title: 'Mettre le danger à distance', lines: ['Ranger ou retirer ce qui peut la blesser.'] },
-              { title: 'Une date pour relire le plan', lines: ['Fixée avec elle.'] },
-            ],
-          },
-        ],
-      },
     ],
   },
 
@@ -730,6 +731,70 @@ export const parties: Part[] = [
     ],
     intro: [{ kind: 'figure99' }],
     sections: [
+      {
+        id: 'crise',
+        title: 'Pendant une crise',
+        summary: 'Les gestes dans l’ordre, et ce qui aggrave la crise.',
+        art: 'ico-warning',
+        toujoursOuverte: true,
+        blocks: [
+          {
+            kind: 'steps',
+            steps: [
+              {
+                title: 'Rester calme',
+                lines: ['Parler lentement, à voix basse.', 'Garder une distance sûre.'],
+              },
+              {
+                title: 'Vérifier le danger',
+                lines: [
+                  'Blessure grave ou médicaments avalés : appeler le 15.',
+                  'Idées de mort ? Projet précis ? Moyens à portée ?',
+                  'Alcool ou drogue ? Perte récente ?',
+                  'Au moindre doute : prévenir le médecin tout de suite.',
+                  'Retirer ce qui peut blesser. Rester avec la personne.',
+                ],
+              },
+              {
+                title: 'Nommer l’émotion',
+                lines: ['Montrer que vous restez.'],
+                say: '« Vous êtes très en colère. Je reste là. »',
+              },
+              {
+                title: 'Chercher le déclencheur',
+                lines: ['Le plus souvent, un rejet réel ou ressenti.'],
+                say: '« Que s’est-il passé juste avant ? »',
+              },
+              {
+                title: 'Reprendre à froid',
+                lines: [
+                  'Le lendemain, retracer la crise avec la personne.',
+                  'Mettre à jour le [[plan-crise|plan de crise]] ensemble.',
+                ],
+              },
+            ],
+          },
+          {
+            kind: 'list',
+            title: 'À éviter',
+            items: [
+              'Répondre à la colère par la colère.',
+              'Menacer ou punir.',
+              'Tout prendre en charge à sa place.',
+              'Ajouter un médicament à chaque crise.',
+            ],
+          },
+          {
+            kind: 'note',
+            tone: 'info',
+            lines: [
+              'Aucun médicament n’a montré qu’il soigne le trouble borderline.',
+              'Le médecin peut en proposer un, pour un temps limité.',
+              'Une hospitalisation se prévoit courte, avec un but clair.',
+            ],
+          },
+        ],
+      },
       {
         id: 'attitude-gpm',
         title: 'Votre attitude',
@@ -885,69 +950,6 @@ export const parties: Part[] = [
                 lines: ['Une seule tâche, simple à vérifier.', 'La vérifier à l’entretien suivant.'],
                 say: '« D’ici mardi, appelez un conseiller pour l’emploi. »',
               },
-            ],
-          },
-        ],
-      },
-      {
-        id: 'crise',
-        title: 'Pendant une crise',
-        summary: 'Les gestes dans l’ordre, et ce qui aggrave la crise.',
-        art: 'ico-warning',
-        blocks: [
-          {
-            kind: 'steps',
-            steps: [
-              {
-                title: 'Rester calme',
-                lines: ['Parler lentement, à voix basse.', 'Garder une distance sûre.'],
-              },
-              {
-                title: 'Vérifier le danger',
-                lines: [
-                  'Blessure grave ou médicaments avalés : appeler le 15.',
-                  'Idées de mort ? Projet précis ? Moyens à portée ?',
-                  'Alcool ou drogue ? Perte récente ?',
-                  'Au moindre doute : prévenir le médecin tout de suite.',
-                  'Retirer ce qui peut blesser. Rester avec la personne.',
-                ],
-              },
-              {
-                title: 'Nommer l’émotion',
-                lines: ['Montrer que vous restez.'],
-                say: '« Vous êtes très en colère. Je reste là. »',
-              },
-              {
-                title: 'Chercher le déclencheur',
-                lines: ['Le plus souvent, un rejet réel ou ressenti.'],
-                say: '« Que s’est-il passé juste avant ? »',
-              },
-              {
-                title: 'Reprendre à froid',
-                lines: [
-                  'Le lendemain, retracer la crise avec la personne.',
-                  'Mettre à jour le [[plan-crise|plan de crise]] ensemble.',
-                ],
-              },
-            ],
-          },
-          {
-            kind: 'list',
-            title: 'À éviter',
-            items: [
-              'Répondre à la colère par la colère.',
-              'Menacer ou punir.',
-              'Tout prendre en charge à sa place.',
-              'Ajouter un médicament à chaque crise.',
-            ],
-          },
-          {
-            kind: 'note',
-            tone: 'info',
-            lines: [
-              'Aucun médicament n’a montré qu’il soigne le trouble borderline.',
-              'Le médecin peut en proposer un, pour un temps limité.',
-              'Une hospitalisation se prévoit courte, avec un but clair.',
             ],
           },
         ],

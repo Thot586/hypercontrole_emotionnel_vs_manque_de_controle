@@ -59,9 +59,35 @@ function Accordion({ s, index, open, onToggle }: { s: Section; index: number; op
   );
 }
 
+/** Une sous-partie sans volet : rien à ouvrir, rien à fermer. */
+function Ouverte({ s }: { s: Section }) {
+  return (
+    <section className="acc acc--fixe" id={s.id} data-open="true" aria-labelledby={`${s.id}-titre`}>
+      <h2 className="acc__h">
+        <span className="acc__btn">
+          <span className="acc__icon" aria-hidden="true">
+            {s.art && <Doodle id={s.art} />}
+          </span>
+          <span>
+            <span className="acc__title" id={`${s.id}-titre`}>
+              {fr(s.title)}
+            </span>
+            <span className="acc__sum">{fr(s.summary)}</span>
+          </span>
+        </span>
+      </h2>
+      <div className="acc__inner">
+        <Blocks blocks={s.blocks} />
+      </div>
+    </section>
+  );
+}
+
 /** Une partie du volet « Comment », seule à l'écran. */
 export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; setOpen: (fn: (o: OpenMap) => OpenMap) => void }) {
-  const allOpen = part.sections.every((s) => open[s.id]);
+  const fixes = part.sections.filter((s) => s.toujoursOuverte);
+  const volets = part.sections.filter((s) => !s.toujoursOuverte);
+  const allOpen = volets.every((s) => open[s.id]);
   return (
     <article className={`view part part--${part.tone}`} aria-labelledby="view-title">
       <Crumbs view={part.id as ViewId} />
@@ -78,20 +104,24 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
       </header>
 
       <div className="part__body">
+        {fixes.map((s) => (
+          <Ouverte key={s.id} s={s} />
+        ))}
+
         {part.intro && <Blocks blocks={part.intro} />}
 
         <div className="part__tools">
           <button
             type="button"
             className="btn btn--quiet"
-            onClick={() => setOpen((o) => ({ ...o, ...Object.fromEntries(part.sections.map((s) => [s.id, !allOpen])) }))}
+            onClick={() => setOpen((o) => ({ ...o, ...Object.fromEntries(volets.map((s) => [s.id, !allOpen])) }))}
           >
             <Icon name={allOpen ? 'collapse' : 'expand'} />
             {allOpen ? 'Tout fermer' : 'Tout ouvrir'}
           </button>
         </div>
         <div className="acc-list">
-          {part.sections.map((s, i) => (
+          {volets.map((s, i) => (
             <Accordion
               key={s.id}
               s={s}
@@ -102,7 +132,7 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
                 // Une seule sous-partie ouverte à la fois : les autres se ferment.
                 setOpen((o) => ({
                   ...o,
-                  ...Object.fromEntries(part.sections.map((x) => [x.id, false])),
+                  ...Object.fromEntries(volets.map((x) => [x.id, false])),
                   [s.id]: opening,
                 }));
                 // L'écran se cale sur la sous-partie ouverte. À la fermeture, son titre reste visible.

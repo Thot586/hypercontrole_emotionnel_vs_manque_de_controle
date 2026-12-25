@@ -1585,6 +1585,23 @@
   transform: rotate(180deg) scale(0.96);
 }
 
+/* Une sous-partie toujours ouverte : rien à cliquer. Sa couleur la sépare des volets. */
+.acc--fixe {
+  --tone: var(--warn);
+  --tone-tint: var(--warn-tint);
+  --tone-ink: var(--warn);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: var(--edge), var(--sh-1);
+  overflow: clip;
+}
+
+.acc--fixe .acc__btn,
+.acc--fixe .acc__btn:hover {
+  background: transparent;
+  cursor: default;
+}
+
 @media (max-width: 640px) {
   .acc__btn {
     grid-template-columns: 1fr auto;
