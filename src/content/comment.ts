@@ -361,6 +361,66 @@ export const parties: Part[] = [
     ],
     sections: [
       {
+        id: 'detresse',
+        title: 'La détresse cachée',
+        summary: 'Le « ça va » cache parfois un danger. Poser la question directement.',
+        art: 'ico-shield',
+        toujoursOuverte: true,
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Signes silencieux',
+            items: [
+              'Elle s’isole davantage.',
+              'Elle veut tout faire encore plus parfaitement.',
+              'Elle range ou donne ses affaires.',
+              'Elle dit « tout est réglé ».',
+              'Elle refuse poliment toute aide.',
+              'Elle mange moins ou maigrit.',
+            ],
+          },
+          {
+            kind: 'text',
+            lines: ['Poser la question directement.', 'Parler du suicide ne donne pas l’idée du suicide.'],
+          },
+          {
+            kind: 'say',
+            say: [
+              '« Certaines personnes se font du mal en cachette. Cela vous arrive-t-il ? »',
+              '« Avez-vous pensé à vous suicider ? »',
+            ],
+            avoid: ['« Vous n’allez pas faire de bêtise ? »'],
+          },
+          {
+            kind: 'list',
+            title: 'Si la réponse est oui',
+            items: [
+              'Rester avec la personne.',
+              'Prévenir le médecin tout de suite.',
+              'Mettre à distance ce qui peut la blesser.',
+              'Danger immédiat : appeler le 15.',
+            ],
+          },
+          {
+            kind: 'steps',
+            title: 'Le plan de sécurité, écrit au calme avec elle',
+            steps: [
+              { title: 'Les signes d’alerte', lines: ['Ce qui annonce que ça va mal.'] },
+              { title: 'Ce qui l’apaise', lines: ['Ce qu’elle peut faire seule, tout de suite.'] },
+              { title: 'Une personne à appeler', lines: ['Avec son numéro, vérifié.'] },
+              {
+                title: 'Une phrase prête',
+                lines: ['Demander de l’aide est très dur pour elle.', 'Une phrase écrite à l’avance l’aide.'],
+                say: '« Je ne vais pas bien. J’ai besoin de parler. »',
+              },
+              { title: 'Les secours', lines: ['Le 3114, à toute heure.', 'Danger immédiat : le 15.'] },
+              { title: 'Mettre le danger à distance', lines: ['Ranger ou retirer ce qui peut la blesser.'] },
+              { title: 'Une date pour relire le plan', lines: ['Fixée avec elle.'] },
+            ],
+          },
+        ],
+      },
+      {
         id: 'attitude-surcontrole',
         title: 'Votre attitude',
         summary: 'Ce qui aide la personne à s’ouvrir, et les phrases à dire.',
@@ -650,65 +710,6 @@ export const parties: Part[] = [
             kind: 'list',
             title: 'Questions après chaque activité',
             items: ['« Qu’aviez-vous prévu ? »', '« Que s’est-il vraiment passé ? »', '« Qu’en retenez-vous ? »'],
-          },
-        ],
-      },
-      {
-        id: 'detresse',
-        title: 'La détresse cachée',
-        summary: 'Le « ça va » cache parfois un danger. Poser la question directement.',
-        art: 'ico-shield',
-        blocks: [
-          {
-            kind: 'list',
-            title: 'Signes silencieux',
-            items: [
-              'Elle s’isole davantage.',
-              'Elle veut tout faire encore plus parfaitement.',
-              'Elle range ou donne ses affaires.',
-              'Elle dit « tout est réglé ».',
-              'Elle refuse poliment toute aide.',
-              'Elle mange moins ou maigrit.',
-            ],
-          },
-          {
-            kind: 'text',
-            lines: ['Poser la question directement.', 'Parler du suicide ne donne pas l’idée du suicide.'],
-          },
-          {
-            kind: 'say',
-            say: [
-              '« Certaines personnes se font du mal en cachette. Cela vous arrive-t-il ? »',
-              '« Avez-vous pensé à vous suicider ? »',
-            ],
-            avoid: ['« Vous n’allez pas faire de bêtise ? »'],
-          },
-          {
-            kind: 'list',
-            title: 'Si la réponse est oui',
-            items: [
-              'Rester avec la personne.',
-              'Prévenir le médecin tout de suite.',
-              'Mettre à distance ce qui peut la blesser.',
-              'Danger immédiat : appeler le 15.',
-            ],
-          },
-          {
-            kind: 'steps',
-            title: 'Le plan de sécurité, écrit au calme avec elle',
-            steps: [
-              { title: 'Les signes d’alerte', lines: ['Ce qui annonce que ça va mal.'] },
-              { title: 'Ce qui l’apaise', lines: ['Ce qu’elle peut faire seule, tout de suite.'] },
-              { title: 'Une personne à appeler', lines: ['Avec son numéro, vérifié.'] },
-              {
-                title: 'Une phrase prête',
-                lines: ['Demander de l’aide est très dur pour elle.', 'Une phrase écrite à l’avance l’aide.'],
-                say: '« Je ne vais pas bien. J’ai besoin de parler. »',
-              },
-              { title: 'Les secours', lines: ['Le 3114, à toute heure.', 'Danger immédiat : le 15.'] },
-              { title: 'Mettre le danger à distance', lines: ['Ranger ou retirer ce qui peut la blesser.'] },
-              { title: 'Une date pour relire le plan', lines: ['Fixée avec elle.'] },
-            ],
           },
         ],
       },

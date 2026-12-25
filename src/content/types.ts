@@ -76,6 +76,8 @@ export type Section = {
   title: string;
   summary: string;
   art?: ArtId;
+  /** Vrai : en haut de la partie, sans volet. Pour ce qui touche à la sécurité de la personne. */
+  toujoursOuverte?: true;
   blocks: Block[];
 };
 

@@ -33,6 +33,8 @@ Ce fichier garde ce qui est propre à ce site.
   `#g-gpm` ouvre l'entrée du glossaire. Retour du navigateur : même vue, même position de lecture.
 - Barre fixe opaque, sans flou : volets, parties, « Écran suivant », précédent et suivant.
 - Une seule sous-partie ouverte à la fois ; l'écran se cale sur celle qu'on ouvre, son titre reste collé sous la barre.
+- Ce qui touche à la sécurité de la personne n'est jamais dans un volet fermé : `toujoursOuverte: true`,
+  en haut de sa partie (`#detresse`, dans `src/content/comment.ts`).
 - Lecture écran par écran (`src/lib/paging.ts`) : Entrée, →, Espace ou Page suivante descendent d'un écran,
   en s'arrêtant au début d'un bloc ; en bas de la vue, la partie suivante s'ouvre. ← remonte.
 - Mise en page réglée sur la largeur et la hauteur de l'écran : titres et marges en `vh`,
