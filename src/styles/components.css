@@ -19,7 +19,7 @@
   background: linear-gradient(180deg, var(--b-bg-top), var(--b-bg-bottom));
   color: var(--b-ink);
   font-weight: 650;
-  font-size: 1.125rem;
+  font-size: var(--fs-controle);
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
@@ -209,12 +209,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  min-width: 0;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   color: var(--ink);
   text-decoration: none;
   font-family: var(--font-head);
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
   justify-self: start;
 }
 
@@ -277,12 +278,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.3rem 1rem 0.3rem 0.45rem;
   border-radius: 10px;
   color: var(--ink-3);
   font-weight: 650;
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
   text-decoration: none;
   white-space: nowrap;
   transition: color var(--t-fast) var(--ease);
@@ -304,6 +305,7 @@
 }
 
 .seg__num {
+  line-height: 1;
   display: grid;
   place-items: center;
   width: 1.75rem;
@@ -311,7 +313,7 @@
   border-radius: 8px;
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: var(--fs-pastille);
   background: transparent;
   border: 1.5px solid currentColor;
 }
@@ -343,10 +345,10 @@
 .nav__volet {
   flex: 0 1 auto;
   min-width: 0;
-  max-width: 22rem;
+  max-width: 27rem;
   color: var(--ink-3);
   font-weight: 650;
-  font-size: 1rem;
+  font-size: var(--fs-etiquette);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -375,7 +377,7 @@
   color: var(--ink-2);
   text-decoration: none;
   font-weight: 650;
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
   white-space: nowrap;
 }
 
@@ -415,6 +417,7 @@
 
 .step-num {
   position: relative;
+  line-height: 1;
   display: grid;
   place-items: center;
   flex: none;
@@ -425,7 +428,7 @@
   color: var(--tone);
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: var(--fs-pastille);
   background: var(--surface);
 }
 
@@ -473,8 +476,8 @@
 }
 
 .icon-btn--framed {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   background: linear-gradient(180deg, var(--surface), var(--surface-2));
   border-color: var(--line-strong);
   box-shadow: var(--edge), var(--sh-1);
@@ -536,7 +539,7 @@
   margin-left: auto;
   color: var(--ink-3);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--fs-etiquette);
   white-space: nowrap;
 }
 
@@ -606,11 +609,11 @@
   display: block;
   color: var(--ink-3);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--fs-etiquette);
   line-height: 1.2;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1279px) {
   .nav__volet {
     display: none;
   }
@@ -642,11 +645,8 @@
   }
   .seg__item {
     padding: 0.3rem 0.6rem 0.3rem 0.35rem;
-    font-size: 1rem;
+    font-size: var(--fs-etiquette);
     gap: 0.35rem;
-  }
-  .nav__tools .icon-btn {
-    width: 2.5rem;
   }
   .pick__count {
     display: none;
@@ -656,6 +656,10 @@
 @media (max-width: 370px) {
   .brand-mark {
     display: none;
+  }
+  .nav__brand {
+    min-width: 0;
+    min-height: 0;
   }
 }
 
@@ -741,7 +745,7 @@
   list-style: none;
   margin-bottom: clamp(0.5rem, 2.2vh, 2rem);
   color: var(--ink-3);
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
   font-weight: 600;
 }
 
@@ -923,7 +927,7 @@
   gap: 0.6rem;
   color: var(--tone);
   font-weight: 750;
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
 }
 
 .toc-card__seen {
@@ -934,7 +938,7 @@
   border-radius: 999px;
   background: var(--ok-tint);
   color: var(--ok);
-  font-size: 1rem;
+  font-size: var(--fs-etiquette);
 }
 
 .toc-card__seen svg {
@@ -954,7 +958,7 @@
   display: block;
   margin-top: 0.35rem;
   color: var(--ink-3);
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
   line-height: 1.4;
 }
 
@@ -1118,7 +1122,7 @@
   gap: 0.4rem;
   color: var(--ink-3);
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
 }
 
 .pager__dir svg {
@@ -1145,7 +1149,7 @@
   grid-column: 1 / -1;
   text-align: center;
   color: var(--ink-3);
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
 }
 
 @media (hover: none), (max-width: 860px) {
@@ -1242,7 +1246,7 @@
   padding-bottom: 3.2rem;
   text-align: center;
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: var(--fs-controle);
   line-height: 1.25;
 }
 
@@ -1359,7 +1363,7 @@
   display: block;
   color: var(--tone-ink);
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: var(--fs-controle);
   margin-bottom: 0.2rem;
 }
 
@@ -1732,7 +1736,7 @@
   color: var(--tone-ink);
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: var(--fs-entete);
   box-shadow: var(--sh-1);
 }
 
@@ -1830,7 +1834,7 @@
   margin-bottom: 0.35rem;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
 }
 
 .verdict svg {
@@ -2160,7 +2164,7 @@
 
 .vid__text h4 {
   font-family: var(--font-head);
-  font-size: 1.1rem;
+  font-size: var(--fs-intertitre);
 }
 
 .frames {
@@ -2291,7 +2295,7 @@
   border-radius: 50%;
   background: var(--state-ink);
   color: var(--surface);
-  font-size: 1rem;
+  font-size: var(--fs-etiquette);
 }
 
 .state__part {
@@ -2381,7 +2385,7 @@
   padding: 0.1rem 0.65rem;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
 }
 
 .chip--oc {
@@ -2724,8 +2728,8 @@
 
 .idea__del {
   opacity: 0;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
 }
 
 .idea:focus-within .idea__del {
@@ -3124,7 +3128,7 @@ html.game-max {
 .vs th {
   font-family: var(--font-head);
   font-weight: 750;
-  font-size: 1.15rem;
+  font-size: var(--fs-entete);
   background: var(--surface-3);
 }
 
@@ -3508,7 +3512,7 @@ html[data-dir='prev']::view-transition-new(page) {
   align-items: center;
   gap: 0.45rem;
   flex: none;
-  height: 2.5rem;
+  height: 2.75rem;
   margin-left: auto;
   padding: 0 0.9rem 0 0.7rem;
   border: 0;
@@ -3516,7 +3520,7 @@ html[data-dir='prev']::view-transition-new(page) {
   background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
   color: var(--btn-ink);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: var(--fs-etiquette);
   white-space: nowrap;
   cursor: pointer;
   box-shadow:
@@ -3637,6 +3641,11 @@ html[data-dir='prev']::view-transition-new(page) {
     padding: 0 0.45rem;
     gap: 0.4rem;
   }
+  /* Le titre de la partie passe sur 2 lignes au lieu d'être coupé. */
+  .pick__label {
+    white-space: normal;
+    line-height: 1.15;
+  }
 }
 
 /* ==========================================================================
@@ -3727,7 +3736,7 @@ html[data-dir='prev']::view-transition-new(page) {
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface) 16%, transparent);
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: var(--fs-note);
 }
 
 .game__titles {
@@ -3843,7 +3852,7 @@ html[data-dir='prev']::view-transition-new(page) {
     gap: 0 1rem;
   }
   .view--tableau .btn {
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     padding: 0.35rem 0.9rem;
   }
   .view--tableau .quad__col {
@@ -3893,6 +3902,67 @@ html[data-dir='prev']::view-transition-new(page) {
 
 @media (max-height: 680px) and (min-width: 821px) {
   .view--tableau .quad__row-sub {
+    display: none;
+  }
+}
+
+/* Cibles de 44 px à l'écran ; la page imprimée garde ses hauteurs. */
+@media screen {
+  .foot__link,
+  .game__actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .idea__text {
+    min-height: 2.75rem;
+    padding-block: 0.5rem;
+  }
+  /* La puce et la corbeille restent en face de la première ligne. */
+  .idea::before {
+    top: 1.5rem;
+  }
+}
+
+/* Jusqu'à 560 px, ou petit téléphone à l'horizontale : les noms des 2 volets tiennent sans leur numéro. */
+@media (max-width: 560px), (max-height: 520px) and (max-width: 760px) {
+  .nav__bar {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.5rem;
+  }
+  .seg {
+    justify-self: center;
+  }
+  .seg__num {
+    display: none;
+  }
+  .seg__item {
+    padding-inline: 0.7rem;
+  }
+}
+
+@media (max-width: 389px) {
+  .nav__bar {
+    gap: 0.25rem;
+  }
+  .seg__item {
+    padding-inline: 0.6rem;
+  }
+  .pick__btn {
+    gap: 0.3rem;
+    padding: 0 0.3rem;
+  }
+}
+
+/* 320 à 350 px : le titre de la partie tient entier. */
+@media (max-width: 359px) {
+  .seg__item {
+    padding-inline: 0.4rem;
+  }
+  .pick__btn {
+    gap: 0.2rem;
+  }
+  .pick__btn .step-num {
     display: none;
   }
 }

@@ -229,7 +229,7 @@ export function NavBar({
         </a>
 
         <nav className="seg" aria-label="Les 2 volets" ref={segRef}>
-          {thumb && <span className="seg__thumb" style={{ transform: `translateX(${thumb.x - 4}px)`, width: thumb.w }} />}
+          {thumb && <span className="seg__thumb" style={{ transform: `translateX(${thumb.x}px)`, width: thumb.w }} />}
           {([1, 2] as const).map((n) => {
             const first = VIEWS.find((v) => v.volet === n)!;
             const on = view.volet === n;
