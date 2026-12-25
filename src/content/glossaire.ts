@@ -17,7 +17,7 @@ export const glossaire: Term[] = [
     definition: [
       'Difficulté à régler la force de ses émotions.',
       'Les émotions sont trop retenues, ou elles débordent.',
-      'Le surcontrôle et le manque de contrôle en sont 2 formes.',
+      'Ce guide y range le surcontrôle et le manque de contrôle.',
     ],
   },
   {
@@ -51,10 +51,12 @@ export const glossaire: Term[] = [
     id: 'borderline',
     term: 'Trouble de la personnalité borderline',
     definition: [
-      'Trouble durable des émotions et des relations.',
+      'Trouble des émotions et des relations, sur une longue période.',
       'La personne a très peur d’être abandonnée.',
       'Ses émotions changent vite.',
       'Elle peut se faire du mal.',
+      'Le risque de suicide est élevé.',
+      'Il s’améliore souvent avec le temps.',
     ],
   },
   {
@@ -64,7 +66,11 @@ export const glossaire: Term[] = [
     definition: [
       'Thérapie créée par Thomas Lynch pour le surcontrôle.',
       'En français : thérapie comportementale dialectique radicalement ouverte.',
-      'Elle aide la personne à s’ouvrir aux autres et à la nouveauté.',
+      'Elle vise à aider la personne à s’ouvrir aux autres.',
+      'Elle est encore peu étudiée.',
+      'Un essai a porté sur la dépression qui résiste aux traitements.',
+      'Ajoutée aux soins habituels, elle aidait plus à 7 mois.',
+      'À 12 mois, la différence n’était plus nette.',
     ],
   },
   {
@@ -92,6 +98,8 @@ export const glossaire: Term[] = [
     definition: [
       'Blessure faite volontairement à son propre corps.',
       'Par exemple : se couper, se brûler, avaler des médicaments.',
+      'Il existe avec ou sans envie de mourir.',
+      'Il est toujours à prendre au sérieux.',
     ],
   },
   {
@@ -125,7 +133,9 @@ export const glossaire: Term[] = [
     term: 'Plan de sécurité',
     definition: [
       'Document écrit avec la personne, à un moment calme.',
-      'Il liste les signes d’alerte, ce qui apaise, les personnes à appeler.',
+      'Il liste les signes d’alerte et ce qui apaise.',
+      'Il liste les personnes et les numéros à appeler.',
+      'Il dit comment éloigner ce qui peut blesser.',
       'La personne le garde sur elle.',
     ],
   },
@@ -150,7 +160,7 @@ export const glossaire: Term[] = [
     term: 'Charge cognitive',
     definition: [
       'Quantité d’effort mental demandée en même temps.',
-      'Quand elle est trop forte, les erreurs augmentent.',
+      'Quand elle est trop forte, les erreurs peuvent augmenter.',
     ],
   },
   {

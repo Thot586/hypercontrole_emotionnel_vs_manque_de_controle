@@ -15,7 +15,7 @@ export const parties: Part[] = [
     short: 'Repérer le profil',
     art: 'ico-loupe',
     lead: [
-      'Face aux émotions, 2 profils opposés existent.',
+      'Un modèle décrit 2 profils opposés face aux émotions.',
       'Chaque profil demande une aide différente.',
     ],
     intro: [{ kind: 'cases' }],
@@ -55,8 +55,8 @@ export const parties: Part[] = [
               },
               {
                 label: 'Le risque',
-                oc: ['Une souffrance cachée.', 'Des [[geste|gestes contre soi]] faits en secret.'],
-                uc: ['Des [[geste|gestes contre soi]] visibles.', 'Souvent juste après un rejet.'],
+                oc: ['Une souffrance cachée.', 'Des [[geste|gestes contre soi]], souvent en secret.', 'Un risque de suicide, parfois peu visible.'],
+                uc: ['Des [[geste|gestes contre soi]], souvent visibles.', 'Souvent juste après un rejet.', 'Un risque de suicide élevé.'],
               },
             ],
           },
@@ -93,6 +93,7 @@ export const parties: Part[] = [
               'En manque de contrôle, ses émotions montent vite et débordent.',
               'Elle agit souvent sur le coup.',
               'Chaque geste de l’équipe se choisit donc selon le profil.',
+              'Ces repères restent des pistes, à ajuster à la personne.',
             ],
           },
           {
@@ -112,12 +113,12 @@ export const parties: Part[] = [
               {
                 gesture: 'Annoncer à l’avance le programme et les changements',
                 oc: ['prudence', 'Utile au début : l’imprévu l’inquiète.', 'Ensuite, introduire peu à peu de petits imprévus.'],
-                uc: ['aide', 'Un changement annoncé évite le sentiment d’abandon.', 'C’est vrai aussi pour les absences des soignants.'],
+                uc: ['aide', 'Un changement annoncé limite le sentiment d’abandon.', 'C’est vrai aussi pour les absences des soignants.'],
               },
               {
                 gesture: 'Rappeler les conséquences d’un comportement',
                 oc: ['prudence', 'Elle se juge déjà très sévèrement.', 'Une remarque brève et calme suffit.'],
-                uc: ['aide', 'Des conséquences connues et appliquées par tous l’aident à changer.'],
+                uc: ['aide', 'Des conséquences connues de tous peuvent l’aider à changer.', 'Elles ne servent pas à punir.'],
               },
             ],
           },
@@ -127,7 +128,7 @@ export const parties: Part[] = [
             rows: [
               {
                 gesture: 'Inviter la personne à dire ce qu’elle ressent',
-                oc: ['aide', 'Elle montre peu ses émotions.', 'Les dire l’aide à créer des liens.', 'Proposer sans insister, à petites doses.'],
+                oc: ['aide', 'Elle montre peu ses émotions.', 'Les dire peut l’aider à créer des liens.', 'Proposer sans insister, à petites doses.'],
                 uc: [
                   'prudence',
                   'En pleine crise, en parler longtemps peut attiser l’émotion.',
@@ -189,12 +190,12 @@ export const parties: Part[] = [
               {
                 gesture: 'Proposer un sport intense ou une compétition',
                 oc: ['prudence', 'Elle risque de s’y épuiser, par [[perfectionnisme]].', 'Le jeu et la détente l’aident davantage.'],
-                uc: ['aide', 'Un effort physique intense fait baisser une émotion forte.', 'Utile quand l’émotion monte.'],
+                uc: ['aide', 'Un effort physique intense peut faire baisser une émotion forte.', 'Vérifier d’abord que sa santé le permet.'],
               },
               {
                 gesture: 'Proposer de détendre le corps',
                 oc: ['aide', 'Un corps détendu rend le contact plus facile.', 'Le [[big3|Big 3 + 1]] sert à cela.'],
-                uc: ['aide', 'Respirer lentement aide aussi l’émotion à redescendre.'],
+                uc: ['aide', 'Respirer lentement peut aussi aider l’émotion à redescendre.'],
               },
             ],
           },
@@ -247,14 +248,14 @@ export const parties: Part[] = [
               { title: 'Une équipe cohérente', lines: ['Les mêmes réponses, d’un soignant à l’autre.', 'La personne sait à quoi s’attendre.'] },
               { title: 'Reconnaître ce qu’elle vit', lines: ['Dire ce que vous percevez, sans juger.', 'Ensuite seulement, proposer une solution.'] },
               { title: 'Expliquer', lines: ['Dire ce qui se passe, et pourquoi.', 'Décrire son profil avec des mots simples.'] },
-              { title: 'Viser la vie quotidienne', lines: ['Le travail, les loisirs, les liens.', 'Les progrès se voient d’abord là.'] },
+              { title: 'Viser la vie quotidienne', lines: ['Le travail, les loisirs, les liens.', 'Ces progrès demandent souvent du temps.'] },
             ],
           },
           {
             kind: 'note',
             tone: 'alerte',
             lines: [
-              '**Erreur fréquente :** traiter un surcontrôle comme un manque de contrôle.',
+              '**Erreur possible :** traiter un surcontrôle comme un manque de contrôle.',
               'Par exemple, ajouter des règles à une personne déjà rigide.',
               '**L’erreur inverse :** traiter un manque de contrôle comme un surcontrôle.',
               'Par exemple, retirer le cadre pour aider la personne à se détendre.',
@@ -273,7 +274,7 @@ export const parties: Part[] = [
               'Le surcontrôle et le manque de contrôle ne sont pas des diagnostics.',
               'Ce sont 2 façons de gérer ses émotions.',
               'Une personne en surcontrôle peut exploser une fois.',
-              'Souvent après des mois de retenue.',
+              'Parfois après des mois de retenue.',
               'Une crise isolée ne suffit pas pour conclure.',
             ],
           },
@@ -307,6 +308,7 @@ export const parties: Part[] = [
               'Le profil observé : surcontrôle ou manque de contrôle.',
               'Ce qui a été proposé, et la réaction de la personne.',
               'La prochaine étape prévue.',
+              'Toute parole de mort et tout geste contre soi.',
             ],
           },
           {
@@ -314,6 +316,7 @@ export const parties: Part[] = [
             title: 'Exemple pour Mme R.',
             lines: [
               'Dit que tout va bien. A mangé seule. N’est pas venue à l’atelier.',
+              'Idées de mort : question posée, elle dit non.',
               'Petit défi proposé : choisir sa place à table.',
               'L’a fait, puis a souri.',
               'Suite : l’inviter à l’atelier cuisine de mardi.',
@@ -326,6 +329,7 @@ export const parties: Part[] = [
               'A crié et menacé de partir après un appel de sa compagne.',
               'Crise retracée avec lui : il s’est senti abandonné.',
               'Apaisé en 20 minutes, sans médicament.',
+              'Idées de mort recherchées : aucune. Médecin prévenu.',
               'Suite : mettre à jour son [[plan-crise|plan de crise]] demain.',
             ],
           },
@@ -353,6 +357,7 @@ export const parties: Part[] = [
       'La personne retient ses émotions et suit des règles strictes.',
       'Objectif : plus de souplesse et plus de liens avec les autres.',
       'Ces outils viennent de la [[rodbt|RO-DBT]].',
+      'Cette thérapie est encore peu étudiée.',
     ],
     sections: [
       {
@@ -405,7 +410,11 @@ export const parties: Part[] = [
               },
               {
                 title: 'Revenir plus tard',
-                lines: ['Reprendre la question, doucement.', 'Garder le sujet en tête.'],
+                lines: [
+                  'Reprendre la question, doucement.',
+                  'Garder le sujet en tête.',
+                  'Une question sur le suicide ne se reporte pas.',
+                ],
                 say: '« Je vous laisse y penser. J’y reviens tout à l’heure. »',
               },
             ],
@@ -415,7 +424,7 @@ export const parties: Part[] = [
       {
         id: 'exercices',
         title: '4 exercices à faire avec la personne',
-        summary: 'D’abord avec vous, puis seule. Quelques minutes suffisent.',
+        summary: 'D’abord avec vous, puis seule. Chacun prend quelques minutes.',
         art: 'ico-smile',
         blocks: [
           {
@@ -518,8 +527,8 @@ export const parties: Part[] = [
                 when: 'Avant un repas en groupe, un entretien ou une visite.',
                 how: [
                   'Faire les 4 gestes dans l’ordre.',
-                  'Un corps détendu rend le contact plus facile.',
-                  'Les autres se sentent aussi plus à l’aise.',
+                  'Un corps détendu peut rendre le contact plus facile.',
+                  'Les autres peuvent se sentir aussi plus à l’aise.',
                 ],
                 example: ['« Avant d’entrer dans la salle, faites les 4 gestes avec moi. »'],
               },
@@ -604,6 +613,7 @@ export const parties: Part[] = [
                   'Un accueil chaleureux, chaque jour.',
                   'Un petit défi proposé dans le quotidien.',
                   'Signaler un repli ou un repas sauté.',
+                  'Signaler tout de suite une parole de mort.',
                 ],
               },
               {
@@ -669,9 +679,19 @@ export const parties: Part[] = [
             kind: 'say',
             say: [
               '« Certaines personnes se font du mal en cachette. Cela vous arrive-t-il ? »',
-              '« Avez-vous pensé à mourir ? »',
+              '« Avez-vous pensé à vous suicider ? »',
             ],
             avoid: ['« Vous n’allez pas faire de bêtise ? »'],
+          },
+          {
+            kind: 'list',
+            title: 'Si la réponse est oui',
+            items: [
+              'Rester avec la personne.',
+              'Prévenir le médecin tout de suite.',
+              'Mettre à distance ce qui peut la blesser.',
+              'Danger immédiat : appeler le 15.',
+            ],
           },
           {
             kind: 'steps',
@@ -685,6 +705,8 @@ export const parties: Part[] = [
                 lines: ['Demander de l’aide est très dur pour elle.', 'Une phrase écrite à l’avance l’aide.'],
                 say: '« Je ne vais pas bien. J’ai besoin de parler. »',
               },
+              { title: 'Les secours', lines: ['Le 3114, à toute heure.', 'Danger immédiat : le 15.'] },
+              { title: 'Mettre le danger à distance', lines: ['Ranger ou retirer ce qui peut la blesser.'] },
               { title: 'Une date pour relire le plan', lines: ['Fixée avec elle.'] },
             ],
           },
@@ -703,7 +725,8 @@ export const parties: Part[] = [
     lead: [
       'Les émotions montent vite et fort.',
       'La personne a très peur d’être rejetée.',
-      'La méthode [[gpm|GPM]] guide toute l’équipe, sans formation longue.',
+      'La méthode [[gpm|GPM]] est faite pour le [[borderline|trouble borderline]].',
+      'Elle guide toute l’équipe, sans formation longue.',
     ],
     intro: [{ kind: 'figure99' }],
     sections: [
@@ -731,7 +754,7 @@ export const parties: Part[] = [
               {
                 title: 'Expliquer le trouble',
                 lines: [
-                  'Nommer le diagnostic.',
+                  'Parler du diagnostic annoncé par le médecin.',
                   'Expliquer l’[[hypersensibilite|hypersensibilité au rejet]].',
                   'Dire que la plupart des personnes vont mieux.',
                 ],
@@ -770,7 +793,7 @@ export const parties: Part[] = [
           {
             kind: 'text',
             lines: [
-              'Face à un rejet, la personne passe souvent par 4 états.',
+              'La GPM décrit 4 états liés au rejet.',
               'Les retracer avec elle aide à comprendre la crise.',
             ],
           },
@@ -802,8 +825,8 @@ export const parties: Part[] = [
                 id: 'desespoir',
                 name: 'Désespoir',
                 art: 'ill-desespoir',
-                feels: ['Elle se sent sans valeur et sans soutien.', 'Le risque de suicide est le plus élevé.'],
-                team: ['Évaluer le danger tout de suite.', 'Rester avec elle.', 'Appeler le médecin.'],
+                feels: ['Elle se sent sans valeur et sans soutien.', 'Le risque de suicide est très élevé.', 'Il existe aussi dans les autres états.'],
+                team: ['Évaluer le danger tout de suite.', 'Rester avec elle.', 'Retirer ce qui peut la blesser.', 'Appeler le médecin, ou le 15 si urgence.'],
               },
             ],
           },
@@ -811,8 +834,9 @@ export const parties: Part[] = [
             kind: 'note',
             tone: 'info',
             lines: [
-              'Quand un soutien revient, la personne revient souvent à l’état « en lien ».',
-              'Un mot, un appel ou une visite peuvent suffire.',
+              'Quand un soutien revient, la personne peut revenir « en lien ».',
+              'Un mot, un appel ou une visite peuvent aider.',
+              'La sécurité reste à vérifier.',
             ],
           },
           {
@@ -830,7 +854,7 @@ export const parties: Part[] = [
       {
         id: 'entretien',
         title: 'Un entretien en 5 temps',
-        summary: 'Une trame courte, la même à chaque fois. Exemple avec M. K.',
+        summary: 'Une trame courte, inspirée de la GPM. Exemple avec M. K.',
         art: 'ico-chairs',
         blocks: [
           {
@@ -839,7 +863,7 @@ export const parties: Part[] = [
               {
                 title: 'Faire le point',
                 lines: ['Comment s’est passée la semaine ?', 'Vérifier la sécurité.'],
-                say: '« Depuis jeudi, avez-vous pensé à vous faire du mal ? »',
+                say: '« Depuis jeudi, avez-vous pensé à vous faire du mal ? Au suicide ? »',
               },
               {
                 title: 'Choisir un événement précis',
@@ -859,7 +883,7 @@ export const parties: Part[] = [
               {
                 title: 'Fixer une petite tâche',
                 lines: ['Une seule tâche, simple à vérifier.', 'La vérifier à l’entretien suivant.'],
-                say: '« D’ici mardi, appelez la mission locale. »',
+                say: '« D’ici mardi, appelez un conseiller pour l’emploi. »',
               },
             ],
           },
@@ -879,6 +903,16 @@ export const parties: Part[] = [
                 lines: ['Parler lentement, à voix basse.', 'Garder une distance sûre.'],
               },
               {
+                title: 'Vérifier le danger',
+                lines: [
+                  'Blessure grave ou médicaments avalés : appeler le 15.',
+                  'Idées de mort ? Projet précis ? Moyens à portée ?',
+                  'Alcool ou drogue ? Perte récente ?',
+                  'Au moindre doute : prévenir le médecin tout de suite.',
+                  'Retirer ce qui peut blesser. Rester avec la personne.',
+                ],
+              },
+              {
                 title: 'Nommer l’émotion',
                 lines: ['Montrer que vous restez.'],
                 say: '« Vous êtes très en colère. Je reste là. »',
@@ -887,14 +921,6 @@ export const parties: Part[] = [
                 title: 'Chercher le déclencheur',
                 lines: ['Le plus souvent, un rejet réel ou ressenti.'],
                 say: '« Que s’est-il passé juste avant ? »',
-              },
-              {
-                title: 'Évaluer le danger',
-                lines: [
-                  'Idées de mort ? Projet précis ? Moyens à portée ?',
-                  'Alcool ou drogue ? Perte récente ?',
-                  'Danger élevé : appeler le médecin.',
-                ],
               },
               {
                 title: 'Reprendre à froid',
@@ -919,9 +945,9 @@ export const parties: Part[] = [
             kind: 'note',
             tone: 'info',
             lines: [
-              'Aucun médicament ne soigne le trouble borderline lui-même.',
-              'Un médicament aide parfois un symptôme, pour peu de temps.',
-              'Une hospitalisation reste courte, avec un but annoncé dès l’entrée.',
+              'Aucun médicament n’a montré qu’il soigne le trouble borderline.',
+              'Le médecin peut en proposer un, pour un temps limité.',
+              'Une hospitalisation se prévoit courte, avec un but clair.',
             ],
           },
         ],
@@ -951,7 +977,7 @@ export const parties: Part[] = [
                 title: 'Aide-soignant',
                 lines: [
                   'Présence calme et régulière.',
-                  'Repérer l’état de la personne : en lien, menacée, seule.',
+                  'Repérer son état : en lien, menacée, seule, désespoir.',
                   'Prévenir vite l’équipe.',
                 ],
               },
