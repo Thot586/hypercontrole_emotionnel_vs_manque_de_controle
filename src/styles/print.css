@@ -54,6 +54,12 @@
     --sh-2: none;
     --sh-3: none;
     --edge: 0 0 0 transparent;
+    --fs-pastille: 0.95rem;
+    --fs-etiquette: 1rem;
+    --fs-note: 1.0625rem;
+    --fs-intertitre: 1.1rem;
+    --fs-controle: 1.125rem;
+    --fs-entete: 1.15rem;
     font-size: 10.5pt;
   }
 
