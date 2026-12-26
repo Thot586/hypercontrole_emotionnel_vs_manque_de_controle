@@ -4,6 +4,7 @@ import type { ViewId } from '../routes';
 import { Blocks } from './Blocks';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
+import { Vignette } from './Images';
 import { Crumbs, Pager, ViewTitle } from './ViewParts';
 
 export type OpenMap = Record<string, boolean>;
@@ -100,7 +101,7 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
           <ViewTitle className="part__title">{fr(part.title)}</ViewTitle>
           <Lines lines={part.lead} className="part__lead" />
         </div>
-        <Doodle id={part.art} className="part__art" />
+        <Vignette art={part.art} scene={part.scene} className="part__art" />
       </header>
 
       <div className="part__body">

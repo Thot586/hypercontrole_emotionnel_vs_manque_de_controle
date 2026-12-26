@@ -3,6 +3,7 @@ import { pourquoi } from '../content/pourquoi';
 import { Lines, fr, rich } from '../lib/text';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
+import { Scene } from './Images';
 import { Tableau } from './Tableau';
 import { Crumbs, Pager, ViewTitle } from './ViewParts';
 
@@ -239,7 +240,7 @@ export function ConclusionView() {
             <ul className="faces">
               {C.humain.faces.map((f) => (
                 <li key={f.id} className={`face${f.methode ? ' face--methode lx-carte' : ' lx-creux'}`}>
-                  <Doodle id={f.art} />
+                  <Scene scene={f.scene} className="piece" eager />
                   <div>
                     <div className="face__word" lang="en">
                       {rich(`[[${f.id}|${f.word}]]`)}

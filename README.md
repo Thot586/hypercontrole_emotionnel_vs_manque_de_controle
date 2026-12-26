@@ -41,8 +41,17 @@ npm install
 npm run dev          # site local, rechargé à chaque modification
 npm run check:text   # règles d'écriture
 npm run build        # version publiée, dans dist/
-npm run build:single # un seul fichier HTML autonome, dans dist-single/
+npm run build:single # un seul fichier HTML avec ses images, dans dist-single/ (vidéos à côté)
 ```
+
+## Images
+
+- Les scènes peintes et les portraits sont dans `public/img/`. Ils se posent avec Pillow installé :
+  `python tools/images/poser.py chemin/vers/rendus/*.png`.
+  Le script écrit aussi `src/content/images.ts` : une image absente de cette liste ne s'affiche pas.
+- Les 3 pièces 3D viennent de la bibliothèque, copiées dans `tools/images/pieces/` par
+  `prendre.py tools/images/pieces microscope carnet tablee --format detoure`.
+  `python tools/images/poser.py tools/images/pieces/*.webp` fond leur ombre et les pose dans `public/img/`.
 
 ## Publication
 

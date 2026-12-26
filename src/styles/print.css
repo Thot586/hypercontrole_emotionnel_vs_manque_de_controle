@@ -104,6 +104,20 @@
     padding: 0;
   }
 
+  /* Les 3 faces de la maladie tiennent côte à côte : empilées, elles se chevauchaient à la coupure de page. */
+  .faces {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    break-inside: avoid;
+  }
+
+  .face .piece {
+    width: 32mm;
+  }
+
+  .point {
+    break-inside: avoid;
+  }
+
   /* Volets ouverts à l'impression */
   .acc__panel {
     grid-template-rows: 1fr !important;

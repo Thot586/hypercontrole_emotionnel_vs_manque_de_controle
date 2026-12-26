@@ -2,6 +2,7 @@ import type { Block, Verdict } from '../content/types';
 import { cas } from '../content/comment';
 import { Lines, rich, fr } from '../lib/text';
 import { Doodle } from './Doodle';
+import { Scene, Vignette } from './Images';
 import { Icon, type IconName } from './Icon';
 import { VideoPlayer } from './VideoPlayer';
 
@@ -10,6 +11,20 @@ const VERDICT: Record<Verdict, { label: string; icon: IconName }> = {
   nuit: { label: 'Nuit', icon: 'x' },
   prudence: { label: 'Avec prudence', icon: 'alert' },
 };
+
+/** 100 silhouettes, tête et épaules : 99 pleines en vert, la dernière en contour. */
+function Silhouettes() {
+  return (
+    <svg className="silhouettes" viewBox="0 0 200 230" role="img" aria-label="100 silhouettes : 99 pleines, en vert. 1 en contour.">
+      {Array.from({ length: 100 }, (_, i) => (
+        <g key={i} className={i < 99 ? 'silhouette' : 'silhouette silhouette--contour'} transform={`translate(${(i % 10) * 20} ${Math.floor(i / 10) * 23})`}>
+          <circle cx="10" cy="6.5" r="4.5" />
+          <path d="M2.5 21v-2.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6V21z" />
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 function VerdictChip({ v }: { v: Verdict }) {
   return (
@@ -192,11 +207,12 @@ function BlockView({ block: b }: { block: Block }) {
               </header>
               <div className="exo__body">
                 {e.video && <VideoPlayer video={e.video} />}
+                {e.scene && <Scene scene={e.scene} className="exo__scene" />}
                 {e.frames && (
                   <ol className="frames">
                     {e.frames.map((f, i) => (
-                      <li className="frame lx-carte" key={f.art}>
-                        <Doodle id={f.art} />
+                      <li className="frame lx-carte" key={f.scene.src}>
+                        <Scene scene={f.scene} />
                         <span className="frame__num">{i < 3 ? i + 1 : '+ 1'}</span>
                         <span>{fr(f.caption)}</span>
                       </li>
@@ -239,7 +255,7 @@ function BlockView({ block: b }: { block: Block }) {
           {b.states.map((s, i) => (
             <li className={`state state--${s.id} lx-creux`} key={s.id}>
               <div className="state__top">
-                <Doodle id={s.art} />
+                <Scene scene={s.scene} />
                 <h3 className="state__name">
                   <span className="state__n" aria-hidden="true">
                     {i + 1}
@@ -279,7 +295,7 @@ function BlockView({ block: b }: { block: Block }) {
     case 'figure99':
       return (
         <figure className="fig99 lx-carte">
-          <Doodle id="ill-array99" label="100 bonhommes : 99 en couleur, 1 sans couleur." />
+          <Silhouettes />
           <figcaption>
             <div className="fig99__title">Le trouble borderline s’améliore-t-il ?</div>
             <Lines
@@ -294,7 +310,7 @@ function BlockView({ block: b }: { block: Block }) {
             />
             <p className="fig99__end">{fr('Cet espoir, dit à la personne, fait partie du soin.')}</p>
             <p className="fig99__legend">
-              {fr('1 bonhomme = 1 personne. En couleur : au moins 2 ans sans le trouble. Source : Zanarini et collègues, 2012.')}
+              {fr('1 silhouette = 1 personne. Pleine et verte : au moins 2 ans sans le trouble. Source : Zanarini et collègues, 2012.')}
             </p>
           </figcaption>
         </figure>
@@ -306,7 +322,7 @@ function BlockView({ block: b }: { block: Block }) {
           <div className="cases">
             {cas.map((c) => (
               <article className="case lx-carte" key={c.id}>
-                <Doodle id={c.art} />
+                <Vignette scene={c.scene} />
                 <div>
                   <h2 className="case__name">{fr(c.name)}</h2>
                   <span className={`chip chip--${c.tone}`}>{c.profile}</span>

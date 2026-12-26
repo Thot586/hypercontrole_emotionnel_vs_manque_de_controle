@@ -1,4 +1,9 @@
-import type { Part } from './types';
+import type { Part, SceneData } from './types';
+
+const portraits = {
+  mmeR: { src: './img/portrait-mme-r.webp', alt: 'Portrait de Mme R.' },
+  mK: { src: './img/portrait-m-k.webp', alt: 'Portrait de M. K.' },
+} satisfies Record<string, SceneData>;
 
 /**
  * Volet 1 : comment accompagner.
@@ -298,7 +303,7 @@ export const parties: Part[] = [
         id: 'transmettre',
         title: 'Transmettre à l’équipe',
         summary: 'Ce que l’équipe a besoin de savoir. Exemples pour Mme R. et M. K.',
-        art: 'ico-clipboard',
+        art: 'ico-team',
         blocks: [
           {
             kind: 'list',
@@ -352,7 +357,7 @@ export const parties: Part[] = [
     tone: 'oc',
     title: 'Surcontrôle : aider la personne à s’assouplir',
     short: 'Surcontrôle',
-    art: 'ill-mme-r',
+    scene: portraits.mmeR,
     lead: [
       'La personne retient ses émotions et suit des règles strictes.',
       'Objectif : plus de souplesse et plus de liens avec les autres.',
@@ -485,7 +490,7 @@ export const parties: Part[] = [
         id: 'exercices',
         title: '4 exercices à faire avec la personne',
         summary: 'D’abord avec vous, puis seule. Chacun prend quelques minutes.',
-        art: 'ico-smile',
+        art: 'ico-sprout',
         blocks: [
           {
             kind: 'exercises',
@@ -579,10 +584,34 @@ export const parties: Part[] = [
                   ],
                 },
                 frames: [
-                  { art: 'ill-b31', caption: 'Se pencher un peu en arrière.' },
-                  { art: 'ill-b32', caption: 'Respirer lentement, profondément.' },
-                  { art: 'ill-b33', caption: 'Sourire bouche fermée.' },
-                  { art: 'ill-b34', caption: 'Lever un peu les sourcils.' },
+                  {
+                    scene: {
+                      src: './img/geste-pencher.webp',
+                      alt: 'Mme R. s’appuie au dossier, les mains ouvertes. Elle se détend.',
+                    },
+                    caption: 'Se pencher un peu en arrière.',
+                  },
+                  {
+                    scene: {
+                      src: './img/geste-respirer.webp',
+                      alt: 'Les yeux fermés, une main sur le ventre, Mme R. souffle. Elle s’apaise.',
+                    },
+                    caption: 'Respirer lentement, profondément.',
+                  },
+                  {
+                    scene: {
+                      src: './img/geste-sourire.webp',
+                      alt: 'Mme R. sourit, bouche fermée. Son visage est détendu.',
+                    },
+                    caption: 'Sourire bouche fermée.',
+                  },
+                  {
+                    scene: {
+                      src: './img/geste-sourcils.webp',
+                      alt: 'Mme R. lève un peu les sourcils. Contente, elle dit bonjour sans un mot.',
+                    },
+                    caption: 'Lever un peu les sourcils.',
+                  },
                 ],
                 when: 'Avant un repas en groupe, un entretien ou une visite.',
                 how: [
@@ -626,7 +655,11 @@ export const parties: Part[] = [
               {
                 id: 'defi',
                 title: 'Le petit défi',
-                art: 'ill-novelty',
+                scene: {
+                  src: './img/defi-bonjour.webp',
+                  alt: 'Mme R. lève la main et dit bonjour la première. Le soignant sourit et la salue aussi.',
+                  legende: 'Dire bonjour en premier.',
+                },
                 when: 'Chaque jour, une fois.',
                 how: [
                   'Choisir une petite action nouvelle et sans danger.',
@@ -722,7 +755,7 @@ export const parties: Part[] = [
     tone: 'uc',
     title: 'Manque de contrôle émotionnel : la méthode GPM',
     short: 'Manque de contrôle',
-    art: 'ill-m-k',
+    scene: portraits.mK,
     lead: [
       'Les émotions montent vite et fort.',
       'La personne a très peur d’être rejetée.',
@@ -868,28 +901,40 @@ export const parties: Part[] = [
               {
                 id: 'lien',
                 name: 'En lien',
-                art: 'ill-connecte',
+                scene: {
+                  src: './img/etat-lien.webp',
+                  alt: 'M. K. parle avec un soignant, assis face à lui. Il se sent en confiance.',
+                },
                 feels: ['Elle se sent soutenue.', 'Elle coopère.', 'Elle guette le moindre signe de rejet.'],
                 team: ['Garder un lien régulier et prévisible.', 'Prévenir à l’avance des absences.'],
               },
               {
                 id: 'menacee',
                 name: 'Menacée',
-                art: 'ill-menace',
+                scene: {
+                  src: './img/etat-menacee.webp',
+                  alt: 'La chaise du soignant est vide, la porte s’entrouvre. M. K. se lève et crie : il a peur d’être laissé.',
+                },
                 feels: ['Un rejet survient, réel ou ressenti.', 'Colère, angoisse, appels à l’aide.', 'Parfois un geste contre soi.'],
                 team: ['Rester calme et présent.', 'Nommer l’émotion.', 'Chercher ce qui a déclenché la crise.'],
               },
               {
                 id: 'seule',
                 name: 'Seule',
-                art: 'ill-seul',
+                scene: {
+                  src: './img/etat-seule.webp',
+                  alt: 'La porte est fermée, la chaise d’en face est vide. M. K. se replie, les bras serrés : il se sent seul.',
+                },
                 feels: ['Elle se sent abandonnée.', 'Elle agit sans réfléchir.', 'Elle peut se méfier de tout.'],
                 team: ['Rassurer par sa présence.', 'Baisser le bruit et la lumière.', 'Vérifier sa sécurité.'],
               },
               {
                 id: 'desespoir',
                 name: 'Désespoir',
-                art: 'ill-desespoir',
+                scene: {
+                  src: './img/etat-desespoir.webp',
+                  alt: 'M. K. est assis, tête basse, désespéré. Le soignant reste assis en face de lui, sans le toucher.',
+                },
                 feels: ['Elle se sent sans valeur et sans soutien.', 'Le risque de suicide est très élevé.', 'Il existe aussi dans les autres états.'],
                 team: ['Évaluer le danger tout de suite.', 'Rester avec elle.', 'Retirer ce qui peut la blesser.', 'Appeler le médecin, ou le 15 si urgence.'],
               },
@@ -1014,7 +1059,7 @@ export const cas = [
     tone: 'oc' as const,
     name: 'Mme R.',
     profile: 'Surcontrôle',
-    art: 'ill-mme-r' as const,
+    scene: portraits.mmeR,
     lines: [
       '34 ans. Hospitalisée pour une dépression qui dure.',
       'Polie et discrète. Dit toujours « ça va ».',
@@ -1026,7 +1071,7 @@ export const cas = [
     tone: 'uc' as const,
     name: 'M. K.',
     profile: 'Manque de contrôle',
-    art: 'ill-m-k' as const,
+    scene: portraits.mK,
     lines: [
       '26 ans. Hospitalisé après des coupures sur les bras.',
       'Crie quand un soignant arrive en retard.',

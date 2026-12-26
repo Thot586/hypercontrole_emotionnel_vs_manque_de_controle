@@ -2,7 +2,24 @@ import { fr, rich } from '../lib/text';
 import { VIEWS, VOLETS, viewById } from '../routes';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
+import { Scene, Vignette } from './Images';
 import { ViewTitle } from './ViewParts';
+
+/** La même salle d'attente : 2 réactions, puis le contrôle souple. */
+const ATTENTE = {
+  mmeR: {
+    src: './img/attente-mme-r.webp',
+    alt: 'Mme R. attend, assise, les mains serrées. Elle garde son inquiétude pour elle.',
+  },
+  souple: {
+    src: './img/attente-souple.webp',
+    alt: 'Mme R. parle et M. K. l’écoute, assis face à face. Les 2 sont calmes.',
+  },
+  mK: {
+    src: './img/attente-m-k.webp',
+    alt: 'M. K. s’est levé, il crie et montre l’horloge. La main sur la poitrine, il est très en colère.',
+  },
+};
 
 function Gauge() {
   return (
@@ -13,13 +30,7 @@ function Gauge() {
       <p className="gauge__cas">{fr('Le soignant est en retard. 2 personnes attendent.')}</p>
       <div className="gauge__track">
         <div className="stop stop--oc">
-          <img
-            className="stop__scene"
-            src="./img/attente-mme-r.webp"
-            width={720}
-            height={960}
-            alt="Une femme attend, assise bien droite. Elle sourit poliment et serre ses mains."
-          />
+          <Scene scene={ATTENTE.mmeR} className="stop__scene" eager />
           <div>
             <div className="stop__name">Surcontrôle</div>
             <div className="stop__what">Elle retient tout.</div>
@@ -30,6 +41,7 @@ function Gauge() {
           <span>Assouplir</span>
         </div>
         <div className="stop stop--ok">
+          <Scene scene={ATTENTE.souple} className="stop__scene stop__scene--large" eager />
           <div>
             <div className="stop__name">Contrôle souple</div>
             <div className="stop__what">{fr('Le but, pour les 2.')}</div>
@@ -40,13 +52,7 @@ function Gauge() {
           <span>Apaiser et structurer</span>
         </div>
         <div className="stop stop--uc">
-          <img
-            className="stop__scene"
-            src="./img/attente-m-k.webp"
-            width={720}
-            height={960}
-            alt="Un homme attend lui aussi. Il s’est levé, il crie, une main sur la poitrine, l’autre tendue vers l’horloge."
-          />
+          <Scene scene={ATTENTE.mK} className="stop__scene" eager />
           <div>
             <div className="stop__name">Manque de contrôle</div>
             <div className="stop__what">Ses émotions débordent.</div>
@@ -94,7 +100,7 @@ export function Accueil({ visited }: { visited: Set<string> }) {
                   <li key={v.id}>
                     <a className="toc-card lx-carte lx-carte--touche" href={`#${v.id}`} style={{ '--tone': v.tone } as React.CSSProperties}>
                       <span className="toc-card__art lx-niche lx-niche--petite" aria-hidden="true">
-                        {v.art && <Doodle id={v.art} />}
+                        <Vignette art={v.art} scene={v.scene} eager />
                       </span>
                       <span className="toc-card__body">
                         <span className="toc-card__kicker">

@@ -694,6 +694,9 @@
   .toc-card__art .doodle {
     width: 2.5rem;
   }
+  .toc-card__art .portrait {
+    width: 3rem;
+  }
   .toc-card__go {
     display: none;
   }
@@ -801,6 +804,10 @@
   flex: none;
 }
 
+.pager__title .portrait {
+  width: 3rem;
+}
+
 .pager__keys {
   grid-column: 1 / -1;
   text-align: center;
@@ -824,6 +831,8 @@
 }
 
 .gauge {
+  /* Hauteur commune aux 3 images : les 2 attentes en 3 sur 4, le contrôle souple en carré. */
+  --scene-h: clamp(12rem, min(32vw, 37vh), 28rem);
   position: relative;
   margin: var(--space-v) 0 0;
   padding: clamp(1rem, min(3vw, 3.5vh), 2.5rem);
@@ -849,7 +858,10 @@
 
 .gauge__track {
   display: grid;
-  grid-template-columns: 1fr minmax(4rem, 0.55fr) 1fr minmax(4rem, 0.55fr) 1fr;
+  /* Les colonnes suivent la largeur des images : à hauteur égale, 3, 4 et 3 parts. */
+  grid-template-columns:
+    minmax(0, 0.75fr) minmax(4rem, 0.42fr) minmax(0, 1fr) minmax(4rem, 0.42fr)
+    minmax(0, 0.75fr);
   align-items: center;
   gap: 0.5rem;
   margin-top: clamp(0.5rem, 2vh, 1.5rem);
@@ -861,19 +873,41 @@
   align-items: center;
   text-align: center;
   gap: 0.35rem;
-}
-
-.stop .doodle {
-  width: clamp(4.5rem, min(11vw, 15vh), 10.5rem);
-  margin-bottom: 0.5rem;
+  align-self: start;
 }
 
 .stop__scene {
-  width: clamp(9rem, min(24vw, 28vh), 21rem);
+  width: 100%;
+  max-width: calc(var(--scene-h) * 0.75);
   height: auto;
   margin-bottom: 0.5rem;
+}
+
+.stop__scene--large {
+  max-width: var(--scene-h);
+}
+
+/* Images peintes : bord fin, comme le papier posé. */
+.scene,
+.stop__scene {
   border-radius: var(--r-s);
   outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+.scene {
+  width: 100%;
+  height: auto;
+}
+
+/* Portrait rond d'une personne suivie dans le guide. */
+.portrait {
+  flex: none;
+  width: 3.5rem;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 1px solid var(--line-strong);
   outline-offset: -1px;
 }
 
@@ -943,6 +977,9 @@
 }
 
 @media (max-width: 760px) {
+  .gauge {
+    --scene-h: min(70vw, 18rem);
+  }
   .gauge__track {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -966,24 +1003,14 @@
     transform: rotate(-90deg);
   }
   .stop {
-    flex-direction: row;
-    text-align: left;
-    gap: 1rem;
     width: 100%;
-    max-width: 24rem;
   }
-  .stop .doodle {
-    width: 5.5rem;
-    margin: 0;
-    flex: none;
-  }
+  /* Empilées : même hauteur, chacune à sa largeur. */
   .stop__scene {
-    width: min(42vw, 11rem);
-    margin: 0;
-    flex: none;
-  }
-  .stop--uc {
-    order: 0;
+    width: auto;
+    height: var(--scene-h);
+    max-width: 100%;
+    object-fit: contain;
   }
 }
 
@@ -1787,10 +1814,22 @@
   font-size: var(--fs-intertitre);
 }
 
+.exo__scene {
+  width: min(100%, 24rem);
+  margin: 0 auto;
+}
+
+.exo__scene figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
 .frames {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 13.5rem));
+  justify-content: center;
   gap: 0.75rem;
 }
 
@@ -1798,12 +1837,9 @@
   display: grid;
   justify-items: center;
   gap: 0.4rem;
+  align-content: start;
   text-align: center;
-  padding: 0.75rem 0.5rem;
-}
-
-.frame .doodle {
-  width: min(100%, 7rem);
+  padding: 0.5rem 0.5rem 0.75rem;
 }
 
 .frame__num {
@@ -1812,9 +1848,22 @@
   color: var(--tone-ink);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 800px) {
   .frames {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 13.5rem));
+  }
+}
+
+/* Téléphone : moins de marge autour des images, pour les garder lisibles. */
+@media (max-width: 480px) {
+  .exo__body {
+    padding-inline: 0.6rem;
+  }
+  .frames {
+    gap: 0.5rem;
+  }
+  .frame {
+    padding-inline: 0.25rem;
   }
 }
 
@@ -1843,11 +1892,12 @@
   }
 }
 
-/* Les 4 états de la crise */
+/* Les 4 états de la crise : des images assez grandes pour lire les visages. */
 .states {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 28rem));
+  justify-content: center;
   gap: 1.25rem;
   counter-reset: state;
 }
@@ -1863,7 +1913,7 @@
   content: '';
   position: absolute;
   right: -1.05rem;
-  top: 4.6rem;
+  top: 9rem;
   width: 0.85rem;
   height: 0.85rem;
   border-top: 2.5px solid var(--ink-3);
@@ -1874,21 +1924,15 @@
 .state__top {
   display: grid;
   justify-items: center;
-  gap: 0.5rem;
-  padding: 1rem 0.75rem 0.85rem;
+  gap: 0.6rem;
+  padding: 0 0 0.85rem;
   border-radius: var(--r-m) var(--r-m) 0 0;
   background: var(--state-tint);
   border-bottom: 1px solid var(--line);
 }
 
-.state__top .doodle {
-  height: 5.5rem;
-  width: auto;
-}
-
-.state__top .doodle svg {
-  height: 100%;
-  width: auto;
+.state__top .scene {
+  border-radius: var(--r-m) var(--r-m) 0 0;
 }
 
 .luxe .state__name {
@@ -1947,16 +1991,21 @@
   --state-ink: var(--bad);
 }
 
-@media (max-width: 1100px) {
+.state:nth-child(2)::after {
+  display: none;
+}
+
+/* Grand écran : les 4 côte à côte, chaque image fait encore plus de 280 px. */
+@media (min-width: 1600px) {
   .states {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .state:nth-child(2)::after {
-    display: none;
+    display: block;
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 700px) {
   .states {
     grid-template-columns: 1fr;
   }
@@ -1980,8 +2029,8 @@
   padding: 1.25rem;
 }
 
-.case .doodle {
-  width: clamp(4.5rem, 10vh, 6.5rem);
+.case .portrait {
+  width: clamp(4.5rem, 12vh, 7rem);
 }
 
 .luxe .case__name {
@@ -2028,8 +2077,20 @@
   padding: 1.5rem;
 }
 
-.fig99 .doodle {
+.silhouettes {
   width: 100%;
+  height: auto;
+}
+
+/* Pleine ou en contour : la forme porte l'information, la couleur la redouble. */
+.silhouette {
+  fill: var(--ok);
+}
+
+.silhouette--contour {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
 }
 
 .fig99__title {
@@ -2053,8 +2114,8 @@
   .fig99 {
     grid-template-columns: 1fr;
   }
-  .fig99 .doodle {
-    max-width: 16rem;
+  .silhouettes {
+    max-width: 18rem;
     margin: 0 auto;
   }
 }
@@ -2675,14 +2736,10 @@ html.game-max {
   padding: 1.1rem 1.2rem;
 }
 
-.face .doodle {
-  height: 5rem;
-  width: auto;
-}
-
-.face .doodle svg {
-  height: 100%;
-  width: auto;
+.face .piece {
+  width: min(100%, 12rem);
+  height: auto;
+  justify-self: center;
 }
 
 .face__word {

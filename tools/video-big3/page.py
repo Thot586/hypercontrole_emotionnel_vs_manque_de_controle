@@ -79,7 +79,7 @@ def person_side(scene, who):
     </g>'''
 
 
-ART = ROOT / "src" / "art"
+ART = HERE / "dessins"
 recap_art = {k: (ART / f"ill-b3{k}.svg").read_text() for k in (1, 2, 3, 4)}
 
 svg = f'''<svg class="stage" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
