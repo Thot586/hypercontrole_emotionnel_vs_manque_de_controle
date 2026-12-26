@@ -10,9 +10,16 @@ function Gauge() {
       <figcaption className="gauge__title" id="gauge-title">
         {fr('Où se situe la personne ?')}
       </figcaption>
+      <p className="gauge__cas">{fr('Le soignant est en retard. 2 personnes attendent.')}</p>
       <div className="gauge__track">
         <div className="stop stop--oc">
-          <Doodle id="ill-mme-r" />
+          <img
+            className="stop__scene"
+            src="./img/attente-mme-r.webp"
+            width={720}
+            height={960}
+            alt="Une femme attend, assise bien droite. Elle sourit poliment et serre ses mains."
+          />
           <div>
             <div className="stop__name">Surcontrôle</div>
             <div className="stop__what">Elle retient tout.</div>
@@ -23,7 +30,6 @@ function Gauge() {
           <span>Assouplir</span>
         </div>
         <div className="stop stop--ok">
-          <Doodle id="ill-flex" />
           <div>
             <div className="stop__name">Contrôle souple</div>
             <div className="stop__what">{fr('Le but, pour les 2.')}</div>
@@ -34,7 +40,13 @@ function Gauge() {
           <span>Apaiser et structurer</span>
         </div>
         <div className="stop stop--uc">
-          <Doodle id="ill-m-k" />
+          <img
+            className="stop__scene"
+            src="./img/attente-m-k.webp"
+            width={720}
+            height={960}
+            alt="Un homme attend lui aussi. Il s’est levé, il crie, une main sur la poitrine, l’autre tendue vers l’horloge."
+          />
           <div>
             <div className="stop__name">Manque de contrôle</div>
             <div className="stop__what">Ses émotions débordent.</div>

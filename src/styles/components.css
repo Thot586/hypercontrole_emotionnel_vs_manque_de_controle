@@ -850,7 +850,7 @@
 .gauge__track {
   display: grid;
   grid-template-columns: 1fr minmax(4rem, 0.55fr) 1fr minmax(4rem, 0.55fr) 1fr;
-  align-items: end;
+  align-items: center;
   gap: 0.5rem;
   margin-top: clamp(0.5rem, 2vh, 1.5rem);
 }
@@ -866,6 +866,20 @@
 .stop .doodle {
   width: clamp(4.5rem, min(11vw, 15vh), 10.5rem);
   margin-bottom: 0.5rem;
+}
+
+.stop__scene {
+  width: clamp(9rem, min(24vw, 28vh), 21rem);
+  height: auto;
+  margin-bottom: 0.5rem;
+  border-radius: var(--r-s);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+.gauge__cas {
+  margin-top: 0.35rem;
+  color: var(--ink-2);
 }
 
 .stop__name {
@@ -896,7 +910,6 @@
   flex-direction: column;
   align-items: center;
   gap: 0.35rem;
-  padding-bottom: 3.2rem;
   text-align: center;
   font-weight: 700;
   font-size: var(--fs-controle);
@@ -943,7 +956,7 @@
   }
   .way {
     flex-direction: row;
-    padding: 0.25rem 0;
+    padding: 1rem 0;
   }
   .way .doodle {
     width: 3.2rem;
@@ -961,6 +974,11 @@
   }
   .stop .doodle {
     width: 5.5rem;
+    margin: 0;
+    flex: none;
+  }
+  .stop__scene {
+    width: min(42vw, 11rem);
     margin: 0;
     flex: none;
   }
