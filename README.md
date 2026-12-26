@@ -52,4 +52,5 @@ Réglage à faire une seule fois sur GitHub : **Settings > Pages > Source : GitH
 ## Crédits
 
 Dr FENOHASINA T.J. Felicien - Psychiatre - développeur d'application web.
-Polices : Atkinson Hyperlegible Next et Bricolage Grotesque, licence SIL Open Font.
+Polices : Jost et Atkinson Hyperlegible Next, licence SIL Open Font. La vidéo utilise aussi Bricolage Grotesque.
+Style des boutons et des cartes : copie du socle commun dans `vendor/socle/`, jamais modifiée à la main.

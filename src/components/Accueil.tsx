@@ -6,7 +6,7 @@ import { ViewTitle } from './ViewParts';
 
 function Gauge() {
   return (
-    <figure className="gauge" aria-labelledby="gauge-title">
+    <figure className="gauge lx-carte lx-carte--grande" aria-labelledby="gauge-title">
       <figcaption className="gauge__title" id="gauge-title">
         {fr('Où se situe la personne ?')}
       </figcaption>
@@ -68,7 +68,7 @@ export function Accueil({ visited }: { visited: Set<string> }) {
           {([1, 2] as const).map((n) => (
             <section className="toc__volet" key={n} aria-labelledby={`toc-v${n}`}>
               <header className="toc__vhead">
-                <span className="toc__vnum" aria-hidden="true">
+                <span className="toc__vnum lx-medaillon" aria-hidden="true">
                   {n}
                 </span>
                 <div>
@@ -80,8 +80,8 @@ export function Accueil({ visited }: { visited: Set<string> }) {
               <ol className="toc__list">
                 {VIEWS.filter((v) => v.volet === n).map((v) => (
                   <li key={v.id}>
-                    <a className="toc-card" href={`#${v.id}`} style={{ '--tone': v.tone } as React.CSSProperties}>
-                      <span className="toc-card__art" aria-hidden="true">
+                    <a className="toc-card lx-carte lx-carte--touche" href={`#${v.id}`} style={{ '--tone': v.tone } as React.CSSProperties}>
+                      <span className="toc-card__art lx-niche lx-niche--petite" aria-hidden="true">
                         {v.art && <Doodle id={v.art} />}
                       </span>
                       <span className="toc-card__body">
@@ -114,7 +114,7 @@ export function Accueil({ visited }: { visited: Set<string> }) {
           ))}
         </div>
 
-        <a className="toc-gloss" href="#glossaire">
+        <a className="toc-gloss lx-carte lx-carte--touche" href="#glossaire">
           <Doodle id="ico-book" />
           <span>
             <span className="toc-card__title">{fr(viewById.glossaire.title)}</span>

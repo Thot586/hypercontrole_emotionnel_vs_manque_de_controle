@@ -79,7 +79,7 @@ export function App() {
 
   return (
     <>
-      <a className="skip" href="#contenu">
+      <a className="skip lx-touche lx-touche--petite" href="#contenu">
         Aller au contenu
       </a>
       <NavBar route={route} visited={visited} fresh={fresh} go={go} />
@@ -93,13 +93,15 @@ export function App() {
           {route.view === 'glossaire' && <GlossaireView target={route.target} />}
         </main>
 
-        <footer className="foot">
-          <div className="wrap foot__inner">
-            <p className="foot__credit">{fr('Dr FENOHASINA T.J. Felicien - Psychiatre - développeur d’application web')}</p>
-            <a className="foot__link" href="#glossaire">
-              Glossaire et sources
-            </a>
-          </div>
+        <footer className="foot lx-bande lx-bande--bas lx-pied">
+          <p className="foot__credit">{fr('Dr FENOHASINA T.J. Felicien - Psychiatre - développeur d’application web')}</p>
+          <ul>
+            <li>
+              <a className="foot__link" href="#glossaire">
+                Glossaire et sources
+              </a>
+            </li>
+          </ul>
         </footer>
       </div>
     </>

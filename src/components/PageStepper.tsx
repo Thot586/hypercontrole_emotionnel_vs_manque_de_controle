@@ -47,11 +47,13 @@ export function PageStepper({ view, go }: { view: ViewId; go: (hash: string) => 
   }, [end, view]);
 
   if (end && !next) return null;
+  // Une seule touche pleine par écran : sur le jeu, elle revient à « Lancer le jeu ici ».
+  const pleine = view === 'jeu' ? '' : ' lx-touche--pleine';
   const label = end && next ? `Partie suivante : ${next.short}` : 'Écran suivant';
   return (
     <button
       type="button"
-      className={`stepper${end ? ' stepper--next' : ''}${nudge ? ' is-nudge' : ''}`}
+      className={`lx-touche${pleine} stepper${end ? ' stepper--next' : ''}${nudge ? ' is-nudge' : ''}`}
       onClick={() => {
         if (!pageDown() && next) go(`#${next.id}`);
       }}

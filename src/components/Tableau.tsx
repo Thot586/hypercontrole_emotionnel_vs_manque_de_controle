@@ -30,7 +30,8 @@ function Adder({ label, onAdd }: { label: string; onAdd: (t: string) => void }) 
     const el = ref.current;
     if (!el) return;
     el.style.height = 'auto';
-    el.style.height = `${el.scrollHeight}px`;
+    // Le champ du socle a un bord : sa hauteur s'ajoute à celle du texte.
+    el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
   };
   const submit = () => {
     const t = v.trim();
@@ -43,6 +44,7 @@ function Adder({ label, onAdd }: { label: string; onAdd: (t: string) => void }) 
     <div className="adder">
       <textarea
         ref={ref}
+        className="lx-champ"
         rows={1}
         value={v}
         aria-label={label}
@@ -58,7 +60,7 @@ function Adder({ label, onAdd }: { label: string; onAdd: (t: string) => void }) 
           }
         }}
       />
-      <button type="button" className="icon-btn" onClick={submit} aria-label={`Ajouter : ${label}`} title="Ajouter">
+      <button type="button" className="icon-btn lx-touche lx-touche--petite" onClick={submit} aria-label={`Ajouter : ${label}`} title="Ajouter">
         <Icon name="plus" />
       </button>
     </div>
@@ -105,7 +107,7 @@ function IdeaItem({
       >
         {idea.text}
       </div>
-      <button type="button" className="icon-btn idea__del" onClick={remove} aria-label={`Supprimer : ${idea.text}`} title="Supprimer">
+      <button type="button" className="icon-btn lx-touche lx-touche--petite idea__del" onClick={remove} aria-label={`Supprimer : ${idea.text}`} title="Supprimer">
         <Icon name="trash" />
       </button>
     </li>
@@ -208,7 +210,7 @@ export function Tableau() {
   const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
-    <div className={`board${big ? ' is-big' : ''}`} ref={boardRef}>
+    <div className={`board lx-carte lx-carte--grande${big ? ' is-big' : ''}`} ref={boardRef}>
       <h3 className="board__bigtitle">{fr(T.title)}</h3>
       <p className="print-only print-date">{fr(`Séance du ${today}`)}</p>
 
@@ -216,15 +218,15 @@ export function Tableau() {
         <p className="board__status" aria-live="polite">
           {saved === 'off' && 'Le tableau disparaîtra à la fermeture de la page. Imprimez-le avant.'}
         </p>
-        <button type="button" className="btn" onClick={toggleBig}>
+        <button type="button" className="lx-touche lx-touche--petite" onClick={toggleBig}>
           <Icon name={big ? 'collapse' : 'expand'} />
           <span className="board__lbl">{big ? 'Réduire' : 'Afficher en grand'}</span>
         </button>
-        <button type="button" className="btn" onClick={print}>
+        <button type="button" className="lx-touche lx-touche--petite" onClick={print}>
           <Icon name="print" />
           <span className="board__lbl">Imprimer le tableau</span>
         </button>
-        <button type="button" className="btn btn--danger" onClick={() => setConfirm(true)} disabled={count === 0}>
+        <button type="button" className="lx-touche lx-touche--petite touche--danger" onClick={() => setConfirm(true)} disabled={count === 0}>
           <Icon name="trash" />
           <span className="board__lbl">Effacer le tableau</span>
         </button>
@@ -233,7 +235,7 @@ export function Tableau() {
             <p>{fr(`Effacer les ${count} idées ? Elles ne pourront pas revenir.`)}</p>
             <button
               type="button"
-              className="btn btn--danger"
+              className="lx-touche lx-touche--petite touche--danger"
               onClick={() => {
                 setBoard({});
                 setConfirm(false);
@@ -241,7 +243,7 @@ export function Tableau() {
             >
               Oui, effacer
             </button>
-            <button type="button" className="btn" onClick={() => setConfirm(false)} autoFocus>
+            <button type="button" className="lx-touche lx-touche--petite" onClick={() => setConfirm(false)} autoFocus>
               Annuler
             </button>
           </div>

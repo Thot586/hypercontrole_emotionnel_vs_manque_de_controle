@@ -11,7 +11,7 @@ const { tableau, jeu, conclusion: C } = pourquoi;
 function Head({ num, children }: { num: number; children: React.ReactNode }) {
   return (
     <header className="block__head">
-      <span className="block__num" aria-hidden="true">
+      <span className="block__num lx-medaillon" aria-hidden="true">
         {num}
       </span>
       <ViewTitle className="block__title">{children}</ViewTitle>
@@ -24,7 +24,7 @@ export function TableauView() {
   return (
     <article className="view view--tableau" aria-labelledby="view-title">
       <Crumbs view="tableau" />
-      <div className="question">
+      <div className="question lx-bande">
         <p className="question__q">{fr(pourquoi.title)}</p>
         <Lines lines={pourquoi.lead} className="question__lead" />
       </div>
@@ -118,12 +118,12 @@ export function JeuView() {
     <article className="view" aria-labelledby="view-title">
       <Crumbs view="jeu" />
       <Head num={2}>{fr(jeu.question)}</Head>
-      <blockquote className="claim">
-        <span className="claim__kicker">{fr(jeu.kicker)}</span>
+      <blockquote className="claim lx-bande">
+        <span className="claim__kicker lx-plaque">{fr(jeu.kicker)}</span>
         <p>{rich(jeu.affirmation)}</p>
       </blockquote>
 
-      <section className="game" aria-labelledby="game-title">
+      <section className="game lx-carte lx-carte--grande" aria-labelledby="game-title">
         <div className="game__head">
           <Doodle id="ill-sticks" />
           <div className="game__titles">
@@ -134,7 +134,7 @@ export function JeuView() {
           </div>
           {!on && (
             <div className="game__actions">
-              <button ref={launch} type="button" className="btn btn--primary btn--big" onClick={() => setOn(true)}>
+              <button ref={launch} type="button" className="lx-touche lx-touche--pleine" onClick={() => setOn(true)}>
                 <Icon name="play" />
                 Lancer le jeu ici
               </button>
@@ -147,15 +147,15 @@ export function JeuView() {
         {on && (
           <div className={`game__frame${max ? ' is-max' : ''}`} ref={frame} data-loaded={loaded}>
             <div className="game__bar">
-              <button type="button" className="btn" onClick={toggleMax}>
+              <button type="button" className="lx-touche lx-touche--petite" onClick={toggleMax}>
                 <Icon name={max ? 'collapse' : 'expand'} />
                 <span className="game__lbl">{max ? 'Quitter le plein écran' : 'Plein écran'}</span>
               </button>
-              <a className="game__tab" href={jeu.url} target="_blank" rel="noopener">
+              <a className="game__tab lx-touche lx-touche--petite" href={jeu.url} target="_blank" rel="noopener">
                 <Icon name="external" />
                 <span className="game__lbl">Ouvrir dans un nouvel onglet</span>
               </a>
-              <button type="button" className="btn btn--quiet game__close" onClick={close}>
+              <button type="button" className="lx-touche lx-touche--petite game__close" onClick={close}>
                 <Icon name="x" />
                 <span className="game__lbl">Fermer le jeu</span>
               </button>
@@ -194,8 +194,8 @@ export function ConclusionView() {
       <Crumbs view="conclusion" />
       <Head num={3}>{fr(C.title)}</Head>
       <ol className="conc">
-        <li className="point">
-          <span className="point__num" aria-hidden="true">
+        <li className="point lx-carte">
+          <span className="point__num lx-medaillon" aria-hidden="true">
             1
           </span>
           <h2 className="point__title">{rich(C.charge.title.replace('charge cognitive', '[[charge|charge cognitive]]'))}</h2>
@@ -204,8 +204,8 @@ export function ConclusionView() {
           </div>
         </li>
 
-        <li className="point">
-          <span className="point__num" aria-hidden="true">
+        <li className="point lx-carte">
+          <span className="point__num lx-medaillon" aria-hidden="true">
             2
           </span>
           <h2 className="point__title">{fr(C.complexite.title)}</h2>
@@ -229,8 +229,8 @@ export function ConclusionView() {
           </div>
         </li>
 
-        <li className="point">
-          <span className="point__num" aria-hidden="true">
+        <li className="point lx-carte">
+          <span className="point__num lx-medaillon" aria-hidden="true">
             3
           </span>
           <h2 className="point__title">{fr(C.humain.title)}</h2>
@@ -238,7 +238,7 @@ export function ConclusionView() {
             <Lines lines={C.humain.lead} />
             <ul className="faces">
               {C.humain.faces.map((f) => (
-                <li key={f.id} className={`face${f.methode ? ' face--methode' : ''}`}>
+                <li key={f.id} className={`face${f.methode ? ' face--methode lx-carte' : ' lx-creux'}`}>
                   <Doodle id={f.art} />
                   <div>
                     <div className="face__word" lang="en">
@@ -259,7 +259,7 @@ export function ConclusionView() {
         </li>
       </ol>
 
-      <div className="final on-ink">
+      <div className="final on-ink lx-bande">
         <Doodle id="ico-bulb" />
         <Lines lines={C.fin} />
       </div>

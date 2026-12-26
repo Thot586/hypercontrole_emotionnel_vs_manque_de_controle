@@ -52,7 +52,7 @@ function BlockView({ block: b }: { block: Block }) {
         <div>
           {b.title && <h3 className="blk-title">{fr(b.title)}</h3>}
           <div className="say">
-            <div className="say__col say__col--ok">
+            <div className="say__col say__col--ok lx-creux">
               <div className="say__head">
                 <Icon name="check" />À dire
               </div>
@@ -62,7 +62,7 @@ function BlockView({ block: b }: { block: Block }) {
                 ))}
               </ul>
             </div>
-            <div className="say__col say__col--bad">
+            <div className="say__col say__col--bad lx-creux">
               <div className="say__head">
                 <Icon name="x" />À éviter
               </div>
@@ -169,7 +169,7 @@ function BlockView({ block: b }: { block: Block }) {
           {b.title && <h3 className="blk-title">{fr(b.title)}</h3>}
           <ul className="cards" style={{ listStyle: 'none' }}>
             {b.cards.map((c, i) => (
-              <li className="card" key={i}>
+              <li className="card lx-creux" key={i}>
                 <h4 className="card__title">{fr(c.title)}</h4>
                 <Lines lines={c.lines} as="div" />
               </li>
@@ -182,7 +182,7 @@ function BlockView({ block: b }: { block: Block }) {
       return (
         <div className="exos">
           {b.items.map((e, n) => (
-            <article className="exo" key={e.id} aria-labelledby={`exo-${e.id}`}>
+            <article className="exo lx-creux" key={e.id} aria-labelledby={`exo-${e.id}`}>
               <header className="exo__head">
                 {e.art && <Doodle id={e.art} />}
                 <h3 className="exo__title" id={`exo-${e.id}`}>
@@ -195,7 +195,7 @@ function BlockView({ block: b }: { block: Block }) {
                 {e.frames && (
                   <ol className="frames">
                     {e.frames.map((f, i) => (
-                      <li className="frame" key={f.art}>
+                      <li className="frame lx-carte" key={f.art}>
                         <Doodle id={f.art} />
                         <span className="frame__num">{i < 3 ? i + 1 : '+ 1'}</span>
                         <span>{fr(f.caption)}</span>
@@ -237,7 +237,7 @@ function BlockView({ block: b }: { block: Block }) {
       return (
         <ol className="states" aria-label="Les 4 états, dans l’ordre de la crise">
           {b.states.map((s, i) => (
-            <li className={`state state--${s.id}`} key={s.id}>
+            <li className={`state state--${s.id} lx-creux`} key={s.id}>
               <div className="state__top">
                 <Doodle id={s.art} />
                 <h3 className="state__name">
@@ -262,7 +262,7 @@ function BlockView({ block: b }: { block: Block }) {
 
     case 'example':
       return (
-        <div className="example">
+        <div className="example lx-creux">
           <div className="example__title">{fr(b.title)}</div>
           <Lines lines={b.lines} as="div" />
         </div>
@@ -270,7 +270,7 @@ function BlockView({ block: b }: { block: Block }) {
 
     case 'note':
       return (
-        <div className={`note note--${b.tone}`} role="note">
+        <div className={`note note--${b.tone} lx-creux${b.tone === 'alerte' ? ' lx-creux--garde' : ''}`} role="note">
           <Icon name={b.tone === 'alerte' ? 'alert' : 'info'} />
           <Lines lines={b.lines} as="div" />
         </div>
@@ -278,7 +278,7 @@ function BlockView({ block: b }: { block: Block }) {
 
     case 'figure99':
       return (
-        <figure className="fig99">
+        <figure className="fig99 lx-carte">
           <Doodle id="ill-array99" label="100 bonhommes : 99 en couleur, 1 sans couleur." />
           <figcaption>
             <div className="fig99__title">Le trouble borderline s’améliore-t-il ?</div>
@@ -305,7 +305,7 @@ function BlockView({ block: b }: { block: Block }) {
         <div>
           <div className="cases">
             {cas.map((c) => (
-              <article className="case" key={c.id}>
+              <article className="case lx-carte" key={c.id}>
                 <Doodle id={c.art} />
                 <div>
                   <h2 className="case__name">{fr(c.name)}</h2>

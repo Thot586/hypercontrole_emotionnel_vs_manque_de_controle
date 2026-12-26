@@ -4,6 +4,9 @@ export type Theme = 'auto' | 'clair' | 'sombre';
 
 const KEY = 'theme';
 
+// Le socle lit data-theme="light" ou "dark" sur <html>. Le choix gardé reste « clair » ou « sombre ».
+const ATTR = { clair: 'light', sombre: 'dark' } as const;
+
 function read(): Theme {
   try {
     const t = localStorage.getItem(KEY);
@@ -20,7 +23,7 @@ export function useTheme() {
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'auto') delete root.dataset.theme;
-    else root.dataset.theme = theme;
+    else root.dataset.theme = ATTR[theme];
   }, [theme]);
 
   const setTheme = useCallback((t: Theme) => {
