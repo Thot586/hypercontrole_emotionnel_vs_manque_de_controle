@@ -69,7 +69,7 @@ export function VideoPlayer({ video }: { video: Video }) {
           <li key={s.t}>
             <button
               type="button"
-              className={`vid__step${i === step ? ' is-on' : ''}${i < step ? ' is-done' : ''}`}
+              className={`lx-touche lx-touche--petite vid__step${i === step ? ' is-on' : ''}${i < step ? ' is-done' : ''}`}
               aria-current={i === step ? 'step' : undefined}
               onClick={() => goTo(s.t)}
             >
@@ -84,7 +84,7 @@ export function VideoPlayer({ video }: { video: Video }) {
       </figcaption>
       <div className="vid__actions">
         {ended && (
-          <button type="button" className="btn btn--primary" onClick={() => goTo(0)}>
+          <button type="button" className="lx-touche lx-touche--petite" onClick={() => goTo(0)}>
             <Icon name="replay" />
             Revoir la vidéo
           </button>

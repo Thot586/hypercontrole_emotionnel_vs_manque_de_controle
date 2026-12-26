@@ -50,10 +50,6 @@
     --p-sauge: #c1decb;
     --p-menthe: #c8e6e2;
     --p-peche: #f6d2c2;
-    --sh-1: none;
-    --sh-2: none;
-    --sh-3: none;
-    --edge: 0 0 0 transparent;
     --fs-pastille: 0.95rem;
     --fs-etiquette: 1rem;
     --fs-note: 1.0625rem;
@@ -108,6 +104,20 @@
     padding: 0;
   }
 
+  /* Les 3 faces de la maladie tiennent côte à côte : empilées, elles se chevauchaient à la coupure de page. */
+  .faces {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    break-inside: avoid;
+  }
+
+  .face .piece {
+    width: 32mm;
+  }
+
+  .point {
+    break-inside: avoid;
+  }
+
   /* Volets ouverts à l'impression */
   .acc__panel {
     grid-template-rows: 1fr !important;
@@ -159,6 +169,19 @@
 
   a {
     color: var(--ink) !important;
+  }
+
+  /* Le socle dessine ses cartes à l'écran seulement : sur le papier, un filet les borne. */
+  .lx-carte,
+  .lx-creux {
+    border: 1px solid var(--line);
+    border-radius: var(--r-m);
+    background: var(--surface);
+  }
+
+  .acc-list,
+  .acc--fixe {
+    overflow: clip;
   }
 
   /* Le tableau : une page à lui, en paysage. */
@@ -279,7 +302,8 @@
 }
 
 @media print {
-  /* Sur fond d'encre, le mot du glossaire garde la couleur du bloc. */
+  /* Sur la bande pétrole, le mot du glossaire garde la couleur du bloc. */
+  .question a,
   .claim .term,
   .claim a,
   .final a {

@@ -1,5 +1,6 @@
 import { parties } from './content/comment';
 import type { ArtId } from './art';
+import type { SceneData } from './content/types';
 
 /**
  * Le site est découpé en vues : une vue par partie.
@@ -17,6 +18,7 @@ export type View = {
   short: string;
   tone: string;
   art?: ArtId;
+  scene?: SceneData;
   /** Ce que contient la vue, pour le sommaire. */
   contents: { id: string; title: string }[];
 };
@@ -39,6 +41,7 @@ export const VIEWS: View[] = [
       short: p.short,
       tone: TONE[p.tone],
       art: p.art,
+      scene: p.scene,
       contents: p.sections.map((s) => ({ id: s.id, title: s.title })),
     }),
   ),

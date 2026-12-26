@@ -1,0 +1,20 @@
+{
+  "carnet-detoure.webp": {
+    "alt": "Un carnet ouvert, écrit à la main, avec un nuage de pluie. Un stylo plume posé dessus.",
+    "piece": "carnet",
+    "sha256": "7b5483e0274ec74b6a5011dc1a48f18787aef3d06b1fd9a19f28cf3965259771",
+    "version": "654fae6"
+  },
+  "microscope-detoure.webp": {
+    "alt": "Un microscope de laboratoire avec une lame de verre. À côté, des lames et un flacon.",
+    "piece": "microscope",
+    "sha256": "aeb272dca40592cc46e54dcfb2d7cd7b038896a5a08227f5d4768e1c659bfdbe",
+    "version": "654fae6"
+  },
+  "tablee-detoure.webp": {
+    "alt": "Une table ronde avec 6 chaises autour. Une chaise rouge clair est tirée. Des tasses et une grande feuille.",
+    "piece": "tablee",
+    "sha256": "5760ca5dbce96ce5a790ba66faabd36c8bb1dcc9e1593b54afa6083e7382a4ec",
+    "version": "654fae6"
+  }
+}

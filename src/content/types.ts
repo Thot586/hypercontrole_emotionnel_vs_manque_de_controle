@@ -13,6 +13,12 @@ export type Tone = 'oc' | 'uc' | 'neutral';
 
 export type Verdict = 'aide' | 'nuit' | 'prudence';
 
+/**
+ * Image peinte de public/img/. `alt` dit ce qui se passe et ce que la personne ressent.
+ * `legende` s'affiche sous l'image.
+ */
+export type SceneData = { src: string; alt: string; legende?: string };
+
 export type Block =
   | { kind: 'text'; lines: string[] }
   | { kind: 'list'; title?: string; items: string[] }
@@ -55,8 +61,9 @@ export type Exercise = {
   id: string;
   title: string;
   art?: ArtId;
+  scene?: SceneData;
   video?: Video;
-  frames?: { art: ArtId; caption: string }[];
+  frames?: { scene: SceneData; caption: string }[];
   when: string;
   how: string[];
   example: string[];
@@ -66,7 +73,7 @@ export type Exercise = {
 export type CrisisState = {
   id: string;
   name: string;
-  art: ArtId;
+  scene: SceneData;
   feels: string[];
   team: string[];
 };
@@ -89,7 +96,9 @@ export type Part = {
   title: string;
   /** Titre court, pour la barre de navigation. */
   short: string;
-  art: ArtId;
+  /** Pictogramme de la partie, ou portrait de la personne suivie. */
+  art?: ArtId;
+  scene?: SceneData;
   lead: string[];
   intro?: Block[];
   sections: Section[];

@@ -53,7 +53,7 @@ function ThemeMenu() {
     <div className="menu" ref={ref}>
       <button
         type="button"
-        className="icon-btn"
+        className="icon-btn lx-touche lx-touche--petite"
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={`Thème : ${current.label}. Changer le thème`}
@@ -65,14 +65,14 @@ function ThemeMenu() {
         </span>
       </button>
       {open && (
-        <ul className="menu__pop" role="menu" aria-label="Thème" onKeyDown={menuKeys}>
+        <ul className="menu__pop lx-carte" role="menu" aria-label="Thème" onKeyDown={menuKeys}>
           {THEMES.map((t) => (
             <li key={t.id} role="none">
               <button
                 type="button"
                 role="menuitemradio"
                 aria-checked={theme === t.id}
-                className="menu__opt"
+                className="menu__opt lx-onglet"
                 autoFocus={theme === t.id}
                 onClick={() => {
                   changed.current = true;
@@ -124,20 +124,20 @@ function Arrows({ prev, next, className }: { prev: View | null; next: View | nul
   return (
     <div className={`nav__arrows${className ? ` ${className}` : ''}`}>
       {prev ? (
-        <a className="icon-btn icon-btn--framed" href={`#${prev.id}`} aria-label={`Précédent : ${prev.short}`} title={`Précédent : ${prev.short}`}>
+        <a className="icon-btn lx-touche lx-touche--petite" href={`#${prev.id}`} aria-label={`Précédent : ${prev.short}`} title={`Précédent : ${prev.short}`}>
           <Icon name="left" />
         </a>
       ) : (
-        <span className="icon-btn icon-btn--framed is-off" aria-hidden="true">
+        <span className="icon-btn lx-touche lx-touche--petite is-off" aria-hidden="true">
           <Icon name="left" />
         </span>
       )}
       {next ? (
-        <a className="icon-btn icon-btn--framed" href={`#${next.id}`} aria-label={`Suivant : ${next.short}`} title={`Suivant : ${next.short}`}>
+        <a className="icon-btn lx-touche lx-touche--petite" href={`#${next.id}`} aria-label={`Suivant : ${next.short}`} title={`Suivant : ${next.short}`}>
           <Icon name="right" />
         </a>
       ) : (
-        <span className="icon-btn icon-btn--framed is-off" aria-hidden="true">
+        <span className="icon-btn lx-touche lx-touche--petite is-off" aria-hidden="true">
           <Icon name="right" />
         </span>
       )}
@@ -161,10 +161,8 @@ export function NavBar({
   fresh: Set<string>;
   go: (hash: string) => void;
 }) {
-  const segRef = useRef<HTMLElement>(null);
   const stepsRef = useRef<HTMLOListElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
-  const [thumb, setThumb] = useState<{ x: number; w: number } | null>(null);
   const [mark, setMark] = useState<{ x: number; w: number } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [pick, setPick] = useState(false);
@@ -180,17 +178,14 @@ export function NavBar({
 
   useEffect(() => setPick(false), [route.view]);
 
-  // Le curseur du volet et le trait de la partie glissent vers l'élément actif.
+  // Le trait de la partie glisse vers l'élément actif.
   useLayoutEffect(() => {
     const place = () => {
-      const a = segRef.current?.querySelector<HTMLElement>('[aria-current="true"]');
-      setThumb(a ? { x: a.offsetLeft, w: a.offsetWidth } : null);
       const s = stepsRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
       setMark(s ? { x: s.offsetLeft + 10, w: s.offsetWidth - 20 } : null);
     };
     place();
     const ro = new ResizeObserver(place);
-    if (segRef.current) ro.observe(segRef.current);
     if (stepsRef.current) ro.observe(stepsRef.current);
     return () => ro.disconnect();
   }, [route.view]);
@@ -228,13 +223,12 @@ export function NavBar({
           <span className="nav__brand-text">Dysrégulation émotionnelle</span>
         </a>
 
-        <nav className="seg" aria-label="Les 2 volets" ref={segRef}>
-          {thumb && <span className="seg__thumb" style={{ transform: `translateX(${thumb.x}px)`, width: thumb.w }} />}
+        <nav className="seg lx-plateau" aria-label="Les 2 volets">
           {([1, 2] as const).map((n) => {
             const first = VIEWS.find((v) => v.volet === n)!;
             const on = view.volet === n;
             return (
-              <a key={n} className="seg__item" href={`#${first.id}`} aria-current={on ? 'true' : undefined}>
+              <a key={n} className="seg__item lx-onglet" href={`#${first.id}`} aria-current={on ? 'true' : undefined}>
                 <span className="seg__num">{n}</span>
                 {VOLETS[n].label}
               </a>
@@ -244,7 +238,7 @@ export function NavBar({
 
         <div className="nav__tools">
           <a
-            className="icon-btn"
+            className="icon-btn lx-touche lx-touche--petite"
             href="#glossaire"
             aria-label="Glossaire"
             title="Glossaire"
@@ -276,7 +270,7 @@ export function NavBar({
             <ol ref={stepsRef}>
               {steps.map((s) => (
                 <li key={s.id}>
-                  <a className="step-link" href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined}>
+                  <a className="step-link lx-onglet" href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined}>
                     <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} fresh={fresh.has(s.id)} />
                     <span className="step-link__label">{fr(s.short)}</span>
                     {visited.has(s.id) && s.id !== view.id && <span className="visually-hidden"> (déjà vue)</span>}
@@ -290,7 +284,7 @@ export function NavBar({
           <div className="pick" ref={pickRef}>
             <button
               type="button"
-              className="pick__btn"
+              className="pick__btn lx-touche lx-touche--petite"
               aria-expanded={pick}
               aria-controls="pick-menu"
               onClick={() => setPick((o) => !o)}
@@ -309,10 +303,10 @@ export function NavBar({
               <Icon name="chevron" />
             </button>
             {pick && (
-              <ul className="pick__menu" id="pick-menu" onKeyDown={menuKeys}>
+              <ul className="pick__menu lx-carte" id="pick-menu" onKeyDown={menuKeys}>
                 {VIEWS.filter((v) => v.volet === 1 || v.volet === 2).map((s, i, all) => (
                   <li key={s.id} className={i > 0 && all[i - 1].volet !== s.volet ? 'pick__sep' : undefined}>
-                    <a href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined} autoFocus={s.id === view.id}>
+                    <a className="lx-onglet" href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined} autoFocus={s.id === view.id}>
                       <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} />
                       <span>
                         <span className="pick__volet">{VOLETS[s.volet as 1 | 2].label}</span>

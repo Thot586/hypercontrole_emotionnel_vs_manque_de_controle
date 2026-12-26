@@ -2,17 +2,35 @@ import { fr, rich } from '../lib/text';
 import { VIEWS, VOLETS, viewById } from '../routes';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
+import { Scene, Vignette } from './Images';
 import { ViewTitle } from './ViewParts';
+
+/** La même salle d'attente : 2 réactions, puis le contrôle souple. */
+const ATTENTE = {
+  mmeR: {
+    src: './img/attente-mme-r.webp',
+    alt: 'Mme R. attend, assise, les mains serrées. Elle garde son inquiétude pour elle.',
+  },
+  souple: {
+    src: './img/attente-souple.webp',
+    alt: 'Mme R. parle et M. K. l’écoute, assis face à face. Les 2 sont calmes.',
+  },
+  mK: {
+    src: './img/attente-m-k.webp',
+    alt: 'M. K. s’est levé, il crie et montre l’horloge. La main sur la poitrine, il est très en colère.',
+  },
+};
 
 function Gauge() {
   return (
-    <figure className="gauge" aria-labelledby="gauge-title">
+    <figure className="gauge lx-carte lx-carte--grande" aria-labelledby="gauge-title">
       <figcaption className="gauge__title" id="gauge-title">
         {fr('Où se situe la personne ?')}
       </figcaption>
+      <p className="gauge__cas">{fr('Le soignant est en retard. 2 personnes attendent.')}</p>
       <div className="gauge__track">
         <div className="stop stop--oc">
-          <Doodle id="ill-mme-r" />
+          <Scene scene={ATTENTE.mmeR} className="stop__scene" eager />
           <div>
             <div className="stop__name">Surcontrôle</div>
             <div className="stop__what">Elle retient tout.</div>
@@ -23,7 +41,7 @@ function Gauge() {
           <span>Assouplir</span>
         </div>
         <div className="stop stop--ok">
-          <Doodle id="ill-flex" />
+          <Scene scene={ATTENTE.souple} className="stop__scene stop__scene--large" eager />
           <div>
             <div className="stop__name">Contrôle souple</div>
             <div className="stop__what">{fr('Le but, pour les 2.')}</div>
@@ -34,7 +52,7 @@ function Gauge() {
           <span>Apaiser et structurer</span>
         </div>
         <div className="stop stop--uc">
-          <Doodle id="ill-m-k" />
+          <Scene scene={ATTENTE.mK} className="stop__scene" eager />
           <div>
             <div className="stop__name">Manque de contrôle</div>
             <div className="stop__what">Ses émotions débordent.</div>
@@ -68,7 +86,7 @@ export function Accueil({ visited }: { visited: Set<string> }) {
           {([1, 2] as const).map((n) => (
             <section className="toc__volet" key={n} aria-labelledby={`toc-v${n}`}>
               <header className="toc__vhead">
-                <span className="toc__vnum" aria-hidden="true">
+                <span className="toc__vnum lx-medaillon" aria-hidden="true">
                   {n}
                 </span>
                 <div>
@@ -80,9 +98,9 @@ export function Accueil({ visited }: { visited: Set<string> }) {
               <ol className="toc__list">
                 {VIEWS.filter((v) => v.volet === n).map((v) => (
                   <li key={v.id}>
-                    <a className="toc-card" href={`#${v.id}`} style={{ '--tone': v.tone } as React.CSSProperties}>
-                      <span className="toc-card__art" aria-hidden="true">
-                        {v.art && <Doodle id={v.art} />}
+                    <a className="toc-card lx-carte lx-carte--touche" href={`#${v.id}`} style={{ '--tone': v.tone } as React.CSSProperties}>
+                      <span className="toc-card__art lx-niche lx-niche--petite" aria-hidden="true">
+                        <Vignette art={v.art} scene={v.scene} eager />
                       </span>
                       <span className="toc-card__body">
                         <span className="toc-card__kicker">
@@ -114,7 +132,7 @@ export function Accueil({ visited }: { visited: Set<string> }) {
           ))}
         </div>
 
-        <a className="toc-gloss" href="#glossaire">
+        <a className="toc-gloss lx-carte lx-carte--touche" href="#glossaire">
           <Doodle id="ico-book" />
           <span>
             <span className="toc-card__title">{fr(viewById.glossaire.title)}</span>

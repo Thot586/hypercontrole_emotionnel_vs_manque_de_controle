@@ -4,6 +4,7 @@ import type { ViewId } from '../routes';
 import { Blocks } from './Blocks';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
+import { Vignette } from './Images';
 import { Crumbs, Pager, ViewTitle } from './ViewParts';
 
 export type OpenMap = Record<string, boolean>;
@@ -36,7 +37,7 @@ function Accordion({ s, index, open, onToggle }: { s: Section; index: number; op
           aria-controls={`${s.id}-panel`}
           onClick={onToggle}
         >
-          <span className="acc__icon" aria-hidden="true">
+          <span className="acc__icon lx-niche lx-niche--petite" aria-hidden="true">
             {s.art ? <Doodle id={s.art} /> : <span className="acc__num">{index + 1}</span>}
           </span>
           <span>
@@ -62,10 +63,10 @@ function Accordion({ s, index, open, onToggle }: { s: Section; index: number; op
 /** Une sous-partie sans volet : rien à ouvrir, rien à fermer. */
 function Ouverte({ s }: { s: Section }) {
   return (
-    <section className="acc acc--fixe" id={s.id} data-open="true" aria-labelledby={`${s.id}-titre`}>
+    <section className="acc acc--fixe lx-carte" id={s.id} data-open="true" aria-labelledby={`${s.id}-titre`}>
       <h2 className="acc__h">
         <span className="acc__btn">
-          <span className="acc__icon" aria-hidden="true">
+          <span className="acc__icon lx-niche lx-niche--petite" aria-hidden="true">
             {s.art && <Doodle id={s.art} />}
           </span>
           <span>
@@ -100,7 +101,7 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
           <ViewTitle className="part__title">{fr(part.title)}</ViewTitle>
           <Lines lines={part.lead} className="part__lead" />
         </div>
-        <Doodle id={part.art} className="part__art" />
+        <Vignette art={part.art} scene={part.scene} className="part__art" />
       </header>
 
       <div className="part__body">
@@ -113,14 +114,14 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
         <div className="part__tools">
           <button
             type="button"
-            className="btn btn--quiet"
+            className="lx-touche lx-touche--petite"
             onClick={() => setOpen((o) => ({ ...o, ...Object.fromEntries(volets.map((s) => [s.id, !allOpen])) }))}
           >
             <Icon name={allOpen ? 'collapse' : 'expand'} />
             {allOpen ? 'Tout fermer' : 'Tout ouvrir'}
           </button>
         </div>
-        <div className="acc-list">
+        <div className="acc-list lx-carte">
           {volets.map((s, i) => (
             <Accordion
               key={s.id}

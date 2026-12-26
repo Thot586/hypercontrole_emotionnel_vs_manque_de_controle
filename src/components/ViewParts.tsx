@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { fr } from '../lib/text';
 import { VOLETS, neighbours, viewById, type ViewId } from '../routes';
-import { Doodle } from './Doodle';
+import { Vignette } from './Images';
 import { Icon } from './Icon';
 
 /** Fil d'Ariane : Accueil, volet, partie. */
@@ -45,7 +45,7 @@ export function Pager({ view }: { view: ViewId }) {
   return (
     <nav className="pager" aria-label="Changer de partie">
       {prev ? (
-        <a className="pager__card pager__card--prev" href={`#${prev.id}`}>
+        <a className="pager__card pager__card--prev lx-carte lx-carte--touche" href={`#${prev.id}`}>
           <span className="pager__dir">
             <Icon name="prev" />
             Précédent
@@ -56,13 +56,14 @@ export function Pager({ view }: { view: ViewId }) {
         <span />
       )}
       {next ? (
-        <a className="pager__card pager__card--next" href={`#${next.id}`} style={{ '--tone': next.tone } as React.CSSProperties}>
+        <a className="pager__card pager__card--next lx-carte lx-carte--touche" href={`#${next.id}`} style={{ '--tone': next.tone } as React.CSSProperties}>
           <span className="pager__dir">
             Suivant
             <Icon name="next" />
           </span>
           <span className="pager__title">
-            {next.art && <Doodle id={next.art} />}
+            {/* Le titre suit : le portrait est décoratif ici. */}
+            <Vignette art={next.art} scene={next.scene && { ...next.scene, alt: '' }} />
             {fr(next.short === 'Glossaire' ? 'Glossaire et sources' : next.title)}
           </span>
         </a>

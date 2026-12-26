@@ -21,7 +21,10 @@ html {
   }
 }
 
-body {
+/* Le socle règle la taille, l'interligne, l'encre et le fond sur body.luxe : ce site garde son texte de 19 px,
+   son interligne et le grain de son papier. */
+body,
+body.luxe {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
@@ -39,18 +42,18 @@ body {
   overflow-x: clip;
 }
 
-:root[data-theme='sombre'] body {
+:root[data-theme='dark'] body.luxe {
   background-image: none;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='clair']) body {
+  :root:not([data-theme='light']) body.luxe {
     background-image: none;
   }
 }
 
 @media (prefers-contrast: more) {
-  body {
+  body.luxe {
     background-image: none;
   }
 }
@@ -121,8 +124,8 @@ label,
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+  outline: var(--focus) solid var(--lx-petrole);
+  outline-offset: var(--focus-ecart);
   border-radius: 6px;
 }
 
@@ -153,27 +156,6 @@ label,
 
 strong {
   font-weight: 700;
-}
-
-.skip {
-  position: fixed;
-  left: 1rem;
-  top: 1rem;
-  transform: translateY(-200%);
-  z-index: 100;
-  padding: 0.75rem 1rem;
-  border-radius: var(--r-s);
-  background: var(--surface);
-  box-shadow: var(--sh-3);
-  font-weight: 700;
-}
-
-.skip:not(:focus) {
-  box-shadow: none;
-}
-
-.skip:focus {
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
