@@ -7,11 +7,10 @@
 }
 
 html {
-  /* 16 px jusqu'à 1600 px de large, puis le texte grandit sur les grands écrans. */
-  font-size: clamp(16px, calc(16px + (100vw - 1600px) * 0.004), 24px);
+  /* La taille choisie dans le navigateur jusqu'à 1600 px de large, puis le texte grandit sur les grands écrans. */
+  font-size: clamp(100%, calc(100% + (100vw - 1600px) * 0.004), 150%);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--nav-h) + var(--sub-h) + 1rem);
   background: var(--paper);
 }
 

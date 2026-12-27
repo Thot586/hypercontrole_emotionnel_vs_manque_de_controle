@@ -6,9 +6,13 @@ import '../vendor/socle/jetons.css';
 import '../vendor/socle/base.css';
 import '../vendor/socle/luxe.css';
 import '../vendor/socle/luxe-nuit.css';
+import '../vendor/socle/ecran.css';
+import '../vendor/socle/barre.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
+import './styles/barre.css';
+import './styles/accueil.css';
 import './styles/print.css';
 import { App } from './App';
 

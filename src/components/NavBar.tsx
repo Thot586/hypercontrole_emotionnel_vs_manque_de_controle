@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { suisLaBarre } from '../../vendor/socle/barre.js';
 import { useTheme, type Theme } from '../hooks/useTheme';
 import { fr } from '../lib/text';
-import { VIEWS, VOLETS, neighbours, viewById, type Route, type View } from '../routes';
+import { VIEWS, VOLETS, viewById, type Route, type View } from '../routes';
 import { Icon, type IconName } from './Icon';
 import { PageStepper } from './PageStepper';
 
@@ -91,23 +92,7 @@ function ThemeMenu() {
   );
 }
 
-function BrandMark() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <defs>
-        <linearGradient id="bm" x1="0" x2="1">
-          <stop offset="0" stopColor="var(--oc)" />
-          <stop offset="0.5" stopColor="var(--ok)" />
-          <stop offset="1" stopColor="var(--uc)" />
-        </linearGradient>
-      </defs>
-      <rect x="3" y="13.5" width="26" height="5" rx="2.5" fill="url(#bm)" />
-      <circle cx="16" cy="16" r="5.5" fill="var(--surface)" stroke="var(--ink)" strokeWidth="2" />
-    </svg>
-  );
-}
-
-function StepNum({ v, done, fresh = false }: { v: View; done: boolean; fresh?: boolean }) {
+export function StepNum({ v, done, fresh = false }: { v: View; done: boolean; fresh?: boolean }) {
   return (
     <span className="step-num" style={{ '--tone': v.tone } as React.CSSProperties}>
       {v.num}
@@ -120,35 +105,23 @@ function StepNum({ v, done, fresh = false }: { v: View; done: boolean; fresh?: b
   );
 }
 
-function Arrows({ prev, next, className }: { prev: View | null; next: View | null; className?: string }) {
+/** Une partie dans la liste à ouvrir. */
+function PickItem({ v, current, done }: { v: View; current: boolean; done: boolean }) {
   return (
-    <div className={`nav__arrows${className ? ` ${className}` : ''}`}>
-      {prev ? (
-        <a className="icon-btn lx-touche lx-touche--petite" href={`#${prev.id}`} aria-label={`Précédent : ${prev.short}`} title={`Précédent : ${prev.short}`}>
-          <Icon name="left" />
-        </a>
-      ) : (
-        <span className="icon-btn lx-touche lx-touche--petite is-off" aria-hidden="true">
-          <Icon name="left" />
-        </span>
-      )}
-      {next ? (
-        <a className="icon-btn lx-touche lx-touche--petite" href={`#${next.id}`} aria-label={`Suivant : ${next.short}`} title={`Suivant : ${next.short}`}>
-          <Icon name="right" />
-        </a>
-      ) : (
-        <span className="icon-btn lx-touche lx-touche--petite is-off" aria-hidden="true">
-          <Icon name="right" />
-        </span>
-      )}
-    </div>
+    <a className="lx-onglet" href={`#${v.id}`} aria-current={current ? 'page' : undefined} autoFocus={current}>
+      {v.num ? <StepNum v={v} done={done && !current} /> : <Icon name="book" />}
+      <span>
+        {v.volet === 1 || v.volet === 2 ? <span className="pick__volet">{VOLETS[v.volet].label}</span> : null}
+        {fr(v.num ? v.short : v.title)}
+      </span>
+    </a>
   );
 }
 
 /**
- * Barre fixe et opaque.
- * Ligne 1 : accueil, les 2 volets, glossaire, thème.
- * Ligne 2 : les parties du volet en cours, la partie affichée, précédent et suivant.
+ * Barre fixe, sur 1 rangée.
+ * Fenêtre large : les 6 parties, rangées par volet. Fenêtre étroite : la partie en cours, qui ouvre la liste.
+ * Sur l'accueil d'un téléphone, le sommaire est déjà dans la page : le glossaire prend la place de la liste.
  */
 export function NavBar({
   route,
@@ -161,34 +134,16 @@ export function NavBar({
   fresh: Set<string>;
   go: (hash: string) => void;
 }) {
-  const stepsRef = useRef<HTMLOListElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
-  const [mark, setMark] = useState<{ x: number; w: number } | null>(null);
-  const [scrolled, setScrolled] = useState(false);
   const [pick, setPick] = useState(false);
   const pickRef = useRef<HTMLDivElement>(null);
   useOutside(pickRef, pick, () => setPick(false));
 
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 4);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
-
   useEffect(() => setPick(false), [route.view]);
 
-  // Le trait de la partie glisse vers l'élément actif.
-  useLayoutEffect(() => {
-    const place = () => {
-      const s = stepsRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
-      setMark(s ? { x: s.offsetLeft + 10, w: s.offsetWidth - 20 } : null);
-    };
-    place();
-    const ro = new ResizeObserver(place);
-    if (stepsRef.current) ro.observe(stepsRef.current);
-    return () => ro.disconnect();
-  }, [route.view]);
+  // Le socle mesure la barre : --barre-haut, ou la laisse défiler dans une fenêtre très basse.
+  useLayoutEffect(() => (navRef.current ? suisLaBarre(navRef.current) : undefined), []);
 
   // Progression de la lecture dans la vue : un trait sous la barre.
   useEffect(() => {
@@ -208,120 +163,78 @@ export function NavBar({
   }, [route.view]);
 
   const view = viewById[route.view];
-  const volet = view.volet === 2 ? 2 : 1;
-  const steps = VIEWS.filter((v) => v.volet === volet);
-  const { prev, next } = neighbours(route.view);
-  const inSteps = steps.some((s) => s.id === view.id);
+  const accueil = view.id === 'accueil';
 
   return (
-    <header className="nav" data-scrolled={scrolled}>
+    <header className={`nav barre-fixe lx-bande lx-bande--haut${accueil ? ' nav--accueil' : ''}`} ref={navRef}>
       <div className="nav__bar">
-        <a className="nav__brand" href="#accueil" aria-current={route.view === 'accueil' ? 'page' : undefined}>
-          <span className="brand-mark">
-            <BrandMark />
-          </span>
-          <span className="nav__brand-text">Dysrégulation émotionnelle</span>
+        <a className="icon-btn lx-touche lx-touche--petite" href="#accueil" aria-label="Accueil" title="Accueil" aria-current={accueil ? 'page' : undefined}>
+          <Icon name="home" />
         </a>
 
-        <nav className="seg lx-plateau" aria-label="Les 2 volets">
-          {([1, 2] as const).map((n) => {
-            const first = VIEWS.find((v) => v.volet === n)!;
-            const on = view.volet === n;
-            return (
-              <a key={n} className="seg__item lx-onglet" href={`#${first.id}`} aria-current={on ? 'true' : undefined}>
-                <span className="seg__num">{n}</span>
+        <nav className="parties" aria-label="Les parties">
+          {([1, 2] as const).map((n) => (
+            <div key={n} className="parties__volet" role="group" aria-label={VOLETS[n].title}>
+              <span className="parties__nom" aria-hidden="true">
                 {VOLETS[n].label}
-              </a>
-            );
-          })}
-        </nav>
-
-        <div className="nav__tools">
-          <a
-            className="icon-btn lx-touche lx-touche--petite"
-            href="#glossaire"
-            aria-label="Glossaire"
-            title="Glossaire"
-            aria-current={route.view === 'glossaire' ? 'page' : undefined}
-          >
-            <Icon name="book" />
-          </a>
-          <ThemeMenu />
-          <span className="nav__arrows--top">
-            <PageStepper view={route.view} go={go} />
-            <Arrows prev={prev} next={next} />
-          </span>
-        </div>
-      </div>
-
-      <div className="nav__sub">
-        <div className="nav__sub-inner">
-          <p className="nav__volet">
-            {view.volet === 3 ? 'Glossaire et sources' : view.volet === 0 ? 'Sommaire' : fr(VOLETS[volet].title)}
-          </p>
-
-          <nav className="steps-nav" aria-label={`Parties : ${VOLETS[volet].title}`}>
-            {mark && (
-              <span
-                className="steps-nav__mark"
-                style={{ transform: `translateX(${mark.x}px) scaleX(${mark.w / 100})`, '--tone': view.tone } as React.CSSProperties}
-              />
-            )}
-            <ol ref={stepsRef}>
-              {steps.map((s) => (
-                <li key={s.id}>
-                  <a className="step-link lx-onglet" href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined}>
-                    <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} fresh={fresh.has(s.id)} />
-                    <span className="step-link__label">{fr(s.short)}</span>
-                    {visited.has(s.id) && s.id !== view.id && <span className="visually-hidden"> (déjà vue)</span>}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-
-          {/* Petit écran : une liste à ouvrir */}
-          <div className="pick" ref={pickRef}>
-            <button
-              type="button"
-              className="pick__btn lx-touche lx-touche--petite"
-              aria-expanded={pick}
-              aria-controls="pick-menu"
-              onClick={() => setPick((o) => !o)}
-            >
-              {inSteps ? (
-                <>
-                  <StepNum v={view} done={false} />
-                  <span className="pick__label">{fr(view.short)}</span>
-                  <span className="pick__count">
-                    {view.num} sur {steps.length}
-                  </span>
-                </>
-              ) : (
-                <span className="pick__label">{view.volet === 3 ? 'Glossaire' : 'Choisir une partie'}</span>
-              )}
-              <Icon name="chevron" />
-            </button>
-            {pick && (
-              <ul className="pick__menu lx-carte" id="pick-menu" onKeyDown={menuKeys}>
-                {VIEWS.filter((v) => v.volet === 1 || v.volet === 2).map((s, i, all) => (
-                  <li key={s.id} className={i > 0 && all[i - 1].volet !== s.volet ? 'pick__sep' : undefined}>
-                    <a className="lx-onglet" href={`#${s.id}`} aria-current={s.id === view.id ? 'page' : undefined} autoFocus={s.id === view.id}>
-                      <StepNum v={s} done={visited.has(s.id) && s.id !== view.id} />
-                      <span>
-                        <span className="pick__volet">{VOLETS[s.volet as 1 | 2].label}</span>
-                        {fr(s.short)}
-                      </span>
+              </span>
+              <ol>
+                {VIEWS.filter((v) => v.volet === n).map((v) => (
+                  <li key={v.id}>
+                    <a className="partie" href={`#${v.id}`} aria-current={v.id === view.id ? 'page' : undefined}>
+                      <StepNum v={v} done={visited.has(v.id) && v.id !== view.id} fresh={fresh.has(v.id)} />
+                      {fr(v.short)}
+                      {visited.has(v.id) && v.id !== view.id && <span className="visually-hidden"> (déjà vue)</span>}
                     </a>
                   </li>
                 ))}
-              </ul>
-            )}
-          </div>
+              </ol>
+            </div>
+          ))}
+        </nav>
 
-          <PageStepper view={route.view} go={go} />
-          <Arrows prev={prev} next={next} />
+        <div className="pick" ref={pickRef}>
+          <button
+            type="button"
+            className="pick__btn lx-touche lx-touche--petite"
+            aria-expanded={pick}
+            aria-controls="pick-menu"
+            onClick={() => setPick((o) => !o)}
+          >
+            {view.num ? (
+              <>
+                <StepNum v={view} done={false} />
+                <span className="pick__label">{fr(view.short)}</span>
+                <span className="pick__count">{view.num} sur 3</span>
+              </>
+            ) : (
+              <span className="pick__label">{accueil ? 'Choisir une partie' : 'Glossaire'}</span>
+            )}
+            <Icon name="chevron" />
+          </button>
+          {pick && (
+            <ul className="pick__menu lx-carte" id="pick-menu" onKeyDown={menuKeys}>
+              {VIEWS.filter((v) => v.id !== 'accueil').map((v, i, all) => (
+                <li key={v.id} className={i > 0 && all[i - 1].volet !== v.volet ? 'pick__sep' : undefined}>
+                  <PickItem v={v} current={v.id === view.id} done={visited.has(v.id)} />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
+
+        <PageStepper view={route.view} go={go} />
+        <a
+          className="nav__glossaire icon-btn lx-touche lx-touche--petite"
+          href="#glossaire"
+          aria-label="Glossaire et sources"
+          title="Glossaire et sources"
+          aria-current={route.view === 'glossaire' ? 'page' : undefined}
+        >
+          <Icon name="book" />
+          <span className="nav__glossaire-nom">Glossaire</span>
+        </a>
+        <ThemeMenu />
       </div>
       <div className="nav__progress" aria-hidden="true">
         <span ref={barRef} />

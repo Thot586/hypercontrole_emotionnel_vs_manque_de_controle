@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { pourquoi } from '../content/pourquoi';
+import { basDeLaBarre } from '../lib/paging';
 import { Lines, fr, rich } from '../lib/text';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
 import { Scene } from './Images';
 import { Tableau } from './Tableau';
-import { Crumbs, Pager, ViewTitle } from './ViewParts';
+import { PlanDePartie } from './PlanDePartie';
+import { Pager, ViewTitle } from './ViewParts';
 
 const { tableau, jeu, conclusion: C } = pourquoi;
 
@@ -24,7 +26,6 @@ function Head({ num, children }: { num: number; children: React.ReactNode }) {
 export function TableauView() {
   return (
     <article className="view view--tableau" aria-labelledby="view-title">
-      <Crumbs view="tableau" />
       <div className="question lx-bande">
         <p className="question__q">{fr(pourquoi.title)}</p>
         <Lines lines={pourquoi.lead} className="question__lead" />
@@ -51,7 +52,7 @@ export function JeuView() {
   useEffect(() => {
     if (!on) return;
     const fit = () => {
-      const nav = document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 0;
+      const nav = basDeLaBarre();
       frame.current?.style.setProperty('--game-h', `${Math.max(240, window.innerHeight - nav - 16)}px`);
     };
     fit();
@@ -65,7 +66,7 @@ export function JeuView() {
     setLoaded(false);
     requestAnimationFrame(() => {
       const el = frame.current;
-      const nav = document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 0;
+      const nav = basDeLaBarre();
       if (!el) return;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - nav - 8, behavior: reduce ? 'instant' : 'smooth' });
@@ -117,7 +118,6 @@ export function JeuView() {
 
   return (
     <article className="view" aria-labelledby="view-title">
-      <Crumbs view="jeu" />
       <Head num={2}>{fr(jeu.question)}</Head>
       <blockquote className="claim lx-bande">
         <span className="claim__kicker lx-plaque">{fr(jeu.kicker)}</span>
@@ -192,10 +192,10 @@ export function JeuView() {
 export function ConclusionView() {
   return (
     <article className="view" aria-labelledby="view-title">
-      <Crumbs view="conclusion" />
       <Head num={3}>{fr(C.title)}</Head>
+      <PlanDePartie view="conclusion" />
       <ol className="conc">
-        <li className="point lx-carte">
+        <li className="point lx-carte" id="charge">
           <span className="point__num lx-medaillon" aria-hidden="true">
             1
           </span>
@@ -205,7 +205,7 @@ export function ConclusionView() {
           </div>
         </li>
 
-        <li className="point lx-carte">
+        <li className="point lx-carte" id="jeu-et-soin">
           <span className="point__num lx-medaillon" aria-hidden="true">
             2
           </span>
@@ -230,7 +230,7 @@ export function ConclusionView() {
           </div>
         </li>
 
-        <li className="point lx-carte">
+        <li className="point lx-carte" id="3-regards">
           <span className="point__num lx-medaillon" aria-hidden="true">
             3
           </span>

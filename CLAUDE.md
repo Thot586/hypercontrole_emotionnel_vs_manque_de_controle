@@ -31,14 +31,22 @@ Ce fichier garde ce qui est propre à ce site.
 - Une vue par partie, jamais tout le guide d'un coup : `src/routes.ts` liste les vues et leur ordre.
 - L'adresse garde une ancre simple : `#surcontrole` ouvre une partie, `#etats` ouvre la sous-partie,
   `#g-gpm` ouvre l'entrée du glossaire. Retour du navigateur : même vue, même position de lecture.
-- Barre fixe opaque, sans flou : volets, parties, « Écran suivant », précédent et suivant.
+- L'essentiel d'une vue se voit sur le premier écran, sur téléphone et sur ordinateur, barres comprises.
+  L'accueil : la question, les 2 profils, les 6 parties. Le script du socle (`vendor/socle/ecran.js`) essaie
+  4 présentations et garde la première qui tient (`data-serre`, de 0 à 3, dans `src/styles/accueil.css`).
+  Une partie : son titre, puis « Dans cette partie » (`src/components/PlanDePartie.tsx`), un lien par sous-partie.
+- Barre fixe du socle (`barre-fixe`), opaque, sur 1 rangée de 56 px : accueil, parties, « Écran suivant », glossaire,
+  thème. Large, elle nomme les 6 parties. Étroite, elle nomme la partie en cours, qui ouvre la liste.
+  Pas de fil d'Ariane : il répéterait la barre. Ce qui se colle dessous prend `var(--barre-haut)`.
+- Le glossaire a sa recherche et un lien vers les sources, en haut.
 - Une seule sous-partie ouverte à la fois ; l'écran se cale sur celle qu'on ouvre, son titre reste collé sous la barre.
 - Ce qui touche à la sécurité de la personne n'est jamais dans un volet fermé : `toujoursOuverte: true`,
   en haut de sa partie (`#detresse` et `#crise`, dans `src/content/comment.ts`).
 - Lecture écran par écran (`src/lib/paging.ts`) : Entrée, →, Espace ou Page suivante descendent d'un écran,
   en s'arrêtant au début d'un bloc ; en bas de la vue, la partie suivante s'ouvre. ← remonte.
 - Mise en page réglée sur la largeur et la hauteur de l'écran : titres et marges en `vh`,
-  barre plus fine sur écran bas, une seule ligne de barre sur téléphone à l'horizontale.
+  sans taille d'écran écrite en dur. Un texte agrandi à 200 % passe sur 1 colonne et n'est jamais coupé.
+  Les cartes d'une même grille ont la même largeur : `minmax(0, 1fr)`.
   Le tableau du volet 2 tient dans la hauteur visible (barre des tâches et navigateur déduits).
 - Mouvement : 100, 150, 200 ou 300 ms, `transform` et `opacity` seulement, appui = `scale(0.96)`,
   coupé en mouvement réduit.

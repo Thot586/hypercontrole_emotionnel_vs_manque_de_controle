@@ -14,6 +14,7 @@ export function fr(s: string): string {
     .replace(/(\d) (?=[\p{L}+])/gu, '$1 ')
     .replace(/ \+ 1/g, ' + 1')
     .replace(/Big 3/g, 'Big 3')
+    .replace(/-t-(?=elle|il|on)/g, '\u2060-\u2060t\u2060-\u2060')
     .replace(/(Mme|M\.) /g, '$1 ');
 }
 

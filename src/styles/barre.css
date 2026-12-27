@@ -1,0 +1,347 @@
+/* ==========================================================================
+   Barre de navigation : 1 rangée de 56 px, la même sur toutes les vues.
+   La position fixe et la bande pétrole viennent du socle (barre.css, luxe.css).
+   Large : les 6 parties en toutes lettres. Étroite : la partie en cours, qui ouvre la liste.
+   ========================================================================== */
+
+.nav {
+  container: barre / inline-size;
+  view-transition-name: nav;
+}
+
+.nav__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: var(--w-wide);
+  min-height: 3.5rem;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* Les 6 parties, en 2 groupes séparés par un filet de laiton. */
+.parties {
+  display: none;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.parties__volet {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.parties__volet + .parties__volet {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid var(--lx-laiton-vif);
+}
+
+.parties__nom {
+  display: none;
+  margin-inline: 0.25rem;
+  color: var(--lx-laiton-clair);
+  font-family: var(--font-head);
+  font-weight: 650;
+}
+
+.parties ol {
+  display: flex;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:is(#lx, .luxe) .nav a.partie {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding-inline: 0.45rem 0.6rem;
+  border-block-end: 3px solid transparent;
+  border-radius: var(--lx-rayon-petit);
+  color: inherit;
+  font-family: var(--font-head);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  :is(#lx, .luxe) .nav a.partie:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--lx-laiton-vif);
+  }
+}
+
+:is(#lx, .luxe) .nav a.partie[aria-current='page'] {
+  border-block-end-color: var(--lx-laiton-clair);
+  background: color-mix(in srgb, var(--lx-encre-bande) 16%, transparent);
+}
+
+.partie[aria-current='page'] .step-num,
+.pick__btn .step-num {
+  background: var(--tone);
+  color: var(--surface);
+}
+
+/* La partie en cours, à ouvrir pour changer. */
+.pick {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+:is(#lx, .luxe) .lx-touche.pick__btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.45rem;
+  text-align: left;
+}
+
+.pick__label {
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.pick__count {
+  display: none;
+  margin-inline-start: auto;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.pick__btn > svg:last-child {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-inline-start: auto;
+  transition: transform var(--t-med) var(--ease);
+}
+
+.pick__btn[aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.pick__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline: 0;
+  min-width: min(20rem, 80vw);
+  max-height: calc(100vh - 5rem);
+  max-height: calc(100dvh - 5rem);
+  overflow: auto;
+  list-style: none;
+  padding: 0.4rem;
+  color: var(--ink);
+}
+
+.pick__menu li + li {
+  margin-top: 0.4rem;
+}
+
+.pick__menu .pick__sep {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
+}
+
+:is(#lx, .luxe) :is(.menu__opt, .pick__menu a).lx-onglet {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+}
+
+:is(#lx, .luxe) :is(.menu__opt[aria-checked='true'], .pick__menu a[aria-current='page']).lx-onglet {
+  transform: translateY(var(--lx-course-petite));
+  color: var(--feuille);
+  background: var(--lx-fond-email);
+  box-shadow: var(--lx-ombre-onglet-choisi);
+}
+
+.pick__menu svg {
+  flex: none;
+  width: 1.8rem;
+}
+
+.pick__volet {
+  display: block;
+  color: var(--ink-3);
+  line-height: 1.2;
+}
+
+[aria-current='page'] .pick__volet {
+  color: inherit;
+}
+
+/* « Écran suivant », puis « Partie suivante » en vert, au bout de la vue. */
+:is(#lx, .luxe) .lx-touche.stepper {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  font-size: var(--fs-etiquette);
+  white-space: nowrap;
+}
+
+.stepper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--ok-email), color-mix(in srgb, var(--ok-email) 80%, black));
+  opacity: 0;
+  transition: opacity var(--t-med) var(--ease);
+}
+
+.stepper--next::before {
+  opacity: 1;
+}
+
+:is(#lx, .luxe) .lx-touche.stepper--next {
+  color: var(--feuille);
+}
+
+.stepper.is-nudge svg {
+  animation: nudge var(--t-slow) var(--ease) 1;
+}
+
+@keyframes nudge {
+  40% {
+    transform: translateX(4px);
+  }
+}
+
+.stepper__label,
+.nav__glossaire-nom {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Le glossaire est aussi dans la liste : il quitte la barre quand elle est étroite, sauf sur l'accueil. */
+:is(#lx, .luxe) .nav:not(.nav--accueil) .nav__glossaire {
+  display: none;
+}
+
+/* Accueil étroit : le sommaire est dans la page. Le glossaire, en toutes lettres, prend la place de la liste. */
+.nav--accueil .pick {
+  display: none;
+}
+
+.nav--accueil .nav__glossaire-nom {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+
+:is(#lx, .luxe) .nav--accueil .lx-touche.nav__glossaire {
+  gap: 0.45rem;
+  width: auto;
+  padding-inline: 0.7rem;
+}
+
+:is(#lx, .luxe) .nav--accueil .nav__bar > .icon-btn:first-child {
+  margin-inline-end: auto;
+}
+
+/* Très étroit, ou texte très agrandi : tout se resserre, et le glossaire garde son seul dessin. */
+@container barre (max-width: 21rem) {
+  .nav__bar {
+    gap: 0.35rem;
+  }
+  :is(#lx, .luxe) .lx-touche.pick__btn {
+    gap: 0.3rem;
+    padding-inline: 0.3rem;
+  }
+}
+
+@container barre (max-width: 16rem) {
+  .nav__bar {
+    gap: 0.25rem;
+    padding-inline: 0.25rem;
+  }
+  :is(#lx, .luxe) .nav__bar .lx-touche:is(.icon-btn, .stepper, .nav__glossaire) {
+    width: 2.4rem;
+    min-width: 0;
+    padding: 0;
+  }
+  .nav--accueil .nav__glossaire-nom,
+  .pick__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container barre (min-width: 34rem) {
+  :is(#lx, .luxe) .nav:not(.nav--accueil) .nav__glossaire,
+  :is(#lx, .luxe) .nav__glossaire {
+    display: inline-flex;
+  }
+  .pick__count {
+    display: block;
+  }
+  .pick__count + svg:last-child {
+    margin-inline-start: 0.35rem;
+  }
+}
+
+/* Les 6 parties tiennent en toutes lettres. */
+@container barre (min-width: 77rem) {
+  .parties {
+    display: flex;
+  }
+  .pick {
+    display: none;
+  }
+  .nav--accueil .nav__glossaire-nom {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  :is(#lx, .luxe) .nav--accueil .lx-touche.nav__glossaire {
+    width: 2.75rem;
+    padding: 0;
+  }
+  :is(#lx, .luxe) .nav--accueil .nav__bar > .icon-btn:first-child {
+    margin-inline-end: 0;
+  }
+}
+
+@container barre (min-width: 90rem) {
+  .parties__nom {
+    display: block;
+  }
+}
+
+@media print {
+  .stepper {
+    display: none !important;
+  }
+}
