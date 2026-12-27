@@ -3,8 +3,6 @@ import { glossaire } from '../content/glossaire';
 import { sources } from '../content/sources';
 import { Lines, fr } from '../lib/text';
 import { Doodle } from './Doodle';
-import { Icon } from './Icon';
-import { RETOUR } from './Term';
 import { ViewTitle } from './ViewParts';
 
 const sorted = [...glossaire].sort((a, b) => a.term.localeCompare(b.term, 'fr', { sensitivity: 'base' }));
@@ -14,17 +12,8 @@ const plat = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').to
 
 const texteDe = (t: (typeof glossaire)[number]) => plat([t.term, t.full ?? '', ...t.definition].join(' ').replace(/\[\[|\]\]|\*\*/g, ' '));
 
-function fromTerm(): string | null {
-  try {
-    return sessionStorage.getItem(RETOUR);
-  } catch {
-    return null;
-  }
-}
-
 /** Glossaire et sources. Un mot surligné du texte ouvre son entrée, mise en évidence. */
 export function GlossaireView({ target }: { target: string | null }) {
-  const from = fromTerm();
   const [cherche, setCherche] = useState('');
   const mots = plat(cherche).split(/\s+/).filter(Boolean);
   const trouves = sorted.filter((t) => mots.every((m) => texteDe(t).includes(m)));
@@ -68,25 +57,6 @@ export function GlossaireView({ target }: { target: string | null }) {
               <dd className="gloss__def">
                 <Lines lines={t.definition} as="div" />
               </dd>
-              {hit && from === t.id && (
-                <dd className="gloss__back">
-                  <button
-                    type="button"
-                    className="lx-touche lx-touche--petite"
-                    onClick={() => {
-                      try {
-                        sessionStorage.removeItem(RETOUR);
-                      } catch {
-                        /* rien à effacer */
-                      }
-                      history.back();
-                    }}
-                  >
-                    <Icon name="back" />
-                    Revenir au texte
-                  </button>
-                </dd>
-              )}
             </div>
           );
         })}

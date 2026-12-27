@@ -34,16 +34,26 @@ export function useRouter(onEnter: (r: Route) => void) {
       const el = next.target ? document.getElementById(next.target) : null;
       if (kind === 'pop' && typeof y === 'number') window.scrollTo({ top: y, behavior: 'instant' });
       else if (el) el.scrollIntoView({ behavior: sameView && !reduced() ? 'smooth' : 'instant', block: 'start' });
-      else if (!sameView) window.scrollTo({ top: 0, behavior: 'instant' });
+      else if (kind !== 'load' || !sameView) window.scrollTo({ top: 0, behavior: 'instant' });
       // Le lecteur d'écran annonce le titre de la nouvelle vue.
       if (!sameView && kind !== 'load') {
         document.getElementById('view-title')?.focus({ preventScroll: true });
       }
     };
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    type Transition = { ready: Promise<void>; finished: Promise<void>; updateCallbackDone: Promise<void> };
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => Transition };
     if (!sameView && kind !== 'load' && doc.startViewTransition && !reduced()) {
       document.documentElement.dataset.dir = rank(next.view) >= rank(prev.view) ? 'next' : 'prev';
-      doc.startViewTransition(apply);
+      // Avec le défilement doux, Chrome fait glisser la page pendant la transition : la position reprise au retour
+      // serait perdue.
+      const racine = document.documentElement;
+      racine.style.scrollBehavior = 'auto';
+      const t = doc.startViewTransition(apply);
+      // Une transition interrompue n'est pas une erreur : la vue change quand même.
+      const ignorer = () => undefined;
+      t.ready.catch(ignorer);
+      t.updateCallbackDone.catch(ignorer);
+      t.finished.catch(ignorer).finally(() => (racine.style.scrollBehavior = ''));
     } else {
       apply();
     }

@@ -59,21 +59,6 @@
   stroke-width: 3.5;
 }
 
-/* Menu du thème */
-.menu {
-  position: relative;
-}
-
-.menu__pop {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  min-width: 13rem;
-  padding: 0.4rem;
-  list-style: none;
-  z-index: 60;
-}
-
 .menu__opt {
   display: flex;
   align-items: center;
@@ -2167,10 +2152,6 @@ html.game-max {
   margin: 0;
 }
 
-.gloss__back {
-  margin: 0.6rem 0 0;
-}
-
 .luxe .sources__title {
   font-size: var(--fs-h3);
   font-weight: 740;
@@ -2200,10 +2181,6 @@ html.game-max {
 .gloss__def {
   margin: 0.4rem 0 0;
   color: var(--ink-2);
-}
-
-.gloss__back {
-  margin-top: 0.6rem;
 }
 
 .sources {
@@ -2675,11 +2652,6 @@ html[data-dir='prev']::view-transition-new(page) {
 /* La barre basse fait juste la hauteur d'un onglet : l'onglet choisi y reste en place. */
 
 /* Le trait de couleur de la partie passe devant l'onglet. */
-
-/* Les menus qui s'ouvrent : une carte, une ligne par onglet. */
-.menu__pop li + li {
-  margin-top: 0.4rem;
-}
 
 /* « Écran suivant » */
 

@@ -8,12 +8,15 @@ import '../vendor/socle/luxe.css';
 import '../vendor/socle/luxe-nuit.css';
 import '../vendor/socle/ecran.css';
 import '../vendor/socle/barre.css';
+import '../vendor/socle/naviguer.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
 import './styles/barre.css';
 import './styles/accueil.css';
 import './styles/print.css';
+// « Retour » et « i » : une seule écoute pour toute la page.
+import '../vendor/socle/naviguer.js';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(

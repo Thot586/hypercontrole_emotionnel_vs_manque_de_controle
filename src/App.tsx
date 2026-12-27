@@ -59,7 +59,7 @@ export function App() {
       if (e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
       // Dans le lecteur vidéo, les touches pilotent la vidéo.
       if (e.target instanceof Element && e.target.closest('video, .vid')) return;
-      if (document.fullscreenElement || document.querySelector('.board.is-big, .game__frame.is-max, .menu__pop, .pick__menu')) return;
+      if (document.fullscreenElement || document.querySelector('.board.is-big, .game__frame.is-max, dialog[open]')) return;
       const t = e.target instanceof Element ? e.target : null;
       const onControl = !!t?.closest('a, button, summary, [role="button"], [role="menuitemradio"], [tabindex]:not([tabindex="-1"])');
       const fwd =

@@ -20,8 +20,9 @@ Un glossaire explique les mots surlignés. Les sources suivent le glossaire.
 ## Navigation
 
 - L'accueil donne le sommaire : chaque carte ouvre une partie, seule à l'écran.
-- La barre du haut reste visible. Sur ordinateur, elle nomme les 6 parties. Sur téléphone, elle nomme la partie
-  en cours : la toucher ouvre la liste.
+- La barre du haut reste visible. Elle porte l'accueil, puis le retour sur toute autre vue.
+  Sur ordinateur, elle nomme les 6 parties. Sur téléphone, elle nomme la partie en cours : la toucher ouvre le plan.
+- Le plan et le thème s'ouvrent dans une fenêtre, avec « i » et « Fermer ».
 - En haut de chaque partie, un lien mène à chaque sous-partie.
 - Le glossaire se cherche par mot, avec ou sans accent.
 - Entrée, → ou le bouton « Écran suivant » font défiler écran par écran.

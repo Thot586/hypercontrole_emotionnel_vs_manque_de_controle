@@ -131,16 +131,9 @@
 }
 
 .pick__menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  inset-inline: 0;
-  min-width: min(20rem, 80vw);
-  max-height: calc(100vh - 5rem);
-  max-height: calc(100dvh - 5rem);
-  overflow: auto;
   list-style: none;
-  padding: 0.4rem;
-  color: var(--ink);
+  margin: 0;
+  padding: 0;
 }
 
 .pick__menu li + li {
@@ -263,8 +256,16 @@
   padding-inline: 0.7rem;
 }
 
-:is(#lx, .luxe) .nav--accueil .nav__bar > .icon-btn:first-child {
+:is(#lx, .luxe) .nav--accueil .barre-accueil {
   margin-inline-end: auto;
+}
+
+/* Sur l'accueil, la maison est enfoncée, en émail, comme le glossaire sur sa page. */
+:is(#lx, .luxe) .nav .lx-touche.barre-accueil[aria-current='page'] {
+  transform: translateY(var(--lx-course-petite));
+  color: var(--feuille);
+  background: var(--lx-fond-email);
+  box-shadow: var(--lx-ombre-touche-choisie);
 }
 
 /* Très étroit, ou texte très agrandi : tout se resserre, et le glossaire garde son seul dessin. */
@@ -312,7 +313,7 @@
 }
 
 /* Les 6 parties tiennent en toutes lettres. */
-@container barre (min-width: 77rem) {
+@container barre (min-width: 82rem) {
   .parties {
     display: flex;
   }
@@ -329,14 +330,148 @@
     width: 2.75rem;
     padding: 0;
   }
-  :is(#lx, .luxe) .nav--accueil .nav__bar > .icon-btn:first-child {
+  :is(#lx, .luxe) .nav--accueil .barre-accueil {
     margin-inline-end: 0;
   }
 }
 
-@container barre (min-width: 90rem) {
+/* Les 6 parties ne laissent pas la place des mots « Accueil » et « Retour » : la maison et la flèche restent seules. */
+@container barre (min-width: 82rem) and (max-width: 92.99rem) {
+  .nav :is(.barre-accueil, .barre-retour) > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :is(#lx, .luxe) .nav .lx-touche:is(.barre-accueil, .barre-retour) {
+    padding: 0;
+  }
+}
+
+@container barre (min-width: 108rem) {
   .parties__nom {
     display: block;
+  }
+}
+
+/* La fenêtre du plan et celle du thème (Fenetre.tsx) : une carte sous la barre. */
+.fenetre {
+  --fenetre-haut: calc(var(--barre-haut) + 4px);
+  --fenetre-fond: var(--surface);
+  box-sizing: border-box;
+  width: min(24rem, calc(100% - 1rem));
+  max-width: none;
+  max-height: calc(100vh - var(--fenetre-haut) - 0.5rem);
+  max-height: calc(100dvh - var(--fenetre-haut) - 0.5rem);
+  margin: var(--fenetre-haut) auto auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+}
+
+/* Un fond uni, le même sous la tête qui reste en haut, en clair comme en sombre. */
+:is(#lx, .luxe) .fenetre.lx-carte {
+  background: var(--fenetre-fond);
+}
+
+.fenetre::backdrop {
+  background: var(--voile-fenetre);
+}
+
+/* Le thème s'ouvre sous sa touche, au bout de la barre. */
+.fenetre--theme {
+  width: min(20rem, calc(100% - 1rem));
+  margin-inline-end: max(0.5rem, calc((100% - var(--w-wide)) / 2 + var(--gutter)));
+}
+
+.fenetre__in {
+  padding: 0 0.6rem 0.6rem;
+}
+
+.fenetre-tete {
+  padding-block: 0.6rem;
+}
+
+.fenetre-tete h2 {
+  padding-inline-start: 0.4rem;
+  font-size: var(--fs-body);
+}
+
+.fenetre-dit {
+  margin-top: 0;
+}
+
+.menu__liste {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Les couleurs, au bas du plan : seulement quand la barre n'a pas la place de leur touche. */
+.pick__theme {
+  display: none;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.pick__dit-theme {
+  display: none;
+}
+
+/* 3 touches de même largeur : le dessin au-dessus du mot. */
+.pick__theme .menu__liste {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:is(#lx, .luxe) .pick__theme li > * {
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.125rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding-inline: 0.125rem;
+  text-align: center;
+}
+
+/* Au téléphone étroit, la touche du thème quitte la barre (sauf sur l'accueil, qui n'a pas de plan à ouvrir). */
+@media (max-width: 29.99rem) {
+  .nav:not(.nav--accueil) .menu {
+    display: none;
+  }
+  .pick__theme {
+    display: block;
+  }
+  .pick__dit-theme {
+    display: inline;
+  }
+}
+
+/* 320 à 343 px : sans son chevron, le nom de la partie tient sur 2 lignes. */
+@media (max-width: 21.49rem) {
+  .pick__theme .menu__liste {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(#lx, .luxe) .pick__theme li > * {
+    flex-direction: row;
+    min-height: var(--hauteur-touche);
+  }
+  .pick__btn > svg:last-child {
+    display: none;
+  }
+}
+
+/* Fenêtre très basse, comme un téléphone couché : la carte prend toute la hauteur. */
+@media (max-height: 30rem) {
+  .fenetre {
+    --fenetre-haut: 0.5rem;
   }
 }
 

@@ -35,8 +35,11 @@ Ce fichier garde ce qui est propre à ce site.
   L'accueil : la question, les 2 profils, les 6 parties. Le script du socle (`vendor/socle/ecran.js`) essaie
   4 présentations et garde la première qui tient (`data-serre`, de 0 à 3, dans `src/styles/accueil.css`).
   Une partie : son titre, puis « Dans cette partie » (`src/components/PlanDePartie.tsx`), un lien par sous-partie.
-- Barre fixe du socle (`barre-fixe`), opaque, sur 1 rangée de 56 px : accueil, parties, « Écran suivant », glossaire,
-  thème. Large, elle nomme les 6 parties. Étroite, elle nomme la partie en cours, qui ouvre la liste.
+- Barre fixe du socle (`barre-fixe`), opaque, sur 1 rangée de 56 px : maison, retour, parties, « Écran suivant »,
+  glossaire, thème. Large, elle nomme les 6 parties. Étroite, elle nomme la partie en cours, qui ouvre la liste ;
+  sous 480 px, le thème est au bas de cette liste. La maison et le retour restent à toutes les tailles
+  (règle du propriétaire, 27 décembre 2026) ; le retour manque seulement sur l'accueil.
+- Une fenêtre (`src/components/Fenetre.tsx`) a une tête qui reste : titre, « i » (1 ou 2 phrases), « Fermer ».
   Pas de fil d'Ariane : il répéterait la barre. Ce qui se colle dessous prend `var(--barre-haut)`.
 - Le glossaire a sa recherche et un lien vers les sources, en haut.
 - Une seule sous-partie ouverte à la fois ; l'écran se cale sur celle qu'on ouvre, son titre reste collé sous la barre.
