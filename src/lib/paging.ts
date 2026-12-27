@@ -16,9 +16,11 @@ const MIN_STEP = 48; // un saut plus petit ne vaut pas la peine
 
 let pending: { target: number; at: number } | null = null;
 
+/** Le bas de la barre fixe. Dans une fenêtre très basse, la barre défile avec la page : 0. */
+export const basDeLaBarre = () => Math.max(0, document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 0);
+
 function area() {
-  const nav = document.querySelector<HTMLElement>('.nav');
-  const top = nav?.getBoundingClientRect().bottom ?? 0;
+  const top = basDeLaBarre();
   return { top, h: window.innerHeight - top };
 }
 
@@ -33,7 +35,11 @@ function from(): number {
   return window.scrollY;
 }
 
-export const atBottom = () => from() >= maxScroll() - 4;
+/** La vue est lue jusqu'au bout. Sous elle, il ne reste que le pied de page. */
+export const atBottom = () => {
+  const fin = root().getBoundingClientRect().bottom + window.scrollY;
+  return from() + window.innerHeight >= Math.min(fin, document.documentElement.scrollHeight) - 4;
+};
 export const atTop = () => from() <= 4;
 
 const smooth = (): ScrollBehavior =>

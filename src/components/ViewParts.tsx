@@ -1,34 +1,8 @@
 import type { ReactNode } from 'react';
 import { fr } from '../lib/text';
-import { VOLETS, neighbours, viewById, type ViewId } from '../routes';
+import { neighbours, type ViewId } from '../routes';
 import { Vignette } from './Images';
 import { Icon } from './Icon';
-
-/** Fil d'Ariane : Accueil, volet, partie. */
-export function Crumbs({ view }: { view: ViewId }) {
-  const v = viewById[view];
-  const volet = v.volet === 1 || v.volet === 2 ? VOLETS[v.volet] : null;
-  return (
-    <nav className="crumbs" aria-label="Vous êtes ici">
-      <ol>
-        <li>
-          <a href="#accueil">
-            <Icon name="home" />
-            Accueil
-          </a>
-        </li>
-        {volet && (
-          <li>
-            <span>{fr(volet.title)}</span>
-          </li>
-        )}
-        <li aria-current="page">
-          <span>{volet && v.num ? fr(`Partie ${v.num} sur 3`) : fr(v.short)}</span>
-        </li>
-      </ol>
-    </nav>
-  );
-}
 
 /** Titre d'une vue : reçoit le focus au changement de vue, pour les lecteurs d'écran. */
 export function ViewTitle({ children, className }: { children: ReactNode; className?: string }) {

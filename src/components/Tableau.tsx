@@ -222,11 +222,11 @@ export function Tableau() {
           <Icon name={big ? 'collapse' : 'expand'} />
           <span className="board__lbl">{big ? 'Réduire' : 'Afficher en grand'}</span>
         </button>
-        <button type="button" className="lx-touche lx-touche--petite" onClick={print}>
+        <button type="button" className="lx-touche lx-touche--petite" title="Imprimer le tableau" onClick={print}>
           <Icon name="print" />
           <span className="board__lbl">Imprimer le tableau</span>
         </button>
-        <button type="button" className="lx-touche lx-touche--petite touche--danger" onClick={() => setConfirm(true)} disabled={count === 0}>
+        <button type="button" className="lx-touche lx-touche--petite touche--danger" title="Effacer le tableau" onClick={() => setConfirm(true)} disabled={count === 0}>
           <Icon name="trash" />
           <span className="board__lbl">Effacer le tableau</span>
         </button>

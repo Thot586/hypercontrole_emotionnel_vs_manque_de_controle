@@ -84,8 +84,6 @@
   --gutter: clamp(1rem, 0.4rem + 2.6vw, 3.5rem);
   /* Rythme vertical : suit la hauteur de l'écran. */
   --space-v: clamp(1rem, 3.2vh, 2.5rem);
-  --nav-h: 4rem;
-  --sub-h: 3rem;
   --r-s: var(--lx-rayon);
   --r-m: var(--lx-rayon-carte);
   --r-l: var(--lx-rayon-grande);
@@ -99,22 +97,6 @@
   --t-slow: 300ms;
 
   --grain-opacity: 1;
-}
-
-/* Écrans bas (portable, tablette à l'horizontale) : barre plus fine. */
-@media (max-height: 800px) and (min-width: 861px) {
-  :root {
-    --nav-h: 3.5rem;
-    --sub-h: calc(2.75rem + 1px);
-  }
-}
-
-/* Téléphone à l'horizontale : une seule ligne de barre. */
-@media (max-height: 520px) {
-  :root {
-    --nav-h: 3.25rem;
-    --sub-h: 0px;
-  }
 }
 
 /* Thème sombre, à l'écran seulement, comme dans le socle : l'impression reste claire. */

@@ -1,8 +1,12 @@
+import { useLayoutEffect } from 'react';
+import { regleLEcran } from '../../vendor/socle/ecran.js';
+import { tailles } from '../content/images';
 import { fr, rich } from '../lib/text';
-import { VIEWS, VOLETS, viewById } from '../routes';
+import { VIEWS, VOLETS } from '../routes';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
 import { Scene, Vignette } from './Images';
+import { StepNum } from './NavBar';
 import { ViewTitle } from './ViewParts';
 
 /** La même salle d'attente : 2 réactions, puis le contrôle souple. */
@@ -21,98 +25,101 @@ const ATTENTE = {
   },
 };
 
+type Repere = { scene: (typeof ATTENTE)[keyof typeof ATTENTE]; ton: 'oc' | 'ok' | 'uc'; nom: string; quoi: string };
+
+function Stop({ scene, ton, nom, quoi }: Repere) {
+  const [w, h] = tailles[scene.src] ?? [3, 4];
+  return (
+    <div className={`stop stop--${ton}`}>
+      <div className="stop__image ec-image" style={{ '--ratio': w / h } as React.CSSProperties}>
+        <Scene scene={scene} className="stop__scene" eager />
+      </div>
+      <div>
+        <div className="stop__name">{fr(nom)}</div>
+        <div className="stop__what">{fr(quoi)}</div>
+      </div>
+    </div>
+  );
+}
+
+function Way({ ton, children }: { ton: 'oc' | 'uc'; children: string }) {
+  return (
+    <div className={`way way--${ton}${ton === 'uc' ? ' way--rev' : ''}`}>
+      <Doodle id="ill-arrow" />
+      <Icon name="next" />
+      <span>{children}</span>
+    </div>
+  );
+}
+
 function Gauge() {
   return (
     <figure className="gauge lx-carte lx-carte--grande" aria-labelledby="gauge-title">
-      <figcaption className="gauge__title" id="gauge-title">
-        {fr('Où se situe la personne ?')}
-      </figcaption>
-      <p className="gauge__cas">{fr('Le soignant est en retard. 2 personnes attendent.')}</p>
-      <div className="gauge__track">
-        <div className="stop stop--oc">
-          <Scene scene={ATTENTE.mmeR} className="stop__scene" eager />
-          <div>
-            <div className="stop__name">Surcontrôle</div>
-            <div className="stop__what">Elle retient tout.</div>
-          </div>
-        </div>
-        <div className="way way--oc">
-          <Doodle id="ill-arrow" />
-          <span>Assouplir</span>
-        </div>
-        <div className="stop stop--ok">
-          <Scene scene={ATTENTE.souple} className="stop__scene stop__scene--large" eager />
-          <div>
-            <div className="stop__name">Contrôle souple</div>
-            <div className="stop__what">{fr('Le but, pour les 2.')}</div>
-          </div>
-        </div>
-        <div className="way way--uc way--rev">
-          <Doodle id="ill-arrow" />
-          <span>Apaiser et structurer</span>
-        </div>
-        <div className="stop stop--uc">
-          <Scene scene={ATTENTE.mK} className="stop__scene" eager />
-          <div>
-            <div className="stop__name">Manque de contrôle</div>
-            <div className="stop__what">Ses émotions débordent.</div>
-          </div>
-        </div>
+      <div className="gauge__tete">
+        <figcaption className="gauge__title" id="gauge-title">
+          {fr('Où se situe la personne ?')}
+        </figcaption>
+        <p className="gauge__cas ec-facultatif">{fr('Le soignant est en retard. 2 personnes attendent.')}</p>
       </div>
-      <p className="gauge__end">{fr('Les 2 profils visent le même but, par des chemins opposés.')}</p>
+      {/* Les flèches ont leur colonne, plus étroite que celles des personnes. */}
+      <div className="gauge__track" data-colonnes-inegales>
+        <Stop scene={ATTENTE.mmeR} ton="oc" nom={`Sur\u00adcontrôle`} quoi="Elle retient tout." />
+        <Way ton="oc">Assouplir</Way>
+        <Stop scene={ATTENTE.souple} ton="ok" nom="Contrôle souple" quoi="Le but, pour les 2." />
+        <Way ton="uc">Apaiser et structurer</Way>
+        <Stop scene={ATTENTE.mK} ton="uc" nom="Manque de contrôle" quoi="Ses émotions débordent." />
+      </div>
+      <p className="gauge__end ec-facultatif">{fr('Les 2 profils visent le même but, par des chemins opposés.')}</p>
     </figure>
   );
 }
 
 /**
- * Accueil : le titre, le curseur du contrôle émotionnel, puis le sommaire.
+ * Accueil : le titre, les 2 profils, puis les 6 parties. Le tout tient sur le premier écran.
  * Chaque carte du sommaire ouvre une partie, seule à l'écran.
  */
 export function Accueil({ visited }: { visited: Set<string> }) {
+  // ecran.js mesure la page et choisit sa présentation. Il suit ensuite la fenêtre et les polices.
+  useLayoutEffect(() => regleLEcran(), []);
+
   return (
-    <div className="view home">
+    <div className="view home ec-premier" data-serre="0">
       <header className="home__head">
         <ViewTitle className="home__title">{rich('[[dysregulation|Dysrégulation émotionnelle]]')}</ViewTitle>
-        <p className="home__sub">{fr('Distinguer le surcontrôle émotionnel du manque de contrôle émotionnel.')}</p>
+        <p className="home__sub ec-facultatif">{fr('Distinguer le surcontrôle émotionnel du manque de contrôle émotionnel.')}</p>
       </header>
 
       <Gauge />
 
-      <section className="toc" aria-labelledby="toc-title">
-        <h2 className="toc__title" id="toc-title">
+      <section aria-labelledby="toc-title">
+        <h2 className="visually-hidden" id="toc-title">
           Sommaire
         </h2>
-        <div className="toc__volets">
+        <div className="toc">
           {([1, 2] as const).map((n) => (
             <section className="toc__volet" key={n} aria-labelledby={`toc-v${n}`}>
-              <header className="toc__vhead">
+              <h3 className="toc__vtitle" id={`toc-v${n}`}>
                 <span className="toc__vnum lx-medaillon" aria-hidden="true">
                   {n}
                 </span>
-                <div>
-                  <h3 className="toc__vtitle" id={`toc-v${n}`}>
-                    {fr(VOLETS[n].title)}
-                  </h3>
-                </div>
-              </header>
+                <span className="toc__vlong">{fr(VOLETS[n].title)}</span>
+                <span className="toc__vcourt">{VOLETS[n].label}</span>
+              </h3>
               <ol className="toc__list">
                 {VIEWS.filter((v) => v.volet === n).map((v) => (
                   <li key={v.id}>
-                    <a className="toc-card lx-carte lx-carte--touche" href={`#${v.id}`} style={{ '--tone': v.tone } as React.CSSProperties}>
+                    <a className="toc-card lx-carte lx-carte--touche" href={`#${v.id}`}>
                       <span className="toc-card__art lx-niche lx-niche--petite" aria-hidden="true">
                         <Vignette art={v.art} scene={v.scene} eager />
                       </span>
-                      <span className="toc-card__body">
-                        <span className="toc-card__kicker">
-                          Partie {v.num}
-                          {visited.has(v.id) && (
-                            <span className="toc-card__seen">
-                              <Icon name="check" />
-                              déjà vue
-                            </span>
-                          )}
+                      <span>
+                        <span className="toc-card__title">
+                          <StepNum v={v} done={visited.has(v.id)} />
+                          <span>
+                            {fr(v.short)}
+                            {visited.has(v.id) && <span className="visually-hidden"> (déjà vue)</span>}
+                          </span>
                         </span>
-                        <span className="toc-card__title">{fr(v.title)}</span>
                         <span className="toc-card__contents">
                           {v.contents.map((c, i) => (
                             <span key={i} className="line">
@@ -121,9 +128,6 @@ export function Accueil({ visited }: { visited: Set<string> }) {
                           ))}
                         </span>
                       </span>
-                      <span className="toc-card__go" aria-hidden="true">
-                        <Icon name="right" />
-                      </span>
                     </a>
                   </li>
                 ))}
@@ -131,17 +135,6 @@ export function Accueil({ visited }: { visited: Set<string> }) {
             </section>
           ))}
         </div>
-
-        <a className="toc-gloss lx-carte lx-carte--touche" href="#glossaire">
-          <Doodle id="ico-book" />
-          <span>
-            <span className="toc-card__title">{fr(viewById.glossaire.title)}</span>
-            <span className="toc-gloss__lead">{fr('Définitions des mots difficiles. Références citées.')}</span>
-          </span>
-          <span className="toc-card__go" aria-hidden="true">
-            <Icon name="right" />
-          </span>
-        </a>
       </section>
     </div>
   );

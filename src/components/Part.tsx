@@ -1,11 +1,13 @@
 import type { Part as PartT, Section } from '../content/types';
+import { basDeLaBarre } from '../lib/paging';
 import { Lines, fr } from '../lib/text';
 import type { ViewId } from '../routes';
 import { Blocks } from './Blocks';
 import { Doodle } from './Doodle';
 import { Icon } from './Icon';
 import { Vignette } from './Images';
-import { Crumbs, Pager, ViewTitle } from './ViewParts';
+import { PlanDePartie } from './PlanDePartie';
+import { Pager, ViewTitle } from './ViewParts';
 
 export type OpenMap = Record<string, boolean>;
 
@@ -17,7 +19,7 @@ function reveal(id: string, onlyIfAbove = false) {
     requestAnimationFrame(() => {
       const el = document.getElementById(id);
       if (!el) return;
-      const nav = document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 0;
+      const nav = basDeLaBarre();
       const top = el.getBoundingClientRect().top;
       if (onlyIfAbove && top >= nav) return;
       window.scrollTo({ top: top + window.scrollY - nav - 12, behavior: reduced() ? 'instant' : 'smooth' });
@@ -91,18 +93,15 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
   const allOpen = volets.every((s) => open[s.id]);
   return (
     <article className={`view part part--${part.tone}`} aria-labelledby="view-title">
-      <Crumbs view={part.id as ViewId} />
       <header className="part__head">
         <span className="part__num" aria-hidden="true">
           {part.num}
         </span>
-        <div>
-          <span className="part__label">Partie {part.num}</span>
-          <ViewTitle className="part__title">{fr(part.title)}</ViewTitle>
-          <Lines lines={part.lead} className="part__lead" />
-        </div>
+        <ViewTitle className="part__title">{fr(part.title)}</ViewTitle>
+        <Lines lines={part.lead} className="part__lead" />
         <Vignette art={part.art} scene={part.scene} className="part__art" />
       </header>
+      <PlanDePartie view={part.id as ViewId} />
 
       <div className="part__body">
         {fixes.map((s) => (

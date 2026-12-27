@@ -80,9 +80,9 @@ export const VIEWS: View[] = [
     tone: 'var(--ink)',
     art: 'ico-bulb',
     contents: [
-      { id: 'conclusion', title: 'La charge cognitive' },
-      { id: 'conclusion', title: 'Le jeu et le soin' },
-      { id: 'conclusion', title: 'Disease, illness, sickness' },
+      { id: 'charge', title: 'La charge cognitive' },
+      { id: 'jeu-et-soin', title: 'Le jeu et le soin' },
+      { id: '3-regards', title: 'Disease, illness, sickness' },
     ],
   },
   { id: 'glossaire', volet: 3, title: 'Glossaire et sources', short: 'Glossaire', tone: 'var(--warn)', art: 'ico-book', contents: [] },
@@ -102,9 +102,7 @@ const ALIAS: Record<string, ViewId> = {
   'glossaire-liste': 'glossaire',
 };
 
-const sectionToView: Record<string, ViewId> = Object.fromEntries(
-  parties.flatMap((p) => p.sections.map((s) => [s.id, p.id as ViewId])),
-);
+const sectionToView: Record<string, ViewId> = Object.fromEntries(VIEWS.flatMap((v) => v.contents.map((c) => [c.id, v.id])));
 
 export type Route = { view: ViewId; target: string | null };
 

@@ -1,0 +1,478 @@
+/* ==========================================================================
+   Accueil : la question, les 2 profils et les 6 parties, sur le premier écran.
+   ecran.js essaie 4 présentations et garde la première qui tient : data-serre, de 0 à 3.
+   0 : tout. 1 : sans le détail des parties. 2 : sans les phrases d'appui. 3 : sans image.
+   ========================================================================== */
+
+.home.ec-premier {
+  --home-ecart: clamp(0.75rem, 1.8vh, 1.25rem);
+  --scene-min: 9rem;
+  gap: var(--home-ecart);
+  padding-block: 0.6rem 1rem;
+  container: accueil / inline-size;
+}
+
+.home[data-serre='1'] {
+  --scene-min: 6rem;
+}
+
+.home:is([data-serre='2'], [data-serre='3']) {
+  --home-ecart: 0.65rem;
+  --scene-min: 4.5rem;
+  padding-block: 0.35rem 0.75rem;
+}
+
+.home[data-serre='3'] {
+  --scene-min: 0rem;
+}
+
+.luxe .home[data-serre='3'] .home__title {
+  font-size: clamp(1.3rem, 7cqi, 1.6rem);
+}
+
+.home:not([data-serre='0']) .toc-card__contents,
+.home[data-serre='3'] .stop__image,
+.home[data-serre='3'] .way {
+  display: none;
+}
+
+.home__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+}
+
+/* Le titre tient sur 1 ligne : il suit la largeur de la page, sans passer sous 21 px. */
+.luxe .home__title {
+  font-size: clamp(1.3rem, 7cqi, 2.6rem);
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.home__sub {
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+
+/* Les 2 profils, et le but au milieu. */
+/* La hauteur libre va d'abord aux images, puis aux cartes quand les images sont à leur plus grande taille. */
+.gauge {
+  position: relative;
+  flex: 1000 0 auto;
+  display: flex;
+  flex-direction: column;
+  max-height: 34rem;
+  margin: 0;
+  padding: clamp(0.5rem, 1.4vh, 1.25rem) clamp(0.5rem, 2cqi, 2rem);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.home > section {
+  flex: 1 0 auto;
+  display: grid;
+}
+
+/* Le continuum : du bleu (surcontrôle) à la braise (manque de contrôle). */
+.gauge::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 62%;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--oc-tint), color-mix(in srgb, var(--ok-tint) 90%, transparent) 50%, var(--uc-tint));
+}
+
+.gauge__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+
+.gauge__title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.gauge__cas {
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+
+/* 3 colonnes égales pour les personnes, et la place des flèches. */
+.gauge__track {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.45fr) minmax(0, 1fr) minmax(0, 0.45fr) minmax(0, 1fr);
+  grid-template-rows: minmax(var(--scene-min), 1fr) auto;
+  gap: 0.4rem 0.25rem;
+  margin-top: 0.4rem;
+}
+
+.stop {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  text-align: center;
+}
+
+/* L'image prend la hauteur que les textes laissent, et garde ses proportions : --ratio vient de sa taille. */
+.stop__image {
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  min-height: var(--scene-min);
+}
+
+.stop__image > .stop__scene {
+  position: static;
+  width: min(100cqi, 100cqb * var(--ratio));
+  height: auto;
+  border-radius: var(--r-s);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+.stop__name {
+  font-family: var(--font-head);
+  font-weight: 750;
+  font-size: 1.1875rem;
+  line-height: 1.15;
+}
+
+.stop--oc .stop__name {
+  color: var(--oc-ink);
+}
+
+.stop--uc .stop__name {
+  color: var(--uc-ink);
+}
+
+.stop--ok .stop__name {
+  color: var(--ok);
+}
+
+.stop__what {
+  color: var(--ink-2);
+  line-height: 1.25;
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 0.35rem;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.way .doodle {
+  width: 100%;
+  max-width: 9rem;
+}
+
+.way > svg {
+  display: none;
+}
+
+.way--rev > :is(.doodle, svg) {
+  transform: scaleX(-1);
+}
+
+.way--oc {
+  color: var(--oc-ink);
+}
+
+.way--uc {
+  color: var(--uc-ink);
+}
+
+.gauge__end {
+  margin-top: 0.4rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Sommaire : 2 volets de même largeur, 3 parties chacun. */
+.toc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2cqi, 2rem);
+}
+
+.toc__volet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  container: volet / inline-size;
+}
+
+.luxe .toc__vtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+:is(#lx, .luxe) .toc__vnum.lx-medaillon {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.1875rem;
+}
+
+.toc__vlong {
+  display: none;
+}
+
+.toc__list > li {
+  container: carte / inline-size;
+}
+
+.toc__list {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: clamp(0.5rem, 1.2vh, 0.9rem) 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toc-card:visited {
+  color: var(--ink);
+}
+
+:is(#lx, .luxe) .toc-card__art.lx-niche {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.toc-card__art .doodle {
+  width: 2.5rem;
+}
+
+.toc-card__art .portrait {
+  width: 3rem;
+}
+
+.toc-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-head);
+  font-weight: 740;
+  font-size: 1.1875rem;
+  line-height: 1.12;
+}
+
+.toc-card__contents {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--ink-3);
+  line-height: 1.3;
+}
+
+.toc-card__contents .line {
+  display: block;
+}
+
+.toc-card__contents .line + .line {
+  margin-top: 0.15rem;
+}
+
+/* Une carte assez large montre aussi son dessin. */
+@container carte (min-width: 16rem) {
+  :is(#lx, .luxe) .toc-card__art.lx-niche {
+    display: grid;
+  }
+}
+
+:is(#lx, .luxe) .home:is([data-serre='2'], [data-serre='3']) .toc-card {
+  padding-inline: 0.4rem 0.2rem;
+}
+
+.home:is([data-serre='2'], [data-serre='3']) .toc-card__title {
+  gap: 0.35rem;
+  letter-spacing: -0.015em;
+}
+
+.home:is([data-serre='2'], [data-serre='3']) .toc-card .step-num {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* Volet large : ses 3 parties côte à côte. */
+@container volet (min-width: 34rem) {
+  .toc__vlong {
+    display: inline;
+  }
+  .toc__vcourt {
+    display: none;
+  }
+  .toc__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .toc-card {
+    align-items: flex-start;
+  }
+  .home:not([data-serre='0']) .toc-card {
+    align-items: center;
+  }
+  .home[data-serre='0'] .toc-card {
+    flex-direction: column;
+    padding: 0.75rem;
+  }
+  :is(#lx, .luxe) .home[data-serre='0'] .toc-card__art.lx-niche {
+    display: grid;
+  }
+}
+
+/* Fenêtre étroite : 3 colonnes égales. Une petite flèche tient entre 2 images ; ses mots se lisent dans les parties. */
+@container accueil (max-width: 52rem) {
+  .gauge__track {
+    position: relative;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stop__image > .stop__scene {
+    width: min(80cqi, 100cqb * var(--ratio));
+  }
+  .way {
+    position: absolute;
+    grid-row: 1 / 2;
+    align-self: end;
+    justify-self: end;
+    bottom: 1rem;
+    color: var(--ink);
+  }
+  .way--oc {
+    grid-column: 1 / 2;
+    right: -0.9rem;
+  }
+  .way--uc {
+    grid-column: 2 / 3;
+    right: -0.9rem;
+  }
+  .way > .doodle {
+    display: none;
+  }
+  .way > svg {
+    display: block;
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  .way > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Texte très agrandi : tout passe sur 1 colonne, dans l'ordre de lecture. */
+@container accueil (max-width: 15rem) {
+  .gauge__track,
+  .toc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gauge__track {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .gauge {
+    max-height: none;
+  }
+  .stop {
+    display: block;
+    width: 100%;
+  }
+  .stop__image {
+    height: 9rem;
+  }
+  .stop__image > .stop__scene {
+    margin-inline: auto;
+  }
+  .way {
+    display: none;
+  }
+}
+
+/* Les images y sont limitées par la largeur : le reste de la hauteur va aux cartes. La place des textes est comptée
+   large, et rien n'est limité dans une page très étroite ou très agrandie : aucun texte n'est coupé. */
+@container accueil (min-width: 20rem) and (max-width: 52rem) {
+  .gauge {
+    max-height: calc(36cqi + 21rem);
+  }
+}
+
+@container accueil (min-width: 24rem) and (max-width: 52rem) {
+  .gauge {
+    max-height: calc(36cqi + 17rem);
+  }
+}
+
+@container accueil (min-width: 34rem) and (max-width: 52rem) {
+  .gauge {
+    max-height: calc(36cqi + 13rem);
+  }
+}
+
+@container accueil (min-width: 44rem) and (max-width: 52rem) {
+  .gauge {
+    max-height: calc(36cqi + 10rem);
+  }
+}
+
+/* Fenêtre large et très basse, comme un téléphone couché : chaque volet sur 1 rangée. */
+@container accueil (min-width: 36rem) {
+  .home[data-serre='3'] .toc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home[data-serre='3'] .toc__volet {
+    flex-direction: row;
+    align-items: center;
+  }
+  .home[data-serre='3'] .toc__vtitle {
+    flex: 0 0 9rem;
+  }
+  .home[data-serre='3'] .toc__vlong {
+    display: none;
+  }
+  .home[data-serre='3'] .toc__vcourt {
+    display: inline;
+  }
+}
+
+@media print {
+  .home.ec-premier {
+    --scene-min: 9rem;
+  }
+}
