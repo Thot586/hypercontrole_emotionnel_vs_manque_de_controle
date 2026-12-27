@@ -42,7 +42,8 @@ Ce fichier garde ce qui est propre à ce site.
 - Une fenêtre (`src/components/Fenetre.tsx`) a une tête qui reste : titre, « i » (1 ou 2 phrases), « Fermer ».
   Pas de fil d'Ariane : il répéterait la barre. Ce qui se colle dessous prend `var(--barre-haut)`.
 - Le glossaire a sa recherche et un lien vers les sources, en haut.
-- Une seule sous-partie ouverte à la fois ; l'écran se cale sur celle qu'on ouvre, son titre reste collé sous la barre.
+- Les volets restent ouverts jusqu’à leur fermeture. Le plan mène au titre choisi. Le titre reste dans son volet
+  pendant la lecture sur un écran large et haut, hors navigation au clavier dans le volet.
 - Ce qui touche à la sécurité de la personne n'est jamais dans un volet fermé : `toujoursOuverte: true`,
   en haut de sa partie (`#detresse` et `#crise`, dans `src/content/comment.ts`).
 - Lecture écran par écran (`src/lib/paging.ts`) : Entrée, →, Espace ou Page suivante descendent d'un écran,
