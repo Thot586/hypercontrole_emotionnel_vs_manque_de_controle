@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { suisLaBarre } from '../../vendor/socle/barre.js';
 import { useTheme, type Theme } from '../hooks/useTheme';
 import { fr } from '../lib/text';
-import { VIEWS, VOLETS, viewById, type Route, type View } from '../routes';
+import { VIEWS, VOLETS, parente, viewById, type Route, type View } from '../routes';
+import { Fenetre } from './Fenetre';
 import { Icon, type IconName } from './Icon';
 import { PageStepper } from './PageStepper';
 
@@ -12,26 +13,7 @@ const THEMES: { id: Theme; label: string; icon: IconName }[] = [
   { id: 'sombre', label: 'Sombre', icon: 'moon' },
 ];
 
-function useOutside(ref: React.RefObject<HTMLElement | null>, open: boolean, close: () => void) {
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) close();
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        close();
-        ref.current?.querySelector<HTMLElement>('[aria-expanded]')?.focus();
-      }
-    };
-    document.addEventListener('pointerdown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [ref, open, close]);
-}
+const ThemeContext = createContext<ReturnType<typeof useTheme>>({ theme: 'auto', setTheme: () => {} });
 
 /** Flèches haut et bas dans un menu ouvert. */
 function menuKeys(e: React.KeyboardEvent<HTMLElement>) {
@@ -43,51 +25,63 @@ function menuKeys(e: React.KeyboardEvent<HTMLElement>) {
   e.preventDefault();
 }
 
-function ThemeMenu() {
-  const { theme, setTheme } = useTheme();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useOutside(ref, open, () => setOpen(false));
-  const current = THEMES.find((t) => t.id === theme) ?? THEMES[0];
-  const changed = useRef(false);
+/** Les 3 choix de thème : dans leur fenêtre, et dans le plan quand la barre est trop étroite. */
+function ThemeChoix({ choisi }: { choisi?: () => void }) {
+  const { theme, setTheme } = useContext(ThemeContext);
   return (
-    <div className="menu" ref={ref}>
+    <ul className="menu__liste" role="menu" aria-label="Thème" onKeyDown={menuKeys}>
+      {THEMES.map((t) => (
+        <li key={t.id} role="none">
+          <button
+            type="button"
+            role="menuitemradio"
+            aria-checked={theme === t.id}
+            className="menu__opt lx-onglet"
+            onClick={() => {
+              setTheme(t.id);
+              choisi?.();
+            }}
+          >
+            <Icon name={t.icon} />
+            {t.label}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ThemeMenu() {
+  const { theme } = useContext(ThemeContext);
+  const [open, setOpen] = useState(false);
+  const current = THEMES.find((t) => t.id === theme) ?? THEMES[0];
+  const premier = useRef(theme);
+  return (
+    <div className="menu">
       <button
         type="button"
         className="icon-btn lx-touche lx-touche--petite"
-        aria-haspopup="true"
+        aria-haspopup="dialog"
         aria-expanded={open}
+        aria-controls="fenetre-theme"
         aria-label={`Thème : ${current.label}. Changer le thème`}
         title={`Thème : ${current.label}`}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => setOpen(true)}
       >
-        <span key={current.id} className={changed.current ? 'icon-swap' : undefined}>
+        <span key={current.id} className={current.id === premier.current ? undefined : 'icon-swap'}>
           <Icon name={current.icon} />
         </span>
       </button>
-      {open && (
-        <ul className="menu__pop lx-carte" role="menu" aria-label="Thème" onKeyDown={menuKeys}>
-          {THEMES.map((t) => (
-            <li key={t.id} role="none">
-              <button
-                type="button"
-                role="menuitemradio"
-                aria-checked={theme === t.id}
-                className="menu__opt lx-onglet"
-                autoFocus={theme === t.id}
-                onClick={() => {
-                  changed.current = true;
-                  setTheme(t.id);
-                  setOpen(false);
-                }}
-              >
-                <Icon name={t.icon} />
-                {t.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <Fenetre
+        id="fenetre-theme"
+        className="fenetre--theme"
+        titre="Thème"
+        dit="Le thème change les couleurs de la page. Automatique suit le réglage de l’appareil."
+        ouverte={open}
+        fermer={() => setOpen(false)}
+      >
+        <ThemeChoix choisi={() => setOpen(false)} />
+      </Fenetre>
     </div>
   );
 }
@@ -108,7 +102,7 @@ export function StepNum({ v, done, fresh = false }: { v: View; done: boolean; fr
 /** Une partie dans la liste à ouvrir. */
 function PickItem({ v, current, done }: { v: View; current: boolean; done: boolean }) {
   return (
-    <a className="lx-onglet" href={`#${v.id}`} aria-current={current ? 'page' : undefined} autoFocus={current}>
+    <a className="lx-onglet" href={`#${v.id}`} aria-current={current ? 'page' : undefined}>
       {v.num ? <StepNum v={v} done={done && !current} /> : <Icon name="book" />}
       <span>
         {v.volet === 1 || v.volet === 2 ? <span className="pick__volet">{VOLETS[v.volet].label}</span> : null}
@@ -137,8 +131,8 @@ export function NavBar({
   const navRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
   const [pick, setPick] = useState(false);
-  const pickRef = useRef<HTMLDivElement>(null);
-  useOutside(pickRef, pick, () => setPick(false));
+  // Un seul état du thème pour les 2 endroits où il se choisit.
+  const theme = useTheme();
 
   useEffect(() => setPick(false), [route.view]);
 
@@ -165,12 +159,20 @@ export function NavBar({
   const view = viewById[route.view];
   const accueil = view.id === 'accueil';
 
+  const parent = parente(route);
+
   return (
+    <ThemeContext.Provider value={theme}>
     <header className={`nav barre-fixe lx-bande lx-bande--haut${accueil ? ' nav--accueil' : ''}`} ref={navRef}>
       <div className="nav__bar">
-        <a className="icon-btn lx-touche lx-touche--petite" href="#accueil" aria-label="Accueil" title="Accueil" aria-current={accueil ? 'page' : undefined}>
-          <Icon name="home" />
+        <a className="lx-touche lx-touche--sombre barre-accueil" href="#accueil" title="Accueil" aria-current={accueil ? 'page' : undefined}>
+          <span>Accueil</span>
         </a>
+        {parent && (
+          <a className="lx-touche lx-touche--sombre barre-retour" href={parent} title="Retour">
+            <span>Retour</span>
+          </a>
+        )}
 
         <nav className="parties" aria-label="Les parties">
           {([1, 2] as const).map((n) => (
@@ -193,13 +195,14 @@ export function NavBar({
           ))}
         </nav>
 
-        <div className="pick" ref={pickRef}>
+        <div className="pick">
           <button
             type="button"
             className="pick__btn lx-touche lx-touche--petite"
+            aria-haspopup="dialog"
             aria-expanded={pick}
-            aria-controls="pick-menu"
-            onClick={() => setPick((o) => !o)}
+            aria-controls="fenetre-plan"
+            onClick={() => setPick(true)}
           >
             {view.num ? (
               <>
@@ -212,15 +215,6 @@ export function NavBar({
             )}
             <Icon name="chevron" />
           </button>
-          {pick && (
-            <ul className="pick__menu lx-carte" id="pick-menu" onKeyDown={menuKeys}>
-              {VIEWS.filter((v) => v.id !== 'accueil').map((v, i, all) => (
-                <li key={v.id} className={i > 0 && all[i - 1].volet !== v.volet ? 'pick__sep' : undefined}>
-                  <PickItem v={v} current={v.id === view.id} done={visited.has(v.id)} />
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
 
         <PageStepper view={route.view} go={go} />
@@ -240,5 +234,33 @@ export function NavBar({
         <span ref={barRef} />
       </div>
     </header>
+    {/* Hors de la barre : la fenêtre ne prend pas l'encre ivoire des liens de la bande. */}
+    <Fenetre
+      id="fenetre-plan"
+      className="fenetre--plan"
+      titre="Plan du guide"
+      dit={
+        <>
+          Le plan mène à chaque partie du guide et au glossaire.
+          <span className="pick__dit-theme"> Les couleurs se changent aussi ici.</span>
+        </>
+      }
+      ouverte={pick}
+      fermer={() => setPick(false)}
+    >
+      <ul className="pick__menu" onKeyDown={menuKeys}>
+        {VIEWS.filter((v) => v.id !== 'accueil').map((v, i, all) => (
+          <li key={v.id} className={i > 0 && all[i - 1].volet !== v.volet ? 'pick__sep' : undefined}>
+            <PickItem v={v} current={v.id === view.id} done={visited.has(v.id)} />
+          </li>
+        ))}
+      </ul>
+      {!accueil && (
+        <div className="pick__theme">
+          <ThemeChoix />
+        </div>
+      )}
+    </Fenetre>
+    </ThemeContext.Provider>
   );
 }

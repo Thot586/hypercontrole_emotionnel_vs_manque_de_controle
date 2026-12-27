@@ -116,6 +116,12 @@ export function parseHash(hash: string): Route {
   return { view: 'accueil', target: null };
 }
 
+/** La page parente d'une vue : la partie pour une sous-partie, le glossaire pour un mot. L'accueil n'en a pas. */
+export function parente({ view, target }: Route): string | null {
+  if (view === 'accueil') return null;
+  return target ? `#${view}` : '#accueil';
+}
+
 export function neighbours(view: ViewId): { prev: View | null; next: View | null } {
   const i = ORDER.indexOf(view);
   if (view === 'glossaire') return { prev: viewById[ORDER[ORDER.length - 1]], next: null };
