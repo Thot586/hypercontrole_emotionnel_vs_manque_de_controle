@@ -499,11 +499,16 @@
 }
 
 .acc[data-open='true'] > .acc__h {
-  position: sticky;
-  top: var(--barre-haut);
-  z-index: 4;
   background: var(--lx-fond-carte);
   box-shadow: 0 1px 0 var(--line), var(--lx-sol-carte);
+}
+
+@media screen and (min-width: 48em) and (min-height: 48em) {
+  .acc[data-open='true']:not(:has(.acc__panel :focus-visible)) > .acc__h {
+    position: sticky;
+    top: var(--barre-haut);
+    z-index: 4;
+  }
 }
 
 .acc[data-open='true'] .acc__btn {

@@ -33,10 +33,18 @@ export function useRouter(onEnter: (r: Route) => void) {
       // Position : la sous-partie visée, la position gardée au retour, ou le haut de la vue.
       const el = next.target ? document.getElementById(next.target) : null;
       if (kind === 'pop' && typeof y === 'number') window.scrollTo({ top: y, behavior: 'instant' });
-      else if (el) el.scrollIntoView({ behavior: sameView && !reduced() ? 'smooth' : 'instant', block: 'start' });
+      else if (el) {
+        el.scrollIntoView({ behavior: 'instant', block: 'start' });
+        if (kind === 'push') {
+          const heading =
+            el.querySelector<HTMLElement>(':scope > h2 button') ?? el.querySelector<HTMLElement>(':scope > h2') ?? el;
+          if (!heading.matches('button, [tabindex]')) heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+        }
+      }
       else if (kind !== 'load' || !sameView) window.scrollTo({ top: 0, behavior: 'instant' });
       // Le lecteur d'écran annonce le titre de la nouvelle vue.
-      if (!sameView && kind !== 'load') {
+      if (!sameView && kind !== 'load' && !(el && kind === 'push')) {
         document.getElementById('view-title')?.focus({ preventScroll: true });
       }
     };
