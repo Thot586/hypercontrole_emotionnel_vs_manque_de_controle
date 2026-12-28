@@ -389,7 +389,7 @@
 
 .acc__btn {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
   width: 100%;
@@ -397,6 +397,7 @@
   border: 0;
   background: transparent;
   text-align: left;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background var(--t-fast) var(--ease);
 }
@@ -486,8 +487,10 @@
 
 .acc__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
   padding: 0.5rem clamp(1rem, 2.5vw, 1.75rem) 2rem calc(clamp(1rem, 2.5vw, 1.75rem) + 4.1rem);
+  overflow-wrap: anywhere;
 }
 
 /* La sous-partie ouverte : un trait de couleur, et son titre reste visible pendant la lecture. */
@@ -559,7 +562,7 @@
 
 @media (max-width: 640px) {
   .acc__btn {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .acc__icon {
     display: none;
@@ -1837,6 +1840,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+:is(#lx, .luxe) .game__actions > .lx-touche {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Le cadre du jeu : ses boutons en haut, le jeu dessous, le tout dans la hauteur visible. */
@@ -2246,6 +2257,7 @@ html.game-max {
    ========================================================================== */
 
 .page {
+  container: lecture / inline-size;
   view-transition-name: page;
 }
 
@@ -2820,7 +2832,7 @@ html[data-dir='prev']::view-transition-new(page) {
 }
 
 /* Texte très agrandi, ou fenêtre plus étroite qu'un petit téléphone : 1 colonne, et un mot long passe à la ligne. */
-@media (max-width: 18rem) {
+@container lecture (max-width: 18rem) {
   main {
     overflow-wrap: anywhere;
     hyphens: auto;

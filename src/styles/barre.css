@@ -10,6 +10,7 @@
 }
 
 .nav__bar {
+  container: barre-interieure / inline-size;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -89,6 +90,7 @@
 
 /* La partie en cours, à ouvrir pour changer. */
 .pick {
+  container: choix-courant / inline-size;
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
@@ -110,6 +112,7 @@
 .pick__label {
   min-width: 0;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .pick__count {
@@ -289,7 +292,6 @@
     min-width: 0;
     padding: 0;
   }
-  .nav--accueil .nav__glossaire-nom,
   .pick__label {
     position: absolute;
     width: 1px;
@@ -299,11 +301,28 @@
   }
 }
 
+@container barre-interieure (max-width: 16rem) {
+  .nav--accueil .nav__glossaire-nom {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  :is(#lx, .luxe) .nav--accueil .lx-touche.nav__glossaire {
+    width: max(44px, 2.4rem);
+    padding: 0;
+  }
+}
+
 @container barre (min-width: 34rem) {
   :is(#lx, .luxe) .nav:not(.nav--accueil) .nav__glossaire,
   :is(#lx, .luxe) .nav__glossaire {
     display: inline-flex;
   }
+}
+
+@container choix-courant (min-width: 19rem) {
   .pick__count {
     display: block;
   }
@@ -313,7 +332,7 @@
 }
 
 /* Les 6 parties tiennent en toutes lettres. */
-@container barre (min-width: 82rem) {
+@container barre-interieure (min-width: 82rem) {
   .parties {
     display: flex;
   }
@@ -336,7 +355,7 @@
 }
 
 /* Les 6 parties ne laissent pas la place des mots « Accueil » et « Retour » : la maison et la flèche restent seules. */
-@container barre (min-width: 82rem) and (max-width: 92.99rem) {
+@container barre-interieure (min-width: 82rem) and (max-width: 92.99rem) {
   .nav :is(.barre-accueil, .barre-retour) > span {
     position: absolute;
     width: 1px;
@@ -350,7 +369,7 @@
   }
 }
 
-@container barre (min-width: 108rem) {
+@container barre-interieure (min-width: 108rem) {
   .parties__nom {
     display: block;
   }
