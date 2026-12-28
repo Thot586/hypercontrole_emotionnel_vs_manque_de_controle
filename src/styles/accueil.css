@@ -8,7 +8,7 @@
   --home-ecart: clamp(0.75rem, 1.8vh, 1.25rem);
   --scene-min: 9rem;
   gap: var(--home-ecart);
-  padding-block: 0.6rem 1rem;
+  padding-block: max(0.6rem, var(--pas-3)) 1rem;
   container: accueil / inline-size;
 }
 
@@ -19,7 +19,7 @@
 .home:is([data-serre='2'], [data-serre='3']) {
   --home-ecart: 0.65rem;
   --scene-min: 4.5rem;
-  padding-block: 0.35rem 0.75rem;
+  padding-block: var(--pas-3) 0.75rem;
 }
 
 .home[data-serre='3'] {

@@ -486,8 +486,10 @@
 
 .acc__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
   padding: 0.5rem clamp(1rem, 2.5vw, 1.75rem) 2rem calc(clamp(1rem, 2.5vw, 1.75rem) + 4.1rem);
+  overflow-wrap: anywhere;
 }
 
 /* La sous-partie ouverte : un trait de couleur, et son titre reste visible pendant la lecture. */
@@ -1837,6 +1839,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+:is(#lx, .luxe) .game__actions > .lx-touche {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Le cadre du jeu : ses boutons en haut, le jeu dessous, le tout dans la hauteur visible. */
