@@ -389,7 +389,7 @@
 
 .acc__btn {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
   width: 100%;
@@ -397,6 +397,7 @@
   border: 0;
   background: transparent;
   text-align: left;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background var(--t-fast) var(--ease);
 }
@@ -561,7 +562,7 @@
 
 @media (max-width: 640px) {
   .acc__btn {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .acc__icon {
     display: none;
@@ -2256,6 +2257,7 @@ html.game-max {
    ========================================================================== */
 
 .page {
+  container: lecture / inline-size;
   view-transition-name: page;
 }
 
@@ -2830,7 +2832,7 @@ html[data-dir='prev']::view-transition-new(page) {
 }
 
 /* Texte très agrandi, ou fenêtre plus étroite qu'un petit téléphone : 1 colonne, et un mot long passe à la ligne. */
-@media (max-width: 18rem) {
+@container lecture (max-width: 18rem) {
   main {
     overflow-wrap: anywhere;
     hyphens: auto;

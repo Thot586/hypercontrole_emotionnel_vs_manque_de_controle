@@ -266,6 +266,11 @@
   color: var(--ink);
 }
 
+.toc-card > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 :is(#lx, .luxe) .toc-card__art.lx-niche {
   display: none;
   place-items: center;

@@ -292,13 +292,26 @@
     min-width: 0;
     padding: 0;
   }
-  .nav--accueil .nav__glossaire-nom,
   .pick__label {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+
+@container barre-interieure (max-width: 16rem) {
+  .nav--accueil .nav__glossaire-nom {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  :is(#lx, .luxe) .nav--accueil .lx-touche.nav__glossaire {
+    width: max(44px, 2.4rem);
+    padding: 0;
   }
 }
 
