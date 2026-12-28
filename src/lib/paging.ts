@@ -12,7 +12,7 @@
  */
 
 const GAP = 12; // espace entre la barre et le haut du bloc
-const MIN_STEP = 48; // un saut plus petit ne vaut pas la peine
+const MIN_STEP = 48; // un saut vers un bloc plus proche ne vaut pas la peine
 
 let pending: { target: number; at: number } | null = null;
 
@@ -23,6 +23,9 @@ function area() {
   const top = basDeLaBarre();
   return { top, h: window.innerHeight - top };
 }
+
+// Le recouvrement reste proportionné dans une fenêtre basse.
+const pas = (hauteur: number) => Math.max(1, hauteur - Math.min(64, Math.floor(hauteur / 3)));
 
 const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
 
@@ -76,7 +79,8 @@ function breakAfter(root: Element, line: number, cut: number, depth = 0): Box | 
   // la recherche continue alors dans ses enfants.
   const far = line + Math.max(MIN_STEP, (cut - line) * 0.35);
   const items = kids(root).filter((b) => !(b.el as HTMLElement).classList.contains('acc__h'));
-  const cutItems = items.filter((b) => b.bottom > cut - 4);
+  // Un bloc qui commence sous l’écran ne peut pas servir de repère : il ferait sauter du contenu.
+  const cutItems = items.filter((b) => b.top <= cut && b.bottom > cut - 4);
   if (!cutItems.length) return null;
   const first = cutItems.reduce((a, b) => (b.top < a.top ? b : a));
   if (first.top > far) return first;
@@ -92,7 +96,7 @@ function breakAfter(root: Element, line: number, cut: number, depth = 0): Box | 
 function stuckHeader(top: number): number {
   for (const h of Array.from(document.querySelectorAll<HTMLElement>('.acc[data-open="true"] > .acc__h'))) {
     const r = h.getBoundingClientRect();
-    if (r.height && Math.abs(r.top - top) < 2) return r.height;
+    if (r.height && Math.abs(r.top - top) < 2 && getComputedStyle(h).position === 'sticky') return r.height;
   }
   return 0;
 }
@@ -102,7 +106,7 @@ function stickyAbove(el: Element | null): number {
   const acc = el?.closest('.acc[data-open="true"]');
   if (!acc || el === acc) return 0;
   const head = acc.querySelector<HTMLElement>('.acc__h');
-  return head && !head.contains(el) ? head.offsetHeight : 0;
+  return head && !head.contains(el) && getComputedStyle(head).position === 'sticky' ? head.offsetHeight : 0;
 }
 
 /** Tous les débuts de blocs, à toutes les profondeurs utiles. */
@@ -130,7 +134,7 @@ export function pageDown(): boolean {
   const hidden = stuckHeader(top);
   const b = breakAfter(root(), line + hidden, cut);
   const lift = b ? stickyAbove(b.el) : 0;
-  const next = b && b.top - top - lift - GAP > cur + MIN_STEP ? b.top - top - lift - GAP : cur + h - hidden - 64;
+  const next = b && b.top - top - lift - GAP > cur + MIN_STEP ? b.top - top - lift - GAP : cur + pas(h - hidden);
   scrollTo(next);
   return true;
 }
@@ -143,11 +147,12 @@ export function pageUp(): boolean {
   const hidden = stuckHeader(top);
   const line = cur + top + hidden;
   // Le nouvel écran se termine là où commence l'écran actuel.
-  const wanted = line - h + hidden + GAP;
+  const wanted = line - h + GAP;
+  const dernier = cur + top + GAP - MIN_STEP;
   const tops = allTops(root())
-    .filter((t) => t >= wanted && t < line - MIN_STEP)
+    .filter((t) => t >= wanted && t <= dernier)
     .sort((a, b) => a - b);
-  const next = tops.length ? tops[0] - top - GAP : cur - h + 64;
+  const next = tops.length ? tops[0] - top - GAP : cur - pas(h - hidden);
   scrollTo(next);
   return true;
 }
