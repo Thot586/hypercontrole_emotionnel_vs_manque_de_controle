@@ -210,7 +210,7 @@ export function Tableau() {
   const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
-    <div className={`board lx-carte lx-carte--grande${big ? ' is-big' : ''}`} ref={boardRef}>
+    <div id="grille-methode" className={`board lx-carte lx-carte--grande${big ? ' is-big' : ''}`} ref={boardRef}>
       <h3 className="board__bigtitle">{fr(T.title)}</h3>
       <p className="print-only print-date">{fr(`Séance du ${today}`)}</p>
 

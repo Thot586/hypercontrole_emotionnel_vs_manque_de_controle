@@ -42,7 +42,7 @@ export const VIEWS: View[] = [
       tone: TONE[p.tone],
       art: p.art,
       scene: p.scene,
-      contents: p.sections.map((s) => ({ id: s.id, title: s.title })),
+      contents: [...p.sections.map((s) => ({ id: s.id, title: s.title })), { id: `rappel-${p.id}`, title: 'Question de rappel' }],
     }),
   ),
   {
@@ -54,8 +54,8 @@ export const VIEWS: View[] = [
     tone: 'var(--ok)',
     art: 'ico-sprout',
     contents: [
-      { id: 'tableau', title: 'Ce qu’elle apporte, ce qu’elle complique' },
-      { id: 'tableau', title: 'En général, puis dans notre pratique' },
+      { id: 'grille-methode', title: 'Apports et limites' },
+      { id: 'rappel-tableau', title: 'Question de rappel' },
     ],
   },
   {
@@ -67,8 +67,9 @@ export const VIEWS: View[] = [
     tone: 'var(--warn)',
     art: 'ill-sticks',
     contents: [
-      { id: 'jeu', title: 'L’hypothèse' },
-      { id: 'jeu', title: 'Le jeu des bâtonnets, pour la vérifier' },
+      { id: 'hypothese-jeu', title: 'L’hypothèse' },
+      { id: 'jouer', title: 'Le jeu des bâtonnets' },
+      { id: 'rappel-jeu', title: 'Question de rappel' },
     ],
   },
   {
@@ -83,6 +84,7 @@ export const VIEWS: View[] = [
       { id: 'charge', title: 'La charge cognitive' },
       { id: 'jeu-et-soin', title: 'Le jeu et le soin' },
       { id: '3-regards', title: 'Disease, illness, sickness' },
+      { id: 'rappel-conclusion', title: 'Question de rappel' },
     ],
   },
   { id: 'glossaire', volet: 3, title: 'Glossaire et sources', short: 'Glossaire', tone: 'var(--warn)', art: 'ico-book', contents: [] },
@@ -102,7 +104,7 @@ const ALIAS: Record<string, ViewId> = {
   'glossaire-liste': 'glossaire',
 };
 
-const sectionToView: Record<string, ViewId> = Object.fromEntries(VIEWS.flatMap((v) => v.contents.map((c) => [c.id, v.id])));
+const sectionToView: Record<string, ViewId> = Object.fromEntries(VIEWS.filter((v) => v.contents.length).flatMap((v) => [[`plan-${v.id}`, v.id], ...v.contents.map((c) => [c.id, v.id])]));
 
 export type Route = { view: ViewId; target: string | null };
 
@@ -110,7 +112,7 @@ export function parseHash(hash: string): Route {
   const id = decodeURIComponent(hash.replace(/^#/, ''));
   if (!id) return { view: 'accueil', target: null };
   if (id in viewById) return { view: id as ViewId, target: null };
-  if (id.startsWith('g-')) return { view: 'glossaire', target: id };
+  if (id.startsWith('g-') || id.startsWith('s-')) return { view: 'glossaire', target: id };
   if (id in sectionToView) return { view: sectionToView[id], target: id };
   if (id in ALIAS) return { view: ALIAS[id], target: id === 'sources' ? 'sources' : null };
   return { view: 'accueil', target: null };
@@ -135,5 +137,5 @@ export function neighbours(view: ViewId): { prev: View | null; next: View | null
 /** L'ancre mène-t-elle à une vue ? « #contenu » (lien d'évitement) reste une ancre ordinaire. */
 export function isRouteHash(hash: string): boolean {
   const id = decodeURIComponent(hash.replace(/^#/, ''));
-  return id === '' || id in viewById || id.startsWith('g-') || id in sectionToView || id in ALIAS;
+  return id === '' || id in viewById || id.startsWith('g-') || id.startsWith('s-') || id in sectionToView || id in ALIAS;
 }

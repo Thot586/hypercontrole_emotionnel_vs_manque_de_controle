@@ -1,5 +1,5 @@
 /** Références citées. Chaque lien mène à l'article (DOI). */
-export type Source = { text: string; url?: string };
+export type Source = { id?: string; text: string; url?: string };
 
 export const sources: Source[] = [
   {
@@ -7,10 +7,12 @@ export const sources: Source[] = [
     url: 'https://doi.org/10.1016/j.encep.2023.01.012',
   },
   {
+    id: 's-charbon',
     text: 'Charbon, P., Perroud, N., Allenbach, G., Gkouveri, A., Greiner, C., Jeker, E., Mognetti, P.-F., De Neris, M., Prada, P., El Rassi, L., Rathod, A., Kramer, U., & Kolly, S. (2022). « Good Psychiatric Management » pour le trouble de la personnalité borderline. Un traitement spécialisé applicable aux soins généralistes. Revue Médicale Suisse, 18(796), 1744-1748.',
     url: 'https://doi.org/10.53738/REVMED.2022.18.796.1744',
   },
   {
+    id: 's-dazzi',
     text: 'Dazzi, T., Gribble, R., Wessely, S., & Fear, N. T. (2014). Does asking about suicide and related behaviours induce suicidal ideation? What is the evidence? Psychological Medicine, 44(16), 3361-3363.',
     url: 'https://doi.org/10.1017/S0033291714001299',
   },
@@ -47,6 +49,7 @@ export const sources: Source[] = [
     url: 'https://doi.org/10.1192/bjp.2019.53',
   },
   {
+    id: 's-marinker',
     text: 'Marinker, M. (1975). Why make people patients? Journal of Medical Ethics, 1(2), 81-84.',
     url: 'https://doi.org/10.1136/jme.1.2.81',
   },
