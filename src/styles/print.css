@@ -311,3 +311,9 @@
     color: inherit !important;
   }
 }
+
+@media print {
+  .rappel-cours details::details-content { content-visibility: visible; }
+  .rappel-cours summary,
+  .plan-retour { display: none; }
+}

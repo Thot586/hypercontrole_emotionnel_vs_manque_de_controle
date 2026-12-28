@@ -2832,3 +2832,26 @@ html[data-dir='prev']::view-transition-new(page) {
     flex-wrap: wrap;
   }
 }
+
+.entree-cours,
+.rappel-cours {
+  padding: clamp(0.75rem, 3vw, 1.4rem);
+  margin-block: 0.9rem;
+}
+
+.rappel-cours > h2 {
+  overflow-wrap: anywhere;
+  margin-block: 0 0.5rem;
+}
+
+.rappel-cours summary {
+  display: inline-flex;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.rappel-cours details > p {
+  margin-block: 0.6rem 0;
+}

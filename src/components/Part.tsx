@@ -6,6 +6,8 @@ import { Doodle } from './Doodle';
 import { Icon } from './Icon';
 import { Vignette } from './Images';
 import { PlanDePartie } from './PlanDePartie';
+import { EntreeCours, RappelCours } from './Parcours';
+import type { PartieDeCours } from '../content/parcours';
 import { Pager, ViewTitle } from './ViewParts';
 
 export type OpenMap = Record<string, boolean>;
@@ -91,6 +93,7 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
           <Ouverte key={s.id} s={s} />
         ))}
 
+        <EntreeCours partie={part.id as PartieDeCours} />
         {part.intro && <Blocks blocks={part.intro} />}
 
         <div className="part__tools">
@@ -116,6 +119,7 @@ export function PartView({ part, open, setOpen }: { part: PartT; open: OpenMap; 
         </div>
       </div>
 
+      <RappelCours partie={part.id as PartieDeCours} />
       <Pager view={part.id as ViewId} />
     </article>
   );

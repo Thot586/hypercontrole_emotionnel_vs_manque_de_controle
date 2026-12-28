@@ -6,6 +6,7 @@ import { Doodle } from './Doodle';
 import { Icon } from './Icon';
 import { Scene } from './Images';
 import { Tableau } from './Tableau';
+import { EntreeCours, RappelCours } from './Parcours';
 import { PlanDePartie } from './PlanDePartie';
 import { Pager, ViewTitle } from './ViewParts';
 
@@ -31,7 +32,10 @@ export function TableauView() {
         <Lines lines={pourquoi.lead} className="question__lead" />
       </div>
       <Head num={1}>{fr(tableau.title)}</Head>
+      <PlanDePartie view="tableau" />
+      <EntreeCours partie="tableau" />
       <Tableau />
+      <RappelCours partie="tableau" />
       <Pager view="tableau" />
     </article>
   );
@@ -119,12 +123,14 @@ export function JeuView() {
   return (
     <article className="view" aria-labelledby="view-title">
       <Head num={2}>{fr(jeu.question)}</Head>
-      <blockquote className="claim lx-bande">
+      <PlanDePartie view="jeu" />
+      <EntreeCours partie="jeu" />
+      <blockquote id="hypothese-jeu" className="claim lx-bande">
         <span className="claim__kicker lx-plaque">{fr(jeu.kicker)}</span>
         <p>{rich(jeu.affirmation)}</p>
       </blockquote>
 
-      <section className="game lx-carte lx-carte--grande" aria-labelledby="game-title">
+      <section id="jouer" className="game lx-carte lx-carte--grande" aria-labelledby="game-title">
         <div className="game__head">
           <Doodle id="ill-sticks" />
           <div className="game__titles">
@@ -183,6 +189,7 @@ export function JeuView() {
           </div>
         )}
       </section>
+      <RappelCours partie="jeu" />
       <Pager view="jeu" />
     </article>
   );
@@ -194,6 +201,7 @@ export function ConclusionView() {
     <article className="view" aria-labelledby="view-title">
       <Head num={3}>{fr(C.title)}</Head>
       <PlanDePartie view="conclusion" />
+      <EntreeCours partie="conclusion" />
       <ol className="conc">
         <li className="point lx-carte" id="charge">
           <span className="point__num lx-medaillon" aria-hidden="true">
@@ -264,6 +272,7 @@ export function ConclusionView() {
         <Doodle id="ico-bulb" />
         <Lines lines={C.fin} />
       </div>
+      <RappelCours partie="conclusion" />
       <Pager view="conclusion" />
     </article>
   );

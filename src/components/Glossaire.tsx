@@ -68,7 +68,7 @@ export function GlossaireView({ target }: { target: string | null }) {
         </h2>
         <ul className="sources__list">
           {sources.map((s, i) => (
-            <li key={i}>
+            <li id={s.id} key={s.id ?? i}>
               {s.text}{' '}
               {s.url && (
                 <a href={s.url} target="_blank" rel="noopener">
