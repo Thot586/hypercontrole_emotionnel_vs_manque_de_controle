@@ -1004,11 +1004,12 @@
     overflow: visible;
   }
   .vid--portrait .vid__screen {
-    /* Jusqu'aux bords de la carte des sous-parties : la marge de page reste. */
-    width: calc(100vw - 2 * var(--gutter));
+    /* La vidéo prend la largeur de la carte si ses commandes tiennent dans la fenêtre. */
+    --vid-largeur: calc((100svh - var(--barre-haut) - 1rem) * 1080 / 1180);
+    width: min(calc(100vw - 2 * var(--gutter)), var(--vid-largeur));
     max-width: none;
     max-height: none;
-    margin-inline: calc(50% - 50vw + var(--gutter));
+    margin-inline: max(calc(50% - 50vw + var(--gutter)), calc(50% - var(--vid-largeur) / 2));
     border-radius: 0;
     box-shadow: none;
   }

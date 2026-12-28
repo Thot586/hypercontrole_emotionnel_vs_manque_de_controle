@@ -56,7 +56,7 @@ export function App() {
   // ←, Maj + Espace ou Page précédente : un écran plus haut, puis la fin de la partie précédente.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
       // Dans le lecteur vidéo, les touches pilotent la vidéo.
       if (e.target instanceof Element && e.target.closest('video, .vid')) return;
       if (document.fullscreenElement || document.querySelector('.board.is-big, .game__frame.is-max, dialog[open]')) return;
