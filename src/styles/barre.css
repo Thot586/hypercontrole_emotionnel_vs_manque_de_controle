@@ -6,6 +6,7 @@
 
 .nav {
   container: barre / inline-size;
+  padding-bottom: 5px;
   view-transition-name: nav;
 }
 
