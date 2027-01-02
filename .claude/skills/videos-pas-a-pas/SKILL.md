@@ -36,7 +36,11 @@ Le scénario est un fichier à part, `SCENARIO.md`, relu avant toute image. Mod�
 ## 2. Le texte
 
 - Sous-titres en facile à lire : 12 mots au plus, une idée, « vous » si le spectateur est visé, ni « on » ni « nous ».
-- Durée d'affichage proportionnelle à la longueur, au moins 3 s par phrase.
+- Le temps de lire : chaque phrase reste 1 seconde, plus ses mots à 130 par minute (6 mots : 3,8 s ; 12 mots : 6,5 s).
+  Une bulle qui arrive en même temps compte aussi. Un texte du décor compte pour un tiers.
+  Le temps ajouté est une pause de l'action, une fois le geste fait ou juste avant : un geste ne se ralentit pas.
+  Règle du propriétaire, 2 janvier 2027 : il trouvait les vidéos trop rapides à suivre.
+  Repère : plafond des sous-titres éducatifs du premier niveau (DCMP, https://dcmp.org/learn/captioningkey/601).
 - Aucune formule (skill `ecriture-sans-formules`). Aucun mot du métier qui ne parle pas au public.
 - Version téléphone : coupure de ligne à la pause naturelle (« Le cœur ralentit, | les épaules descendent. »),
   `text-wrap: balance`, espace insécable dans « Mme R. » et avant un pronom final (« comme lui »).

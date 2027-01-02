@@ -8,9 +8,11 @@ if (PORTRAIT) document.body.classList.add('portrait');
 const F = PLANS[PORTRAIT ? 'portrait' : 'large'], DOSSIER = PORTRAIT ? 'portrait/' : 'large/';
 const PXM = 880; // pixels par mètre sur les images peintes
 let start = 0;
-for (const s of SCENES) { s.t0 = start; start += s.dur; }
+for (const s of SCENES) { s.t0 = start; s.duree = s.pauses.reduce((n, p) => n + p[1], s.dur); start += s.duree; }
 window.TOTAL = start;
-window.SCENES = SCENES.map(s => ({ id: s.id, t0: s.t0, dur: s.dur }));
+window.SCENES = SCENES.map(s => ({ id: s.id, t0: s.t0, dur: s.duree }));
+// Le temps de l'action : il s'arrête pendant une pause, puis repart.
+const action = (s, t) => { for (const [a, n] of s.pauses) { if (t <= a) break; t = Math.max(a, t - n); } return t; };
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -264,9 +266,9 @@ const PLAN = { couloir, bustes: respirer, visages, repas, recap: () => g.drawIma
 // ---------------------------------------------------------------- une image de la vidéo
 let capText = null;
 function render(t) {
-  let i = SCENES.findIndex(s => t < s.t0 + s.dur);
+  let i = SCENES.findIndex(s => t < s.t0 + s.duree);
   if (i < 0) i = SCENES.length - 1;
-  const s = SCENES[i], lt = t - s.t0, prev = i > 0 ? SCENES[i - 1] : null;
+  const s = SCENES[i], lt = action(s, t - s.t0), prev = i > 0 ? SCENES[i - 1] : null;
   document.body.dataset.scene = s.id;
 
   // Plans : fondu enchaîné quand le plan change.

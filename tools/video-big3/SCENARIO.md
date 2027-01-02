@@ -15,6 +15,7 @@ Le spectateur voit la tension baisser, puis Mme R. rejoindre le groupe.
   gros plan des 2 visages, chacun dans son cadre, pour le sourire et les sourcils.
 - Chaque geste s'ouvre sur un carton : « Geste 2 » puis son nom.
 - Le texte est un sous-titre en bas de l'image : 1 phrase à la fois, en grand.
+- Chaque phrase reste le temps d'être lue : 1 seconde, plus ses mots à 130 par minute. Le geste vient avant ou après la lecture.
 - Les paroles sont dans des bulles, dans la scène.
 - Les personnes sont peintes à la gouache, comme les images fixes du site : mêmes têtes, mêmes habits.
   Mme R. : carré brun, pull bleu. Le soignant : barbe grise, lunettes, haut vert pétrole.

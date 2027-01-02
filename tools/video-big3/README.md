@@ -34,4 +34,10 @@ python gouache/scenes/mobilier_video.py dossier repas                    # la po
 `penche0` à `penche7` vont du dos raide au dos contre le dossier. Le voisin et la voisine sont `client` et `associee` du village.
 
 Prérequis : Python 3 avec numpy et Pillow, Playwright et Chrome ou Chromium, ffmpeg, `npm install` déjà fait (polices du site).
-Les repères des étapes du lecteur, dans `src/content/comment.ts`, suivent les durées de `SCENES`.
+Les repères des étapes du lecteur, dans `src/content/comment.ts`, suivent le début de chaque scène : `page.py` les affiche.
+
+## Le rythme
+
+La vidéo dure 1 min 56. Chaque phrase reste 1 seconde, plus le temps de la lire à 130 mots par minute. Le temps ajouté est dans
+`pauses`, pour chaque scène de `SCENES` : l'action s'arrête, les yeux clignent encore, puis elle repart à la même vitesse.
+Les 4 gestes, pauses comprises, tiennent en moins d'une minute : le sous-titre de la fin le dit.
