@@ -67,7 +67,8 @@ Ce fichier garde ce qui est propre à ce site.
 - `src/content/sources.ts` : références, avec lien DOI.
 - `**texte**` met en gras.
 - `public/video/` : vidéos pas à pas des parties pratiques, version 16:9 et version téléphone.
-  Sources et rendu dans `tools/video-big3/`. Chaque partie pratique a sa vidéo explicative, autonome.
+  Sources et rendu dans `tools/video-big3/`. Les personnes y sont peintes à la gouache.
+  Chaque partie pratique a sa vidéo explicative, autonome.
 
 ## Design
 

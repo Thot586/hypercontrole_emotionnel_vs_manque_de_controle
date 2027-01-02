@@ -1,6 +1,6 @@
 ---
 name: videos-pas-a-pas
-description: "Faire une vidéo explicative pas à pas, autonome et sans son, pour une partie pratique d'un site, d'un diaporama ou d'un support (un geste, un exercice, une démarche, un outil) : vrai scénario avec un avant et un après, personnages au feutre qui font réellement les gestes, plans variés, sous-titres en facile à lire, version 16:9 et version téléphone, fabrication image par image en MP4, puis lecteur intégré au site avec étapes cliquables et texte complet. À charger dès qu'une partie pratique doit être montrée concrètement, même si la demande ne dit pas « vidéo », et pour toute correction d'une vidéo existante faite ainsi."
+description: "Faire une vidéo explicative pas à pas, autonome et sans son, pour une partie pratique d'un site, d'un diaporama ou d'un support (un geste, un exercice, une démarche, un outil) : vrai scénario avec un avant et un après, personnes peintes à la gouache qui font réellement les gestes, plans variés, sous-titres en facile à lire, version 16:9 et version téléphone, fabrication image par image en MP4, puis lecteur intégré au site avec étapes cliquables et texte complet. À charger dès qu'une partie pratique doit être montrée concrètement, même si la demande ne dit pas « vidéo », et pour toute correction d'une vidéo existante faite ainsi."
 ---
 
 # Vidéos pas à pas
@@ -9,7 +9,9 @@ Toute partie pratique d'un support a sa vidéo explicative : pas à pas, autonom
 qui montre concrètement le geste ou l'exercice. Elle se comprend seule, en plein écran, sans son et sans orateur.
 
 Exemple complet : « Big 3 + 1 : détendre le corps », site « Dysrégulation émotionnelle »,
-sources dans `tools/video-big3/` du dépôt et copie dans `assets/exemple-big3/`.
+sources dans `tools/video-big3/` du dépôt. `assets/exemple-big3/` garde l'ancienne version au feutre : la prendre
+pour la page et le rendu, pas pour les personnes. Une série de vidéos à table, debout ou au bureau :
+`tools/art/videos/gouache.py` du dépôt `negociation_et_leadership` (23 vidéos).
 
 ## 1. Écrire le scénario avant de dessiner
 
@@ -43,12 +45,22 @@ Le scénario est un fichier à part, `SCENARIO.md`, relu avant toute image. Mod�
 
 ## 3. Le dessin
 
-Style au feutre du skill `illustrations-autonomes` : `doodle.py` et `icons.py` viennent de ses `scripts/`.
-Chaque personnage est découpé en calques (chaise, jambes, buste, tête, bras, visage) avec ses points de pivot,
-pour que la page anime une posture sans redessiner.
+Les personnes sont peintes à la gouache, comme dans les images fixes (skill `illustrations-autonomes`, « La gouache »).
+Choix du propriétaire, 2 janvier 2027. Aucun personnage au feutre.
 
-Les personnages sont dessinés avec la même minutie qu'une illustration, jamais simplistes
-(section « La minutie » du skill `illustrations-autonomes`) :
+- **Une image entière par personne et par geste**, peinte d'après une pose 3D. Le dépôt `fenohasina-village` les fabrique :
+  `illustrations/gouache/scenes/table_commun.py lutin <qui> <geste> <dossier>`, puis `mines` pour les sourcils, les yeux et
+  la bouche. La planche des 36 personnes déjà peintes : `illustrations/gouache/images/personnes-des-videos.webp`.
+  Jamais de membre découpé qui tourne autour d'un point : la jointure se voit.
+- **Passer d'un geste à l'autre** : un fondu court entre 2 images. Un mouvement lent (se pencher) : 6 à 8 images posées en 3D.
+  Une marche : 4 images pour 2 pas, qui se suivent.
+- **La mine se pose par-dessus**, sans repeindre le corps. Sourcils froncés : colère. Sourcils inquiets : peur, stress.
+  Une personne apaisée prend les sourcils `doux` : les sourcils calmes lui donnent un air sévère.
+- **Une main ne touche jamais une autre personne par hasard.** Regarder chaque image où 2 personnes sont proches.
+- Une vidéo ne mélange pas 2 styles. Cartes, bulles et horloges : aplat et bord fin de la même teinte, sans trait noir.
+
+Les personnages sont peints avec la même minutie qu'une illustration
+(sections « Les articulations et les pieds » et « Les mains » du skill `illustrations-autonomes`) :
 
 - épaules, coudes, mains avec pouce, genoux : le geste montré doit se lire, c'est le sujet de la vidéo ;
 - posture et visage qui changent avec l'état, du crispé au détendu, à chaque étape ;
@@ -60,14 +72,17 @@ Les personnages sont dessinés avec la même minutie qu'une illustration, jamais
 
 Détail, commandes et réglages : `references/fabrication.md`. En bref :
 
-1. `assets.py` dessine les calques de chaque décor et écrit `out/layers.json`.
+1. `assets.py` prépare les images peintes aux 2 tailles, avec la place de chaque tête, et écrit `out/layers.json`.
 2. `page.py` écrit une page HTML dont `window.render(t)` dessine l'image au temps `t`, sans horloge.
    Les scènes, durées, cartons et sous-titres sont dans la liste `SCENES`.
 3. `render.py` filme la page image par image à 30 images/s (JPEG qualité 92), un MP4 par scène
-   (libx264, crf 22, veryfast, yuv420p), puis les joint sans réencoder (`-c copy`, `+faststart`).
+   (libx264, crf 26, veryfast, yuv420p ; ou crf 23, slow, `-tune animation`), puis les joint sans réencoder (`-c copy`, `+faststart`).
    `--only 1,2` refait seulement ces scènes ; `portrait` fait la version téléphone.
 4. Avant le rendu complet : images fixes en taille réelle aux moments les plus chargés, regardées.
-5. Après : quelques images extraites du MP4 final, dans les 2 formats.
+   Puis un contrôle des bulles par programme, à 2 images par seconde : pointe visible, aucune tête, aucune autre bulle,
+   aucune horloge couverte, rien qui touche le bord.
+5. Après : une planche du MP4 final, une image toutes les 3 secondes, dans les 2 formats. Le grain
+   du papier alourdit le fichier : comparer son poids avec celui de l'ancien.
 
 Formats : **1920 × 1080** pour l'ordinateur et la projection, **1080 × 1180** recomposé en hauteur pour le téléphone.
 Le texte reste lisible une fois la vidéo intégrée dans une diapositive.
@@ -91,5 +106,6 @@ Lecteur prêt : `assets/lecteur/VideoPlayer.tsx` et `assets/lecteur/video.css`. 
 - [ ] Affiche et résumé final se comprennent seuls.
 - [ ] Les 2 formats sont rendus, à la même durée, et leurs images clés regardées.
 - [ ] Aucun texte coupé ni recouvert : cartons, bulles, sous-titres, pastilles.
+- [ ] La mine dit la bonne émotion : une personne stressée n'a pas l'air fâchée.
 - [ ] Repères d'étapes du site recalés sur les nouvelles durées, texte de la vidéo à jour.
 - [ ] Source et « cas fictif » sur la dernière image.

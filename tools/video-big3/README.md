@@ -1,6 +1,6 @@
 # Vidéo « Big 3 + 1 : détendre le corps »
 
-Vidéo pas à pas de l'exercice, dans le style des pictogrammes du site.
+Vidéo pas à pas de l'exercice. Les personnes sont peintes à la gouache, comme les images fixes du site.
 Le scénario, les plans et les choix de mise en scène sont dans `SCENARIO.md`.
 
 Sortie dans `public/video/`, avec leurs affiches :
@@ -9,8 +9,8 @@ Sortie dans `public/video/`, avec leurs affiches :
 
 ```bash
 cd tools/video-big3
-python3 assets.py                    # calques dessinés au feutre, par plan
-python3 page.py                      # page animée : textes et découpage dans SCENES
+python3 assets.py                    # images des 2 formats, avec celles entre 2 postures
+python3 page.py                      # page animée : textes et découpage dans SCENES, dessin dans scene.js
 python3 render.py                    # version 16:9
 python3 render.py portrait           # version téléphone
 python3 render.py --only 1,3         # refaire seulement les scènes 1 et 3
@@ -19,5 +19,19 @@ python3 render.py --only 1,3         # refaire seulement les scènes 1 et 3
 Chaque scène est un fichier mp4 à part, puis les fichiers sont joints sans réencodage.
 Les scènes ne se fondent pas l'une dans l'autre : refaire une scène ne touche pas ses voisines.
 
-Prérequis : Python 3 avec numpy, Playwright et Chrome ou Chromium, ffmpeg, `npm install` déjà fait (polices du site).
+## Les images peintes
+
+`personnes/` garde une image par personne et par geste, à fond transparent, avec la place de la tête dans un fichier `.json`.
+Elles viennent du dépôt du village, dossier `illustrations/` :
+
+```bash
+python gouache/scenes/table_commun.py lutin mme penche7 dossier          # un geste
+python gouache/scenes/table_commun.py lutin mme penche7:gros dossier     # le même, en gros plan
+python gouache/scenes/table_commun.py mines mme penche7 dossier          # ses mines : sourcils, yeux, bouche
+python gouache/scenes/mobilier_video.py dossier repas                    # la porte, le plat, les gobelets, les fonds
+```
+
+`penche0` à `penche7` vont du dos raide au dos contre le dossier. Le voisin et la voisine sont `client` et `associee` du village.
+
+Prérequis : Python 3 avec numpy et Pillow, Playwright et Chrome ou Chromium, ffmpeg, `npm install` déjà fait (polices du site).
 Les repères des étapes du lecteur, dans `src/content/comment.ts`, suivent les durées de `SCENES`.
