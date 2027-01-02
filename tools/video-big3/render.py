@@ -16,7 +16,8 @@ os.makedirs(OUT, exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME)
     page = b.new_page(viewport={"width": VW, "height": VH})
-    page.goto(URL); page.wait_for_timeout(1000)
+    page.goto(URL)
+    page.evaluate("window.PRET")                     # toutes les images peintes sont chargées
     scenes = page.evaluate("window.SCENES")
     parts = []
     # --only 0,3 : ne refilme que ces scènes, les autres fichiers de scène sont gardés.
@@ -37,7 +38,7 @@ with sync_playwright() as p:
         tmp = f"{OUT}/scene_{k:02d}.tmp.mp4"
         final = f"{OUT}/scene_{k:02d}.mp4"
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{fdir}/%05d.jpg",
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp])
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp])
         if r.returncode == 0:
             os.replace(tmp, final); parts.append(final)
         shutil.rmtree(fdir, ignore_errors=True)
