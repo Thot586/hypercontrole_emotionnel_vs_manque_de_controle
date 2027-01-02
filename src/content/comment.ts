@@ -511,7 +511,7 @@ export const parties: Part[] = [
                       lines: ['4 gestes, avant un moment difficile.', 'Mme R. est un cas fictif.'],
                     },
                     {
-                      t: 4.5,
+                      t: 6.5,
                       label: 'Avant',
                       title: 'Avant le repas en groupe',
                       lines: [
@@ -523,7 +523,7 @@ export const parties: Part[] = [
                       ],
                     },
                     {
-                      t: 18,
+                      t: 28.5,
                       label: '1 Se pencher',
                       title: 'Se pencher un peu en arrière',
                       lines: [
@@ -534,7 +534,7 @@ export const parties: Part[] = [
                       ],
                     },
                     {
-                      t: 28.5,
+                      t: 42.9,
                       label: '2 Respirer',
                       title: 'Respirer lentement',
                       lines: [
@@ -545,7 +545,7 @@ export const parties: Part[] = [
                       ],
                     },
                     {
-                      t: 42,
+                      t: 60.3,
                       label: '3 Sourire',
                       title: 'Sourire, bouche fermée',
                       lines: [
@@ -555,7 +555,7 @@ export const parties: Part[] = [
                       ],
                     },
                     {
-                      t: 52,
+                      t: 73.5,
                       label: '+1 Sourcils',
                       title: 'Lever les sourcils, un court instant',
                       lines: [
@@ -565,7 +565,7 @@ export const parties: Part[] = [
                       ],
                     },
                     {
-                      t: 62,
+                      t: 88.1,
                       label: 'Après',
                       title: 'À table',
                       lines: [
@@ -576,7 +576,7 @@ export const parties: Part[] = [
                       ],
                     },
                     {
-                      t: 73.5,
+                      t: 103.3,
                       label: 'Conclusion',
                       title: 'Un corps détendu rend le contact plus facile',
                       lines: ['Avant un moment difficile, 4 gestes faits ensemble.', 'Ensuite, Mme R. peut les faire seule.'],

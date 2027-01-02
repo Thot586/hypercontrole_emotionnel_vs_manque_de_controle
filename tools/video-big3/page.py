@@ -25,36 +25,39 @@ PLANS = json.loads((OUTDIR / "plans.json").read_text())      # les images et leu
 
 # Scénario : durée, plan, étape, carton du geste, sous-titres (temps dans la scène, texte).
 # Dans un sous-titre, | marque la coupure de ligne de la version téléphone.
+# pauses : (temps dans la scène, secondes ajoutées). L'action s'arrête là le temps de lire ; les yeux clignent encore.
+# Règle : chaque phrase reste 1 seconde, plus le temps de la lire à 130 mots par minute. C'est le plafond des sous-titres
+# éducatifs du premier niveau (DCMP, Captioning Key, https://dcmp.org/learn/captioningkey/601).
 SCENES = [
-    {"id": "affiche", "dur": 4.5, "shot": "couloir", "chip": None, "beats": []},
-    {"id": "avant", "dur": 13.5, "shot": "couloir", "chip": 0, "beats": [
+    {"id": "affiche", "dur": 4.5, "pauses": [(2.5, 2.0)], "shot": "couloir", "chip": None, "beats": []},
+    {"id": "avant", "dur": 13.5, "pauses": [(2.5, 2.0), (6.8, 1.5), (9.35, 5.0)], "shot": "couloir", "chip": 0, "beats": [
         (0.5, "Midi.|Mme R. va déjeuner en groupe."),
         (3.7, "Son corps se crispe :|dos raide, visage fermé."),
         (7.2, "Le soignant propose de faire les gestes avec elle."),
     ]},
-    {"id": "geste1", "dur": 10.5, "shot": "couloir", "chip": 1, "card": ("Geste 1", "Se pencher en arrière"), "beats": [
+    {"id": "geste1", "dur": 10.5, "pauses": [(1.2, 1.0), (5.5, 1.9), (8.5, 1.0)], "shot": "couloir", "chip": 1, "card": ("Geste 1", "Se pencher en arrière"), "beats": [
         (2.6, "Le soignant se penche, Mme R. fait comme lui."),
         (5.8, "Le dos contre le dossier, le corps sort de l’alerte."),
     ]},
-    {"id": "geste2", "dur": 13.5, "shot": "bustes", "chip": 2, "card": ("Geste 2", "Respirer lentement"), "beats": [
+    {"id": "geste2", "dur": 13.5, "pauses": [(1.2, 1.0), (2.8, 1.5), (12.95, 1.4)], "shot": "bustes", "chip": 2, "card": ("Geste 2", "Respirer lentement"), "beats": [
         (2.5, "Inspirer lentement par le nez."),
         (5.5, "Souffler, encore plus lentement."),
         (10.5, "Le cœur ralentit,|les épaules descendent."),
     ]},
-    {"id": "geste3", "dur": 10.0, "shot": "visages", "chip": 3, "card": ("Geste 3", "Sourire, bouche fermée"), "beats": [
+    {"id": "geste3", "dur": 10.0, "pauses": [(1.2, 1.0), (5.5, 1.4), (8.0, 0.8)], "shot": "visages", "chip": 3, "card": ("Geste 3", "Sourire, bouche fermée"), "beats": [
         (2.5, "Un petit sourire, les lèvres fermées."),
         (5.8, "Le visage se détend, et l’autre le voit."),
     ]},
-    {"id": "geste4", "dur": 10.0, "shot": "visages", "chip": 4, "card": ("Geste + 1", "Lever les sourcils"), "beats": [
-        (2.5, "Les sourcils montent un court instant."),
+    {"id": "geste4", "dur": 10.0, "pauses": [(1.2, 1.0), (2.58, 2.2), (6.4, 1.4)], "shot": "visages", "chip": 4, "card": ("Geste + 1", "Lever les sourcils"), "beats": [
+        (2.25, "Les sourcils montent un court instant."),
         (5.8, "Ce geste dit bonjour, sans un mot."),
     ]},
-    {"id": "apres", "dur": 11.5, "shot": "repas", "chip": 5, "beats": [
+    {"id": "apres", "dur": 11.5, "pauses": [(2.5, 1.0), (6.3, 1.2), (10.0, 1.5)], "shot": "repas", "chip": 5, "beats": [
         (0.5, "Mme R. rejoint le groupe,|plus détendue."),
         (4.2, "Les autres lui répondent plus facilement."),
         (8.0, "Les 4 gestes ont pris moins d’une minute."),
     ]},
-    {"id": "fin", "dur": 9.0, "shot": "recap", "chip": None, "beats": [
+    {"id": "fin", "dur": 9.0, "pauses": [(3.5, 4.0)], "shot": "recap", "chip": None, "beats": [
         (0.8, "Avant un moment difficile, 4 gestes faits ensemble."),
         (4.6, "Ensuite,|Mme R. peut les faire seule."),
     ]},
@@ -159,4 +162,8 @@ html = html.replace("__RECAP__", recap).replace("__SCRIPT__", (HERE / "scene.js"
 html = (html.replace("__SCENES__", json.dumps(SCENES, ensure_ascii=False)).replace("__CHIPS__", json.dumps(CHIPS, ensure_ascii=False))
         .replace("__PLANS__", json.dumps(PLANS)))
 (OUTDIR / "stage.html").write_text(html)
-print("ok", round(sum(s["dur"] for s in SCENES), 1), "s")
+t = 0.0
+for s in SCENES:                                             # le début de chaque scène : les repères de src/content/comment.ts
+    print(f"{t:6.1f} s  {s['id']}")
+    t += s["dur"] + sum(n for _, n in s["pauses"])
+print(f"{t:6.1f} s  en tout")
